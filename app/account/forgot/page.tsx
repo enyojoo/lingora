@@ -4,6 +4,7 @@ import { recover } from "../actions";
 import { PublicHeader } from "../../public-header";
 import { resolveInterfaceMode } from "../../../lib/locale-server";
 import { translator } from "../../../lib/demo";
+import { BusySubmit } from "../../busy-submit";
 
 export default async function Forgot({
   searchParams,
@@ -38,7 +39,7 @@ export default async function Forgot({
               {t("Email", "Электронная почта")}
               <input type="email" name="email" required autoComplete="username" />
             </label>
-            <button className="primary">{t("Send reset link", "Отправить ссылку")}</button>
+            <BusySubmit pending={t("Sending…", "Отправляем…")}>{t("Send reset link", "Отправить ссылку")}</BusySubmit>
           </form>
         )}
         <p>

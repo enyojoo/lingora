@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { database } from "../../lib/db/server";
+import { sessionUser } from "../../lib/db/server";
 import { joinWorkspace } from "../account/actions";
 import { PublicHeader } from "../public-header";
 import { resolveInterfaceMode } from "../../lib/locale-server";
 import { translator } from "../../lib/demo";
 import { ticketPattern } from "../../lib/next-path";
+import { BusySubmit } from "../busy-submit";
 
 export default async function Join({
   searchParams,
@@ -15,9 +16,7 @@ export default async function Join({
   const mode = await resolveInterfaceMode();
   const t = translator(mode);
   const valid = ticketPattern.test(ticket);
-  const {
-    data: { user },
-  } = await (await database()).auth.getUser();
+  const user = (await sessionUser())?.user ?? null;
   const next = encodeURIComponent("/join?ticket=" + ticket);
   return (
     <>
@@ -49,7 +48,7 @@ export default async function Join({
                 <p>
                   {t("Signed in as", "Вы вошли как")} <b>{user.email}</b>
                 </p>
-                <button className="primary">{t("Join workspace", "Присоединиться")}</button>
+                <BusySubmit pending={t("Joining…", "Присоединяемся…")}>{t("Join workspace", "Присоединиться")}</BusySubmit>
               </form>
             ) : (
               <div className="panel row">

@@ -1,11 +1,21 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "../icons";
 import { Avatar } from "./avatar";
 import { chooseRole, setWorkspaceLanguage } from "./actions";
 import { signOut } from "../account/actions";
+
+function SignOutButton({ label, pending }: { label: string; pending: string }) {
+  const status = useFormStatus();
+  return (
+    <button type="submit" className="menu-item" disabled={status.pending} aria-busy={status.pending}>
+      <Icon name="signout" size={18} /> {status.pending ? pending : label}
+    </button>
+  );
+}
 
 const langs = [
   { id: "ru", label: "RU" },
@@ -71,7 +81,7 @@ export function ProfileMenu({
         {partner?.online && <span className="online-dot" aria-label={labels.online} />}
       </button>
       {open && (
-        <div className="menu-panel" role="group" aria-label={labels.account}>
+        <div className="menu-panel" role="group" aria-label={labels.account} aria-busy={pending}>
           <div className="menu-head">
             <Avatar src={photo} initial={initial} />
             <strong>{name}</strong>
@@ -174,10 +184,13 @@ export function ProfileMenu({
           <Link className="menu-item" href="/workspace/profile" onClick={() => setOpen(false)}>
             <Icon name="settings" size={18} /> {labels.settings}
           </Link>
+          {pending && (
+            <p className="menu-note" role="status">
+              {mode === "ru" ? "Секунду…" : "One moment…"}
+            </p>
+          )}
           <form action={signOut}>
-            <button type="submit" className="menu-item">
-              <Icon name="signout" size={18} /> {labels.signOut}
-            </button>
+            <SignOutButton label={labels.signOut} pending={mode === "ru" ? "Выходим…" : "Signing out…"} />
           </form>
         </div>
       )}

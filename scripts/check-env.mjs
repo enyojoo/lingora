@@ -49,19 +49,8 @@ if (["app", "production"].includes(target)) {
 }
 
 if (target === "audio") {
-  const provider = env.TTS_PROVIDER || "azure";
-  lines.push("provider: " + provider);
-  if (provider === "azure") {
-    row("AZURE_SPEECH_KEY", true, "Azure Speech resource key (Keys and Endpoint)");
-    row("AZURE_SPEECH_REGION", true, "for example westeurope", (v) => (/^[a-z0-9]+$/i.test(v) ? "" : "region id only, like westeurope"));
-  } else if (provider === "google") row("GOOGLE_TTS_API_KEY", true, "Google Cloud Text-to-Speech API key");
-  else if (provider === "openai") row("OPENAI_API_KEY", true, "OpenAI API key");
-  else if (provider === "piper") {
-    row("PIPER_MODEL_RU", true, "path to a Russian Piper .onnx voice");
-    row("PIPER_MODEL_EN", true, "path to an English Piper .onnx voice");
-  }
-  row("TTS_VOICE_RU", false, "optional voice override (default ru-RU-SvetlanaNeural)");
-  row("TTS_VOICE_EN", false, "optional voice override (default en-US-JennyNeural)");
+  row("AZURE_SPEECH_KEY", true, "Azure Speech resource key (Keys and Endpoint)");
+  row("AZURE_SPEECH_REGION", true, "for example westeurope", (v) => (/^[a-z0-9]+$/i.test(v) ? "" : "region id only, like westeurope"));
   row("NEXT_PUBLIC_SUPABASE_URL", false, "needed only with --upload");
   row("SUPABASE_SECRET_KEY", false, "needed only with --upload");
 }

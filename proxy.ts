@@ -10,7 +10,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (url && key) {
+  if (url && key && !sessionFresh(request)) {
     const db = createServerClient(url, key, {
       cookies: {
         getAll: () => request.cookies.getAll(),
@@ -48,6 +48,33 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
   return response;
+}
+
+/** Skip the Auth round trip while the access token still has a couple of minutes left. */
+function sessionFresh(request: NextRequest) {
+  const bits = request.cookies.getAll().filter((c) => /-auth-token(?:\.\d+)?$/.test(c.name));
+  const whole = bits.find((c) => c.name.endsWith("-auth-token"));
+  const raw = whole
+    ? whole.value
+    : bits
+        .sort((a, b) => Number(a.name.split(".").pop()) - Number(b.name.split(".").pop()))
+        .map((c) => c.value)
+        .join("");
+  if (!raw) return false;
+  let text = raw;
+  if (text.startsWith("base64-")) {
+    try {
+      text = Buffer.from(text.slice("base64-".length), "base64url").toString("utf8");
+    } catch {
+      return false;
+    }
+  }
+  try {
+    const expires = (JSON.parse(text) as { expires_at?: unknown }).expires_at;
+    return typeof expires === "number" && expires * 1000 > Date.now() + 120_000;
+  } catch {
+    return false;
+  }
 }
 
 export const config = {

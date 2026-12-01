@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { resolveInterfaceMode } from "../lib/locale-server";
 import { htmlLang } from "../lib/locale";
 import "./globals.css";
+import { ClickFeedback } from "./click-feedback";
 
 export const metadata: Metadata = {
   title: "Lingora",
@@ -19,7 +20,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const mode = await resolveInterfaceMode();
   return (
     <html lang={htmlLang(mode)} data-ui-mode={mode}>
-      <body>{children}</body>
+      <body>
+        <ClickFeedback />
+        {children}
+      </body>
     </html>
   );
 }

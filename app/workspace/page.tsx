@@ -1,6 +1,6 @@
 import { courseSequence, guidedPath, russianFullSequence } from "../../lib/course-sequence";
 import Link from "next/link";
-import { getWorkspace } from "../../lib/workspace";
+import { getWorkspace, getWorkspaceProfile } from "../../lib/workspace";
 import { course } from "../../lib/course";
 import { activityFor, dailyCard } from "../../lib/discover";
 import { Bilingual } from "../bilingual-text";
@@ -15,28 +15,21 @@ import { russianLayer, russianUnitIds } from "../../lib/guided-ru";
 
 export default async function Dashboard() {
   const { db, user, state } = await getWorkspace();
-  const [profile, journeys, progress, invites] = await Promise.all([
-    db
-      .from("profiles")
-      .select(
-        "display_name,mode,theme,preferred_address,interests,favourite_food,learning_goal,study_schedule,preferred_minutes"
-      )
-      .eq("id", user.id)
-      .maybeSingle(),
-    state?.journey
-      ? db
-          .from("learning_journeys")
-          .select("id,teacher_id,learner_id,space_id,source_lang,target_lang")
-          .eq("id", state.journey)
-      : Promise.resolve({ data: [], error: null }),
-    db
-      .from("lesson_progress")
-      .select("journey_id,unit_id,activity_id,completed_at,updated_at")
-      .order("updated_at", { ascending: false }),
-    db
-      .from("guided_lessons")
-      .select("journey_id,unit_id,social")
-      .in("social", ["invite", "offer", "joined"]),
+  const journeyId = state?.journey;
+  const [profile, journeys, progress, invites, care] = await Promise.all([
+    getWorkspaceProfile(),
+    journeyId
+      ? db.from("learning_journeys").select("id,teacher_id,learner_id,source_lang").eq("id", journeyId)
+      : { data: [], error: null },
+    journeyId
+      ? db.from("lesson_progress").select("unit_id,completed_at").eq("journey_id", journeyId)
+          .order("updated_at", { ascending: false })
+      : { data: [], error: null },
+    journeyId
+      ? db.from("guided_lessons").select("unit_id,social").eq("journey_id", journeyId)
+          .in("social", ["invite", "offer", "joined"])
+      : { data: [], error: null },
+    state?.partner && journeyId ? loadCare(db, user.id) : null,
   ]);
   if (profile.error || journeys.error || progress.error || invites.error)
     throw Error("Could not load workspace");
@@ -50,17 +43,11 @@ export default async function Dashboard() {
     paired = Boolean(state?.partner),
     partnerName = state?.partner?.name ?? null;
 
-  // Ideas for showing care. Skipped quietly on a database without the insights tables.
-  const myInsights = await db.from("insights").select("love_receive,personality").eq("user_id", user.id).maybeSingle();
-  const careReady = !myInsights.error && paired;
-  const sharedInsights = careReady ? ((await db.rpc("partner_insights")).data as SharedInsights) : null;
-  const careFeedback = careReady ? ((await db.from("care_feedback").select("idea_id,status")).data ?? []) : [];
+  const sharedInsights = care?.shared;
   const careName = partnerName || t("your partner", "вашего партнёра");
-  const careIdeas = careReady
-    ? buildIdeas({ mode, userId: user.id, shared: sharedInsights, feedback: careFeedback, partnerNative: state?.partner?.native, myNative: state?.native, count: 3 })
+  const careIdeas = care
+    ? buildIdeas({ mode, userId: user.id, shared: care.shared, feedback: care.feedback, partnerNative: state?.partner?.native, myNative: state?.native, count: 3 })
     : [];
-  const tookAny = Boolean(myInsights.data?.love_receive || myInsights.data?.personality);
-
   return (
     <main className="home">
       {state && !state.native && <NativeChooser mode={mode} />}
@@ -103,7 +90,7 @@ export default async function Dashboard() {
       )}
       {(active ? [active] : []).map((j) => {
         const teacher = j.teacher_id === user.id;
-        const rows = progress.data.filter((x) => x.journey_id === j.id),
+        const rows = progress.data,
           done = new Set(rows.filter((x) => x.completed_at).map((x) => x.unit_id));
         // en→ru journeys teach Russian: same lessons, mirrored, Month 1 available so far.
         const reversed = j.source_lang === "en";
@@ -131,10 +118,10 @@ export default async function Dashboard() {
             ? Number(resume.slice(-1))
             : 6;
         const pendingInvite = invites.data.filter(
-          (i) => i.journey_id === j.id && i.social === (teacher ? "invite" : "offer")
+          (i) => i.social === (teacher ? "invite" : "offer")
         );
         const shared = invites.data.filter(
-          (i) => i.journey_id === j.id && i.social === "joined"
+          (i) => i.social === "joined"
         );
         const base = "/workspace/" + j.id + "/";
         const tiles: [string, IconName, string, string, string, string][] = [
@@ -329,7 +316,7 @@ export default async function Dashboard() {
               </div>
             </section>
 
-            {careReady && (
+            {care && (
               <section className="care-home" aria-labelledby="care-title">
                 <div className="section-lead">
                   <h2 id="care-title">
@@ -337,7 +324,7 @@ export default async function Dashboard() {
                   </h2>
                   <Link href="/workspace/insights">{t("All ideas and your results", "Все идеи и ваши результаты")} →</Link>
                 </div>
-                {!tookAny && (
+                {!care.tookAny && (
                   <div className="together-bar" role="status">
                     <Icon name="sparkles" size={22} />
                     <p>{t("Take the 3 minute love language quiz so your partner gets ideas for you too.", "Пройдите опрос о языках любви на 3 минуты, чтобы и партнёр получал идеи для вас.")}</p>
@@ -455,4 +442,18 @@ export default async function Dashboard() {
 
     </main>
   );
+}
+
+async function loadCare(db: Awaited<ReturnType<typeof getWorkspace>>["db"], userId: string) {
+  const own = await db.from("insights").select("love_receive,personality").eq("user_id", userId).maybeSingle();
+  if (own.error) return null;
+  const [partner, feedback] = await Promise.all([
+    db.rpc("partner_insights"),
+    db.from("care_feedback").select("idea_id,status"),
+  ]);
+  return {
+    tookAny: Boolean(own.data?.love_receive || own.data?.personality),
+    shared: partner.data as SharedInsights,
+    feedback: feedback.data ?? [],
+  };
 }

@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { assignedSteps, assignmentLabels } from "../../lib/study";
 import { translator, type Mode, type Translate } from "../../lib/demo";
@@ -31,15 +30,13 @@ export type HomeworkItem = {
 };
 type Lesson = { id: string; en: string; ru: string };
 function useMutation(t: Translate) {
-  const router = useRouter(),
-    [busy, start] = useTransition(),
+  const [busy, start] = useTransition(),
     [message, say] = useState("");
   function run(fn: () => Promise<void>) {
     start(async () => {
       say("");
       try {
         await fn();
-        router.refresh();
         say(t("Saved", "Сохранено"));
       } catch {
         say(
@@ -51,7 +48,7 @@ function useMutation(t: Translate) {
       }
     });
   }
-  return { busy, message, run };
+  return { busy, message: busy ? t("Saving…", "Сохраняем…") : message, run };
 }
 function Task({
   journey,

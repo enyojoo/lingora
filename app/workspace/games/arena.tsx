@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
@@ -8,7 +8,7 @@ import { speak, stopSpeaking } from "../../../lib/speech";
 import type { Pair, Triple } from "../../activities";
 
 type Lang = "en" | "ru";
-export type GameId = "dash" | "find" | "listen" | "build" | "scramble";
+type GameId = "dash" | "find" | "listen" | "build" | "scramble";
 
 const shuffle = <T,>(items: T[]): T[] => {
   const a = [...items];
@@ -349,15 +349,20 @@ const games: { id: GameId; icon: "layers" | "search" | "headphones" | "puzzle" |
 ];
 
 export function GameArena({
-  mode, target, journey, lesson, game, lessons, words, pool, phrases, names,
+  mode, target, journey, lesson, lessons, words, pool, phrases, names,
 }: {
-  mode: Mode; target: Lang; journey: string; lesson: string; game: GameId; lessons: LessonOption[];
+  mode: Mode; target: Lang; journey: string; lesson: string; lessons: LessonOption[];
   words: Triple[]; pool: Triple[]; phrases: Pair[]; names: [string, string];
 }) {
   const t = translator(mode);
   const router = useRouter();
-  const go = (next: { lesson?: string; game?: GameId }) =>
-    router.push("/workspace/" + journey + "/games?lesson=" + (next.lesson ?? lesson) + "&game=" + (next.game ?? game));
+  const selected = useSearchParams().get("game");
+  const game = games.find((item) => item.id === selected)?.id ?? "dash";
+  const gameUrl = (lessonId: string, gameId: GameId) =>
+    "/workspace/" + journey + "/games?" + new URLSearchParams({ lesson: lessonId, game: gameId });
+  function selectGame(id: GameId) {
+    if (id !== game) window.history.pushState(null, "", gameUrl(lesson, id));
+  }
   const sentences = phrases
     .map(([tp, np]) => ({ tp: clean(tp), np }))
     .filter((p) => p.tp.split(/\s+/).length >= 3 && !/[…/]/.test(p.tp))
@@ -374,7 +379,7 @@ export function GameArena({
           <Select
             label={t("Lesson", "Урок")}
             value={lesson}
-            onChange={(value) => go({ lesson: value })}
+            onChange={(value) => router.push(gameUrl(value, game))}
             options={lessons.map((l) => {
               const num = Number(l.id.slice(-3)) || 0;
               return { value: l.id, label: num + " · " + t(l.en, l.ru), group: t("Month", "Месяц") + " " + Math.ceil(num / 12) };
@@ -384,7 +389,7 @@ export function GameArena({
       </div>
       <div className="game-tabs" role="tablist" aria-label={t("Games", "Игры")}>
         {games.map((g) => (
-          <button key={g.id} role="tab" aria-selected={g.id === game} className="game-tab" onClick={() => go({ game: g.id })}>
+          <button key={g.id} role="tab" aria-selected={g.id === game} className="game-tab" onClick={() => selectGame(g.id)}>
             <Icon name={g.icon} size={20} />
             <span>
               <b>{t(g.en, g.ru)}</b>

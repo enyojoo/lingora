@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Bilingual } from "../bilingual-text";
-import { getWorkspace, signedPhotos } from "../../lib/workspace";
+import { getWorkspace, getWorkspaceProfile, signedPhotos } from "../../lib/workspace";
 import { translator, toMode } from "../../lib/demo";
 import { Appearance } from "./theme";
 import { NavLinks, type NavItem } from "./nav";
@@ -14,14 +14,12 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const { db, user, state, missing } = await getWorkspace();
-  const profile = await db
-    .from("profiles")
-    .select("mode,theme,display_name,preferred_address")
-    .eq("id", user.id)
-    .maybeSingle();
+  // Keep the optional photo column separate for installations on older migrations.
+  const [profile, mine] = await Promise.all([
+    getWorkspaceProfile(),
+    db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle(),
+  ]);
   const data = profile.data;
-  // Separate read so a database without the photo migration still loads.
-  const mine = await db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();
   const photos = await signedPhotos(db, [mine.data?.avatar_path, state?.partner?.avatar]);
   const myPhoto = mine.data?.avatar_path ? (photos.get(mine.data.avatar_path) ?? null) : null;
   const mode = toMode(data?.mode);

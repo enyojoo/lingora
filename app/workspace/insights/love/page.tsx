@@ -27,7 +27,7 @@ export default async function LovePage() {
           "Это повод поговорить, а не приговор. Ответы могут меняться вместе с вами."
         )}
       </p>
-      <LoveGuide mode={mode} open={!mine.data?.love_receive} />
+      <LoveGuide mode={mode} />
       <LoveFlow
         mode={mode}
         initial={{

@@ -37,10 +37,11 @@ export function NativeChooser({ mode }: { mode: Mode }) {
               })
             }
           >
-            {lang === "en" ? "English" : "Русский"}
+            {pending ? t("Saving…", "Сохраняем…") : lang === "en" ? "English" : "Русский"}
           </button>
         ))}
       </div>
+      {pending && <p role="status">{t("Saving…", "Сохраняем…")}</p>}
       {failed && <p role="alert">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>}
     </section>
   );
@@ -108,8 +109,12 @@ export function PartnerInvite({
           />
         </label>
         <div className="row">
-          <button className="primary" disabled={busy}>
-            {pendingInvite || link ? t("Create a new link", "Создать новую ссылку") : t("Create invitation link", "Создать ссылку-приглашение")}
+          <button className="primary" disabled={busy} aria-busy={busy}>
+            {busy
+              ? t("Working…", "Секунду…")
+              : pendingInvite || link
+                ? t("Create a new link", "Создать новую ссылку")
+                : t("Create invitation link", "Создать ссылку-приглашение")}
           </button>
           {pendingInvite && !link && (
             <button

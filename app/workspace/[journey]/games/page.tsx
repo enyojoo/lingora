@@ -5,9 +5,7 @@ import { course, unitContent } from "../../../../lib/course";
 import { toMode, translator } from "../../../../lib/demo";
 import { getWorkspace } from "../../../../lib/workspace";
 import { Icon } from "../../../icons";
-import { GameArena, type GameId } from "../../games/arena";
-
-const gameIds: GameId[] = ["dash", "find", "listen", "build", "scramble"];
+import { GameArena } from "../../games/arena";
 
 export default async function GamesPage({
   params,
@@ -19,7 +17,7 @@ export default async function GamesPage({
   const { journey } = await params;
   const ctx = await journeyContext(journey);
   if (!ctx) notFound();
-  const { lesson: wantedLesson, game: wantedGame } = await searchParams;
+  const { lesson: wantedLesson } = await searchParams;
   const rev = ctx.reversed;
   const idFor = (id: string) => (rev ? id.replace("ru-en-", "en-ru-") : id);
   const catalogue = course.lessons.map((l) => {
@@ -45,7 +43,6 @@ export default async function GamesPage({
   const t = translator(mode);
   const me = (profile.data?.preferred_address || profile.data?.display_name || "").trim() || t("You", "Вы");
   const partner = workspace.state?.partner?.name || t("Partner", "Партнёр");
-  const game = gameIds.includes(wantedGame as GameId) ? (wantedGame as GameId) : "dash";
   return (
     <main className="reader wide">
       <Link className="back" href="/workspace#play">
@@ -64,7 +61,6 @@ export default async function GamesPage({
         target={rev ? "ru" : "en"}
         journey={journey}
         lesson={current.id}
-        game={game}
         lessons={catalogue.map((l) => ({ id: l.id, en: l.en, ru: l.ru }))}
         words={unit.material.words}
         pool={pool}

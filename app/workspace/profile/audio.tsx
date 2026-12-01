@@ -4,6 +4,7 @@ import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
 import {
+  defaultPrefs,
   loadVoices,
   qualityLabel,
   rankVoices,
@@ -15,6 +16,7 @@ import {
   type Lang,
   type SpeechPrefs,
 } from "../../../lib/speech";
+import { studioVoices } from "../../../lib/voices";
 
 const samples: Record<Lang, string> = {
   en: "Nice to meet you. How was your day? I would like a cup of tea, please.",
@@ -26,7 +28,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   const t = translator(mode);
   const client = useSyncExternalStore(noop, () => true, () => false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [prefs, setPrefs] = useState<SpeechPrefs>(() => (typeof window === "undefined" ? { voice: { en: "", ru: "" }, rate: 0.92, slow: 0.62 } : readPrefs()));
+  const [prefs, setPrefs] = useState<SpeechPrefs>(() => (typeof window === "undefined" ? defaultPrefs : readPrefs()));
   const [studio, setStudio] = useState<boolean | null>(null);
   const [busy, setBusy] = useState<Lang | null>(null);
   const [problem, setProblem] = useState<Lang | null>(null);
@@ -43,9 +45,9 @@ export function AudioSettings({ mode }: { mode: Mode }) {
     setPrefs(next);
     writePrefs(next);
   }
-  async function test(lang: Lang) {
+  async function test(lang: Lang, restart = false) {
     setProblem(null);
-    if (busy === lang) {
+    if (busy === lang && !restart) {
       stopSpeaking();
       return setBusy(null);
     }
@@ -67,56 +69,96 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   return (
     <section className="panel" id="audio" aria-labelledby="audio-title">
       <h2 id="audio-title">{t("Audio", "Звук")}</h2>
-      <p>
-        {t(
-          "Lessons read words and phrases aloud with a voice from your device. Pick the voice that sounds most natural to you and listen to a sample.",
-          "Уроки читают слова и фразы вслух голосом вашего устройства. Выберите голос, который звучит естественнее всего, и послушайте пример."
-        )}
-      </p>
-      {studio !== null && (
-        <p className={"feedback " + (studio ? "good" : "try")}>
-          {studio
-            ? t("Studio voices are on for lessons. The settings below apply to anything else.", "Для уроков включены студийные голоса. Настройки ниже действуют для остального.")
-            : t("Lessons use your device's voices. Studio voices are not set up yet.", "Уроки используют голоса вашего устройства. Студийные голоса пока не настроены.")}
-        </p>
-      )}
-      {!supported && <p className="feedback try">{t("This browser cannot play speech.", "Этот браузер не умеет воспроизводить речь.")}</p>}
-      {supported &&
-        langs.map(([lang, name]) => {
-          const ranked = rankVoices(voices, lang);
-          const best = ranked[0];
-          return (
-            <div className="field" key={lang}>
+      {studio === null ? (
+        <p className="hint" style={{ textAlign: "left" }}>{t("Checking voices…", "Проверяем голоса…")}</p>
+      ) : studio ? (
+        <>
+          <p>
+            {t(
+              "Lessons are read aloud by studio voices, the same on every phone, tablet and computer. Choose the voice you like for each language.",
+              "Уроки читают студийные голоса, одинаковые на любом телефоне, планшете и компьютере. Выберите голос для каждого языка."
+            )}
+          </p>
+          {langs.map(([lang, name]) => (
+            <div className="field" key={lang} role="radiogroup" aria-label={name}>
               <span className="field-label">{name}</span>
-              {ranked.length === 0 ? (
-                <p className="hint" style={{ textAlign: "left" }}>
-                  {lang === "ru"
-                    ? t("No Russian voice found on this device. See the tips below to add one.", "На этом устройстве нет русского голоса. Подсказки ниже помогут добавить его.")
-                    : t("No English voice found on this device. See the tips below to add one.", "На этом устройстве нет английского голоса. Подсказки ниже помогут добавить его.")}
-                </p>
-              ) : (
-                <div className="invite-link">
-                  <Select
-                    label={name}
-                    value={prefs.voice[lang]}
-                    onChange={(value) => update({ ...prefs, voice: { ...prefs.voice, [lang]: value } })}
-                    options={[
-                      { value: "", label: t("Automatic", "Автоматически") + " · " + best.name },
-                      ...ranked.map((v) => ({
-                        value: v.voiceURI,
-                        label: v.name + " · " + v.lang + " · " + quality[qualityLabel(v, lang)],
-                      })),
-                    ]}
-                  />
-                  <button type="button" onClick={() => void test(lang)} aria-pressed={busy === lang}>
-                    <Icon name="play" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Test", "Послушать")}
-                  </button>
-                </div>
-              )}
+              <div className="voice-choices">
+                {studioVoices[lang].map((v) => {
+                  const on = (prefs.studio[lang] || studioVoices[lang][0].id) === v.id;
+                  return (
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      className={"voice-choice" + (on ? " on" : "")}
+                      key={v.id}
+                      onClick={() => {
+                        update({ ...prefs, studio: { ...prefs.studio, [lang]: v.id } });
+                        // Let the next sample use the new choice
+                        window.setTimeout(() => void test(lang, true), 0);
+                      }}
+                    >
+                      <strong>{v.name}</strong>
+                      <small>{t(v.note[0], v.note[1])}</small>
+                      {on && <Icon name="check" size={18} />}
+                    </button>
+                  );
+                })}
+                <button type="button" className="voice-test" onClick={() => void test(lang)} aria-pressed={busy === lang}>
+                  <Icon name="play" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Listen", "Послушать")}
+                </button>
+              </div>
               {problem === lang && <small role="alert" className="feedback try">{t("Could not play the sample.", "Не удалось воспроизвести пример.")}</small>}
             </div>
-          );
-        })}
+          ))}
+        </>
+      ) : (
+        <>
+          <p>
+            {t(
+              "Lessons read words and phrases aloud with a voice from your device. Pick the voice that sounds most natural to you and listen to a sample.",
+              "Уроки читают слова и фразы вслух голосом вашего устройства. Выберите голос, который звучит естественнее всего, и послушайте пример."
+            )}
+          </p>
+          {!supported && <p className="feedback try">{t("This browser cannot play speech.", "Этот браузер не умеет воспроизводить речь.")}</p>}
+          {supported &&
+            langs.map(([lang, name]) => {
+              const ranked = rankVoices(voices, lang);
+              const best = ranked[0];
+              return (
+                <div className="field" key={lang}>
+                  <span className="field-label">{name}</span>
+                  {ranked.length === 0 ? (
+                    <p className="hint" style={{ textAlign: "left" }}>
+                      {lang === "ru"
+                        ? t("No Russian voice found on this device. See the tips below to add one.", "На этом устройстве нет русского голоса. Подсказки ниже помогут добавить его.")
+                        : t("No English voice found on this device. See the tips below to add one.", "На этом устройстве нет английского голоса. Подсказки ниже помогут добавить его.")}
+                    </p>
+                  ) : (
+                    <div className="invite-link">
+                      <Select
+                        label={name}
+                        value={prefs.voice[lang]}
+                        onChange={(value) => update({ ...prefs, voice: { ...prefs.voice, [lang]: value } })}
+                        options={[
+                          { value: "", label: t("Automatic", "Автоматически") + " · " + best.name },
+                          ...ranked.map((v) => ({
+                            value: v.voiceURI,
+                            label: v.name + " · " + v.lang + " · " + quality[qualityLabel(v, lang)],
+                          })),
+                        ]}
+                      />
+                      <button type="button" onClick={() => void test(lang)} aria-pressed={busy === lang}>
+                        <Icon name="play" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Test", "Послушать")}
+                      </button>
+                    </div>
+                  )}
+                  {problem === lang && <small role="alert" className="feedback try">{t("Could not play the sample.", "Не удалось воспроизвести пример.")}</small>}
+                </div>
+              );
+            })}
+        </>
+      )}
       <div className="field">
         <span className="field-label">{t("Speed", "Скорость")}</span>
         <Select
@@ -144,6 +186,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
         />
       </div>
       <p className="hint" style={{ textAlign: "left" }}>{t("Saved on this device only.", "Сохраняется только на этом устройстве.")}</p>
+      {studio === false && (
       <details>
         <summary>{t("How to get more natural voices", "Как получить более естественные голоса")}</summary>
         <ul className="steps-list">
@@ -152,6 +195,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
           <li>{t("Android: use Chrome and install Google text-to-speech voices for both languages in Settings, Accessibility.", "Android: используйте Chrome и установите голоса Google для обоих языков в Настройках, Специальные возможности.")}</li>
         </ul>
       </details>
+      )}
     </section>
   );
 }

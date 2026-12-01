@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { startTransition, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { touchPresence } from "./actions";
 
@@ -8,22 +8,22 @@ export function PresencePing({ hasPartner }: { hasPartner: boolean }) {
   const router = useRouter();
   useEffect(() => {
     let live = true;
-    const ping = async () => {
+    const touch = () => {
       if (!live || document.hidden) return;
-      try {
-        await touchPresence();
-        if (hasPartner) router.refresh();
-      } catch {
+      void touchPresence().catch(() => {
         /* presence is best effort */
-      }
+      });
     };
-    void ping();
-    const timer = setInterval(ping, 60000);
-    document.addEventListener("visibilitychange", ping);
+    touch();
+    const timer = setInterval(() => {
+      touch();
+      if (hasPartner) startTransition(() => router.refresh());
+    }, 60000);
+    document.addEventListener("visibilitychange", touch);
     return () => {
       live = false;
       clearInterval(timer);
-      document.removeEventListener("visibilitychange", ping);
+      document.removeEventListener("visibilitychange", touch);
     };
   }, [hasPartner, router]);
   return null;

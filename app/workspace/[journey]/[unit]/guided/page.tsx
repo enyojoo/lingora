@@ -9,14 +9,20 @@ import {GuidedLesson} from "../../../guided-player";
 export default async function Page({params}:{params:Promise<{journey:string;unit:string}>}){
  const {journey,unit}=await params,ctx=await journeyContext(journey);
  if(!ctx)notFound();
- const journeyRow=await ctx.db.from("learning_journeys").select("learner_id,source_lang").eq("id",journey).single();
- if(journeyRow.error)throw Error("Could not open lesson");
- const learnerId=journeyRow.data.learner_id;
- if((journeyRow.data.source_lang==="en")!==unit.startsWith("en-ru-"))notFound();
- const [profile,learner,saved,materials]=await Promise.all([ctx.db.from("profiles").select("mode,preferred_minutes,favourite_food,interests").eq("id",ctx.user.id).single(),learnerId?ctx.db.from("profiles").select("favourite_food,interests").eq("id",learnerId).maybeSingle():Promise.resolve({data:{favourite_food:"",interests:""},error:null}),ctx.db.from("guided_lessons").select("*").eq("journey_id",journey).eq("unit_id",unit).maybeSingle(),ctx.db.from("lesson_materials").select("id,kind,en,ru").match({journey_id:journey,unit_id:unit}).order("id")]);
- if(profile.error||learner.error||saved.error||materials.error)throw Error("Could not open lesson");
+ const learnerId = ctx.journey.learner_id;
+ if (ctx.reversed !== unit.startsWith("en-ru-")) notFound();
+ const [profile, partnerLearner, saved, materials] = await Promise.all([
+   ctx.db.from("profiles").select("mode,preferred_minutes,favourite_food,interests").eq("id", ctx.user.id).single(),
+   learnerId && learnerId !== ctx.user.id
+     ? ctx.db.from("profiles").select("favourite_food,interests").eq("id", learnerId).maybeSingle()
+     : null,
+   ctx.db.from("guided_lessons").select("*").eq("journey_id", journey).eq("unit_id", unit).maybeSingle(),
+   ctx.db.from("lesson_materials").select("id,kind,en,ru").match({journey_id: journey, unit_id: unit}).order("id"),
+ ]);
+ if (profile.error || partnerLearner?.error || saved.error || materials.error) throw Error("Could not open lesson");
+ const learner = learnerId === ctx.user.id ? profile.data : partnerLearner?.data;
  const teacherWords=materials.data.filter(m=>m.kind==="word").map(m=>({en:m.en,ru:m.ru}));
- const learnerData={favourite_food:learner.data?.favourite_food??"",interests:learner.data?.interests??""};
+ const learnerData={favourite_food:learner?.favourite_food??"",interests:learner?.interests??""};
  const course=guidedCourse(unit,{favouriteFood:learnerData.favourite_food,teacherWords});
  if(!course)notFound();
  const mode=toMode(profile.data.mode),t=translator(mode);

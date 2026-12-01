@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
-import { audioKey, matchesLang, rankVoices, speechChunks, speechText, qualityLabel } from "../lib/speech.ts";
+import { audioKey, matchesLang, parseManifest, rankVoices, speechChunks, speechText, qualityLabel, studioRate, defaultPrefs } from "../lib/speech.ts";
+import { allStudioVoices, studioVoiceFor, studioVoices } from "../lib/voices.ts";
 
 const v = (name, lang, local = true) => ({ name, lang, voiceURI: name, localService: local });
 
@@ -42,8 +43,34 @@ test("voice ranking prefers natural voices and buries novelty voices", () => {
 });
 
 test("studio audio keys match the generator script", async () => {
-  for (const [lang, text] of [["ru", "Привет."], ["en", "Nice to meet you."]])
-    assert.equal(await audioKey(lang, text), createHash("sha1").update(lang + "|" + text).digest("hex").slice(0, 16));
+  for (const [voice, text] of [["ru-svetlana", "Привет."], ["en-gb-ryan", "Nice to meet you."]])
+    assert.equal(await audioKey(voice, text), createHash("sha1").update(voice + "|" + text).digest("hex").slice(0, 16));
+  // The same words in two voices are different files
+  assert.notEqual(await audioKey("ru-svetlana", "Привет."), await audioKey("ru-dmitry", "Привет."));
+});
+
+test("the studio catalog is small: two voices per language, unique ids, valid Azure names", () => {
+  assert.equal(studioVoices.ru.length, 2);
+  assert.equal(studioVoices.en.length, 2);
+  assert.equal(new Set(allStudioVoices.map((v) => v.id)).size, 4);
+  assert.deepEqual(studioVoices.en.map((v) => v.azure.slice(0, 5)), ["en-US", "en-GB"]);
+  for (const v of studioVoices.ru) assert.match(v.azure, /^ru-RU-\w+Neural$/);
+  assert.equal(studioVoiceFor("ru", "ru-dmitry").id, "ru-dmitry");
+  assert.equal(studioVoiceFor("ru", "bogus").id, "ru-svetlana");
+  assert.equal(studioVoiceFor("en", "ru-dmitry").id, "en-us-jenny", "a voice of another language is never used");
+});
+
+test("manifest parsing accepts only the current format", () => {
+  const m = parseManifest({ version: 2, ext: "mp3", voices: { "ru-svetlana": ["a", "b"], "en-us-jenny": ["c"] } });
+  assert.ok(m && m.voices.get("ru-svetlana").has("b") && m.ext === "mp3");
+  assert.equal(parseManifest({ version: 1, en: [], ru: [] }), null);
+  assert.equal(parseManifest(null), null);
+});
+
+test("studio playback speed follows the speed settings", () => {
+  assert.equal(studioRate(defaultPrefs, false), 1);
+  assert.ok(studioRate({ ...defaultPrefs, rate: 1.05 }, false) > 1);
+  assert.ok(studioRate(defaultPrefs, true) < 0.8);
 });
 
 test("language matching handles three-letter Android codes", () => {

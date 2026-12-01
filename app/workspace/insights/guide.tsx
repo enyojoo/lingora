@@ -3,11 +3,11 @@ import { loveGuide, loveKeys, loveMeta } from "../../../lib/insights";
 import type { Mode } from "../../../lib/demo";
 
 /** What each love language means, with everyday examples. */
-export function LoveGuide({ mode, open = false }: { mode: Mode; open?: boolean }) {
+export function LoveGuide({ mode }: { mode: Mode }) {
   const t = (en: string, ru: string) => (mode === "ru" ? ru : en);
   const pick = (p: readonly [string, string]) => (mode === "ru" ? p[1] : p[0]);
   return (
-    <details className="panel guide" open={open}>
+    <details className="panel guide">
       <summary>
         <Icon name="book" size={20} /> {t("What are the five love languages?", "Что такое пять языков любви?")}
       </summary>

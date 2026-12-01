@@ -282,7 +282,7 @@ export function GuidedLesson({
       window.removeEventListener("focus", refresh);
       void client.removeChannel(channel);
     };
-  }, [journey, unit, t]);
+  }, [journey, unit]);
 
   async function move(action: string) {
     if (busy) return;

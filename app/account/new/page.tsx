@@ -6,6 +6,7 @@ import { PublicHeader, signedIn } from "../../public-header";
 import { resolveInterfaceMode } from "../../../lib/locale-server";
 import { translator } from "../../../lib/demo";
 import { safeNext } from "../../../lib/next-path";
+import { BusySubmit } from "../../busy-submit";
 
 export default async function NewAccount({
   searchParams,
@@ -88,7 +89,7 @@ export default async function NewAccount({
                 "Я понимаю: заметки и записи остаются личными, пока я ими не поделюсь."
               )}
             </label>
-            <button className="primary">{t("Create account", "Создать аккаунт")}</button>
+            <BusySubmit pending={t("Creating your space…", "Создаём пространство…")}>{t("Create account", "Создать аккаунт")}</BusySubmit>
           </form>
         ) : null}
         <p>

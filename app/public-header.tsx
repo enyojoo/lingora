@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { LanguagePicker } from "./language-picker";
 import { resolveInterfaceMode } from "../lib/locale-server";
-import { configured, database } from "../lib/db/server";
+import { configured, sessionUser } from "../lib/db/server";
 import { translator } from "../lib/demo";
 
 /** Whether this visitor already has a session. Never throws: public pages must render regardless. */
 export async function signedIn() {
   if (!configured()) return false;
   try {
-    const { data } = await (await database()).auth.getUser();
-    return Boolean(data.user);
+    return Boolean(await sessionUser());
   } catch {
     return false;
   }

@@ -27,14 +27,35 @@ export async function database() {
     }
   );
 }
+export type SessionUser = {
+  id: string;
+  email: string | null;
+  user_metadata: { native_lang?: string; display_name?: string };
+};
+
+/** Verifies the session. Asymmetric keys are checked locally; a symmetric secret falls back to one Auth request. */
+export async function sessionUser() {
+  const db = await database();
+  const { data, error } = await db.auth.getClaims();
+  const claims = data?.claims;
+  if (error || !claims?.sub) return null;
+  const meta = claims.user_metadata;
+  const record = meta && typeof meta === "object" ? meta : {};
+  return {
+    db,
+    user: {
+      id: String(claims.sub),
+      email: typeof claims.email === "string" ? claims.email : null,
+      user_metadata: record as SessionUser["user_metadata"],
+    } satisfies SessionUser,
+  };
+}
+
 export async function account() {
   if (!configured()) redirect("/account");
-  const db = await database();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect("/account");
-  return { db, user };
+  const session = await sessionUser();
+  if (!session) redirect("/account");
+  return session;
 }
 export async function journeyContext(id: string) {
   const { db, user } = await account();

@@ -45,6 +45,15 @@ export const getWorkspace = cache(async () => {
   return { db, user, state, missing };
 });
 
+/** Layout and dashboard share this read within the current React server render. */
+export const getWorkspaceProfile = cache(async () => {
+  const { db, user } = await getWorkspace();
+  return db.from("profiles")
+    .select("mode,theme,display_name,preferred_address,preferred_minutes")
+    .eq("id", user.id)
+    .maybeSingle();
+});
+
 /** One-hour signed links for private profile photos. Missing or unreadable photos are simply omitted. */
 export async function signedPhotos(
   db: Awaited<ReturnType<typeof getWorkspace>>["db"],

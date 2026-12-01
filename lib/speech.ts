@@ -2,7 +2,9 @@
  * Natural-sounding browser speech for English and Russian.
  * Pure helpers (ranking, text preparation) are testable; browser calls are guarded for SSR.
  */
-export type Lang = "en" | "ru";
+import { studioVoiceFor, type Lang } from "./voices.ts";
+
+export type { Lang };
 
 /** Voices that exist on many systems but sound like novelty or very old synthesizers. */
 const novelty = new Set(
@@ -89,15 +91,18 @@ export function speechChunks(text: string): string[] {
 }
 
 /* ───────────── browser side ───────────── */
-export type SpeechPrefs = { voice: Record<Lang, string>; rate: number; slow: number };
+/** `voice` is the device voice (fallback); `studio` is the chosen studio voice id per language. */
+export type SpeechPrefs = { voice: Record<Lang, string>; studio: Record<Lang, string>; rate: number; slow: number };
 const key = "lingora-speech";
-const defaults: SpeechPrefs = { voice: { en: "", ru: "" }, rate: 0.92, slow: 0.62 };
+export const defaultPrefs: SpeechPrefs = { voice: { en: "", ru: "" }, studio: { en: "", ru: "" }, rate: 0.92, slow: 0.62 };
+const defaults = defaultPrefs;
 
 export function readPrefs(): SpeechPrefs {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || "{}");
     return {
       voice: { en: String(raw.voice?.en ?? ""), ru: String(raw.voice?.ru ?? "") },
+      studio: { en: studioVoiceFor("en", raw.studio?.en).id, ru: studioVoiceFor("ru", raw.studio?.ru).id },
       rate: Math.min(1.3, Math.max(0.6, Number(raw.rate) || defaults.rate)),
       slow: Math.min(0.9, Math.max(0.4, Number(raw.slow) || defaults.slow)),
     };
@@ -150,20 +155,29 @@ export async function pickVoice(lang: Lang): Promise<SpeechSynthesisVoice | null
 /** Base URL of the generated audio and its manifest. Empty when no studio audio is set up. */
 const studioBase = (process.env.NEXT_PUBLIC_AUDIO_BASE || "").replace(/\/$/, "");
 
-/** Same key the generator script writes: sha-1 of "lang|prepared text", first 16 hex characters. */
-export async function audioKey(lang: Lang, prepared: string) {
-  const bytes = new TextEncoder().encode(lang + "|" + prepared);
+/** Same key the generator script writes: sha-1 of "voiceId|prepared text", first 16 hex characters. */
+export async function audioKey(voiceId: string, prepared: string) {
+  const bytes = new TextEncoder().encode(voiceId + "|" + prepared);
   const digest = await crypto.subtle.digest("SHA-1", bytes);
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 }
 
-type Manifest = { en: string[]; ru: string[]; ext?: string };
-let manifest: Promise<{ en: Set<string>; ru: Set<string>; ext: string } | null> | null = null;
+export type Manifest = { ext: "mp3" | "wav"; voices: Map<string, Set<string>> };
+/** Reads manifest.json: `{ version: 2, ext, voices: { "<voice id>": ["<key>", ...] } }`. Anything else is "no studio audio". */
+export function parseManifest(json: unknown): Manifest | null {
+  const m = json as { version?: number; ext?: string; voices?: Record<string, unknown> } | null;
+  if (!m || m.version !== 2 || !m.voices || typeof m.voices !== "object") return null;
+  const voices = new Map<string, Set<string>>();
+  for (const [id, keys] of Object.entries(m.voices)) if (Array.isArray(keys)) voices.set(id, new Set(keys.map(String)));
+  return { ext: m.ext === "wav" ? "wav" : "mp3", voices };
+}
+
+let manifest: Promise<Manifest | null> | null = null;
 function loadManifest() {
   if (!studioBase) return Promise.resolve(null);
   manifest ??= fetch(studioBase + "/manifest.json")
-    .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : null))
-    .then((m) => (m ? { en: new Set(m.en), ru: new Set(m.ru), ext: m.ext === "wav" ? "wav" : "mp3" } : null))
+    .then((r) => (r.ok ? r.json() : null))
+    .then(parseManifest)
     .catch(() => null);
   return manifest;
 }
@@ -172,14 +186,21 @@ export async function studioAvailable() {
   return (await loadManifest()) !== null;
 }
 
+/** Studio files are recorded at a natural pace; map the device speed settings onto playback speed. */
+export function studioRate(prefs: SpeechPrefs, slow: boolean) {
+  return slow ? Math.min(1, Math.max(0.5, prefs.slow + 0.08)) : Math.min(1.25, Math.max(0.75, prefs.rate / 0.92));
+}
+
 let current: HTMLAudioElement | null = null;
 async function playStudio(prepared: string, lang: Lang, slow: boolean): Promise<boolean> {
   const known = await loadManifest();
   if (!known) return false;
-  const key = await audioKey(lang, prepared);
-  if (!known[lang].has(key)) return false;
-  const audio = new Audio(`${studioBase}/${lang}/${key}.${known.ext}`);
-  audio.playbackRate = slow ? 0.7 : 1;
+  const prefs = readPrefs();
+  const voice = studioVoiceFor(lang, prefs.studio[lang]);
+  const key = await audioKey(voice.id, prepared);
+  if (!known.voices.get(voice.id)?.has(key)) return false;
+  const audio = new Audio(`${studioBase}/${voice.id}/${key}.${known.ext}`);
+  audio.playbackRate = studioRate(prefs, slow);
   current = audio;
   await new Promise<void>((resolve, reject) => {
     audio.onended = () => resolve();

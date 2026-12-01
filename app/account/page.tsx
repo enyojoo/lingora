@@ -8,6 +8,7 @@ import { accountCopy } from "../../lib/public-copy";
 import { safeNext } from "../../lib/next-path";
 import { translator } from "../../lib/demo";
 import Link from "next/link";
+import { BusySubmit } from "../busy-submit";
 
 export default async function Account({
   searchParams,
@@ -53,7 +54,7 @@ export default async function Account({
                 autoComplete="current-password"
               />
             </label>
-            <button className="primary">{copy.submit}</button>
+            <BusySubmit pending={translator(mode)("Signing in…", "Входим…")}>{copy.submit}</BusySubmit>
           </form>
           <p>
             <Link href="/account/forgot">{copy.forgot}</Link>

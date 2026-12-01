@@ -5,7 +5,7 @@ export function landingCopy(mode: Mode) {
   const t = translator(mode);
   return {
     titleLine1: t("Speak each other’s language.", "Говорите на языке друг друга."),
-    titleLine2: t("Understand each other’s heart.", "Понимайте друг друга по-настоящему."),
+    titleLine2: t("Understand each other’s heart.", "Понимайте друг друга по\u2011настоящему."),
     subtitle: t(
       "A private space for couples from different languages and cultures: guided lessons, playful games, and gentle tools to learn how you each give and feel love.",
       "Личное пространство для пар из разных языков и культур: уроки, игры и бережные инструменты, чтобы понять, как каждый из вас проявляет и чувствует любовь."
