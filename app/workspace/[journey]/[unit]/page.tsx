@@ -8,6 +8,7 @@ import { translator, toMode } from "../../../../lib/demo";
 import { lessonSteps, reviewSteps } from "../../../../lib/activities";
 import { Icon } from "../../../icons";
 import { Player } from "../../player";
+import { titled } from "../../../../lib/locale-server";
 export default async function Page({
   searchParams,
   params,
@@ -130,3 +131,5 @@ export default async function Page({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Lesson", "Урок");

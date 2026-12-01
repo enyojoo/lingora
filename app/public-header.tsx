@@ -27,7 +27,7 @@ export async function PublicHeader() {
       <div className="header-end">
         {here && (
           <Link className="btn primary compact" href="/workspace">
-            {t("Open workspace", "Открыть пространство")}
+            {t("Open app", "Открыть приложение")}
           </Link>
         )}
         <LanguagePicker current={mode} placement="header" />

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { translator, toMode } from "../../../../lib/demo";
 import { unitContent } from "../../../../lib/course";
+import { titled } from "../../../../lib/locale-server";
 export default async function Notes({
   params,
 }: {
@@ -57,3 +58,5 @@ export default async function Notes({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Private notes", "Личные заметки");

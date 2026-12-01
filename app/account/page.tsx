@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { configured } from "../../lib/db/server";
 import { SignInForm } from "./forms";
 import { PublicHeader, signedIn } from "../public-header";
-import { resolveInterfaceMode } from "../../lib/locale-server";
+import { resolveInterfaceMode, titled } from "../../lib/locale-server";
 import { Bilingual } from "../bilingual-text";
 import { accountCopy } from "../../lib/public-copy";
 import { safeNext } from "../../lib/next-path";
@@ -48,3 +48,5 @@ export default async function Account({
     </>
   );
 }
+
+export const generateMetadata = () => titled("Sign in", "Вход");

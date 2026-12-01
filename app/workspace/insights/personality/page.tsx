@@ -4,6 +4,7 @@ import { toMode, translator } from "../../../../lib/demo";
 import { Icon } from "../../../icons";
 import { PersonalityFlow } from "../flows";
 
+import { titled } from "../../../../lib/locale-server";
 export default async function PersonalityPage() {
   const { db, user } = await getWorkspace();
   const { data } = await db.from("profiles").select("mode").eq("id", user.id).single();
@@ -26,3 +27,5 @@ export default async function PersonalityPage() {
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Personality", "Личность");

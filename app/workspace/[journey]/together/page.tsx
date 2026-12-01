@@ -7,6 +7,7 @@ import { TogetherHub } from "../../together-hub";
 import { course } from "../../../../lib/course";
 import { russianLayer, russianUnitIds } from "../../../../lib/guided-ru";
 import { currentLessonId } from "../../../../lib/course-sequence";
+import { titled } from "../../../../lib/locale-server";
 export default async function Page({
   params,
 }: {
@@ -58,3 +59,5 @@ export default async function Page({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Together", "Вместе");

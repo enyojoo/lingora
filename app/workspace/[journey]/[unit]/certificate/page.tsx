@@ -4,6 +4,7 @@ import { journeyContext } from "../../../../../lib/db/server";
 import { course, unitContent } from "../../../../../lib/course";
 import { translator, toMode } from "../../../../../lib/demo";
 import { Print } from "./print";
+import { titled } from "../../../../../lib/locale-server";
 export default async function Page({
   params,
 }: {
@@ -51,3 +52,5 @@ export default async function Page({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Certificate", "Сертификат");

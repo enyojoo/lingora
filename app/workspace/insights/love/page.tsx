@@ -6,6 +6,7 @@ import { Icon } from "../../../icons";
 import { LoveFlow } from "../flows";
 import { LoveGuide } from "../guide";
 
+import { titled } from "../../../../lib/locale-server";
 export default async function LovePage() {
   const { db, user } = await getWorkspace();
   const [profile, mine] = await Promise.all([
@@ -39,3 +40,5 @@ export default async function LovePage() {
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Love languages", "Языки любви");

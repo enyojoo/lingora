@@ -6,6 +6,7 @@ import { ProfileEditor } from "./editor";
 import { PhotoEditor } from "./photo";
 import { AudioSettings } from "./audio";
 
+import { titled } from "../../../lib/locale-server";
 export default async function ProfilePage() {
   const { db, user, state } = await getWorkspace();
   const { data, error } = await db
@@ -88,3 +89,5 @@ export default async function ProfilePage() {
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Profile", "Профиль");

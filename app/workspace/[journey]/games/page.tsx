@@ -8,6 +8,7 @@ import { Icon } from "../../../icons";
 import { GameArena } from "../../games/arena";
 import { loadOpenDuel } from "../../../../lib/duel-open";
 
+import { titled } from "../../../../lib/locale-server";
 export default async function GamesPage({
   params,
   searchParams,
@@ -99,3 +100,5 @@ export default async function GamesPage({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Games", "Игры");

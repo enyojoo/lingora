@@ -2,6 +2,7 @@ import { toMode } from "../../../../lib/demo";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { BackupForm } from "./form";
+import { titled } from "../../../../lib/locale-server";
 export default async function Page({
   params,
 }: {
@@ -24,3 +25,5 @@ export default async function Page({
     />
   );
 }
+
+export const generateMetadata = () => titled("Backup", "Копия прогресса");

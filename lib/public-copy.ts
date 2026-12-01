@@ -11,7 +11,7 @@ export function landingCopy(mode: Mode) {
       "Личное пространство для пар из разных языков и культур: уроки, игры и бережные инструменты, чтобы понять, как каждый из вас проявляет и чувствует любовь."
     ),
     tagline: t("Learn a language. Discover each other.", "Учите язык. Узнавайте друг друга."),
-    open: t("Open your workspace", "Открыть пространство"),
+    open: t("Open app", "Открыть приложение"),
     signIn: t("Sign in", "Войти"),
     create: t("Create your space", "Создать пространство"),
     featuresTitle: t("Everything two people need to learn together", "Всё, что нужно двоим, чтобы учиться вместе"),

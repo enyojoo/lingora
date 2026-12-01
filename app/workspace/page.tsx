@@ -19,6 +19,7 @@ import { parseActivity, type LearnerActivity } from "../../lib/teacher-view";
 import { learnerHomework, teacherHomework, type HomeworkSummaryItem } from "../../lib/homework-view";
 import { loadOpenDuel } from "../../lib/duel-open";
 
+import { titled } from "../../lib/locale-server";
 export default async function Dashboard() {
   const { db, user, state } = await getWorkspace();
   const journeyId = state?.journey;
@@ -190,7 +191,6 @@ export default async function Dashboard() {
                   <p className="role-pill">
                     <Icon name={teacher ? "teach" : "book"} size={14} />
                     {teacher ? t("Teaching space", "Пространство преподавателя") : t("Learning space", "Пространство ученика")}
-                    {partnerName ? " · " + partnerName : ""}
                   </p>
                 </div>
                 <h1>{hello}</h1>
@@ -553,3 +553,5 @@ async function loadActivity(db: Awaited<ReturnType<typeof getWorkspace>>["db"], 
   const { data, error } = await db.rpc("learner_activity", { journey: journeyId });
   return error ? null : parseActivity(data);
 }
+
+export const generateMetadata = () => titled("Home", "Главная");

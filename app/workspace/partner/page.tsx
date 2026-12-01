@@ -11,6 +11,7 @@ import { onThisDay } from "../../../lib/memories";
 import { StoryCard } from "./story";
 import { Milestones, type MemoryChoice, type Milestone } from "./milestones";
 
+import { titled } from "../../../lib/locale-server";
 function ago(iso: string, mode: Mode) {
   const minutes = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
   const rtf = new Intl.RelativeTimeFormat(mode === "en" ? "en" : "ru", { numeric: "auto" });
@@ -266,3 +267,5 @@ export default async function PartnerPage() {
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Partner", "Партнёр");

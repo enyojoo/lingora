@@ -408,7 +408,9 @@ footer {
     inset: auto 0 0 0;
     z-index: 40;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* However many tabs the person has (3 or 4), they share the width equally. */
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 2px;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -5849,4 +5851,13 @@ video.mem-viewer-img {
   .date-pop .date-day {
     min-height: 44px;
   }
+}
+
+/* Every page inside the workspace shares Home's width (the sign-in and invite pages keep their narrow one). */
+.workspace-pages {
+  display: contents;
+}
+.workspace-pages .reader,
+.workspace-pages .reader.wide {
+  max-width: 1120px;
 }

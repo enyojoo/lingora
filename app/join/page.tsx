@@ -2,7 +2,7 @@ import Link from "next/link";
 import { sessionUser } from "../../lib/db/server";
 import { joinWorkspace } from "../account/actions";
 import { PublicHeader } from "../public-header";
-import { resolveInterfaceMode } from "../../lib/locale-server";
+import { resolveInterfaceMode, titled } from "../../lib/locale-server";
 import { translator } from "../../lib/demo";
 import { ticketPattern } from "../../lib/next-path";
 import { BusySubmit } from "../busy-submit";
@@ -72,3 +72,5 @@ export default async function Join({
     </>
   );
 }
+
+export const generateMetadata = () => titled("Join your partner", "Присоединиться к партнёру");

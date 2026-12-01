@@ -39,14 +39,17 @@ export default async function Layout({
       label: teaching ? label("Teach", "Преподаю") : label("My course", "Мой курс"),
       current: "exact",
     },
-    teaching
-      ? {
-          href: base ? base + "homework" : "/workspace",
-          icon: <Icon name="homework" size={22} />,
-          label: label("Assignments", "Задания"),
-          current: "/homework",
-        }
-      : { href: "/workspace#play", icon: <Icon name="play" size={22} />, label: label("Play", "Практика") },
+    // Learners start from My course (the games are on that page), so there is no separate Play tab.
+    ...(teaching
+      ? [
+          {
+            href: base ? base + "homework" : "/workspace",
+            icon: <Icon name="homework" size={22} />,
+            label: label("Assignments", "Задания"),
+            current: "/homework",
+          },
+        ]
+      : []),
     {
       href: base ? base + "together" : "/workspace",
       icon: <Icon name="together" size={22} />,
@@ -131,7 +134,8 @@ export default async function Layout({
           </Suspense>
         </div>
       </header>
-      {children}
+      {/* One page width for every workspace page, the same as Home. */}
+      <div className="workspace-pages">{children}</div>
       <NavLinks items={items} className="tabbar" />
     </>
   );

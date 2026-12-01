@@ -5,6 +5,7 @@ import { activities, type Activity } from "../../../../../lib/discover";
 import { translator, toMode } from "../../../../../lib/demo";
 import { SameDevice } from "../../../pass-play";
 import { lessonDeckFor } from "../../../../../lib/lesson-deck";
+import { titled } from "../../../../../lib/locale-server";
 export default async function Page({
   params,
   searchParams,
@@ -47,3 +48,5 @@ export default async function Page({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Together", "Вместе");

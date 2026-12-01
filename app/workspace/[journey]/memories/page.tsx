@@ -6,6 +6,7 @@ import { dayIn } from "../../../../lib/today";
 import { sortEntries, type MemoryEntry, type MemoryFile } from "../../../../lib/memories";
 import { Memories } from "../../memories";
 
+import { titled } from "../../../../lib/locale-server";
 type Row = {
   id: string;
   owner_id: string;
@@ -87,3 +88,5 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     />
   );
 }
+
+export const generateMetadata = () => titled("Memories", "Воспоминания");

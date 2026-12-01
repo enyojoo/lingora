@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon, IconBadge, type IconName } from "./icons";
 import { Cover } from "./cover";
@@ -5,6 +6,13 @@ import { HeroTitle, splitBilingualLine } from "./hero-title";
 import { PublicHeader, signedIn } from "./public-header";
 import { resolveInterfaceMode } from "../lib/locale-server";
 import { landingCopy } from "../lib/public-copy";
+import { siteMeta } from "../lib/site-meta";
+
+/** The landing page is the one page that should be found: its own full title, and its own address as canonical. */
+export async function generateMetadata(): Promise<Metadata> {
+  const mode = await resolveInterfaceMode();
+  return { title: { absolute: siteMeta[mode].title }, alternates: { canonical: "/" } };
+}
 
 export default async function Landing() {
   const mode = await resolveInterfaceMode();

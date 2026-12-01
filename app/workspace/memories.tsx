@@ -64,7 +64,7 @@ export function Memories({
   ];
 
   return (
-    <main className="reader wide memories">
+    <main className="reader memories">
       <BackLink fallback={"/workspace/" + journey + "/together"} label={t("Back", "Назад")} />
       <p className="kicker">
         <Icon name="camera" size={14} /> {t("Memories", "Воспоминания")}

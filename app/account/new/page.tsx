@@ -3,7 +3,7 @@ import Link from "next/link";
 import { configured } from "../../../lib/db/server";
 import { SignUpForm } from "../forms";
 import { PublicHeader, signedIn } from "../../public-header";
-import { resolveInterfaceMode } from "../../../lib/locale-server";
+import { resolveInterfaceMode, titled } from "../../../lib/locale-server";
 import { translator } from "../../../lib/demo";
 import { safeNext } from "../../../lib/next-path";
 
@@ -56,3 +56,5 @@ export default async function NewAccount({
     </>
   );
 }
+
+export const generateMetadata = () => titled("Create account", "Регистрация");

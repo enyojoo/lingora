@@ -8,6 +8,7 @@ import {translator, toMode } from "../../../../../lib/demo";
 import {GuidedLesson} from "../../../guided-player";
 import {getWorkspace} from "../../../../../lib/workspace";
 import {BusySubmit} from "../../../../busy-submit";
+import { titled } from "../../../../../lib/locale-server";
 export default async function Page({params}:{params:Promise<{journey:string;unit:string}>}){
  const {journey,unit}=await params,ctx=await journeyContext(journey);
  if(!ctx)notFound();
@@ -34,3 +35,5 @@ export default async function Page({params}:{params:Promise<{journey:string;unit
  return <main className="reader"><div className="lesson-top"><Link className="back" href="/workspace"><Icon name="back" size={18}/> {t("My course","Мой курс")}</Link><h1>{t(...course.lesson.title)}</h1><p className="goal"><Icon name="target" size={18} /> {t(...course.lesson.goal)}</p></div><GuidedLesson key={journey+unit+ctx.user.id} {...{journey,unit,mode}} partnerName={workspace.state?.partner?.name??null} partnerOnline={Boolean(workspace.state?.partner?.online)} resumeStage={progress.data&&!progress.data.completed_at?progress.data.activity_id:null} teacher={ctx.teacher} preferredMinutes={profile.data.preferred_minutes} personalCue={cueUnit?learnerData.favourite_food:learnerData.interests} materials={materials.data} initial={saved.data} rounds={course.rounds}/>{ctx.teacher&&<details className="panel"><summary>{t("My teaching materials","Мои учебные материалы")}</summary>{[...materials.data,{id:"",kind:"word",en:"",ru:""}].map(m=><form className="settings" key={m.id} action={editMaterial.bind(null,journey,unit)}><input type="hidden" name="id" value={m.id}/><label>{t("Material","Материал")}<select name="kind" defaultValue={m.kind}><option value="word">{t("Vocabulary","Слово")}</option><option value="question">{t("Conversation card","Карточка")}</option><option value="exercise">{t("Exercise","Задание")}</option></select></label><label>English<input required name="en" maxLength={400} defaultValue={m.en}/></label><label>Русский<input required name="ru" maxLength={400} defaultValue={m.ru}/></label><BusySubmit className="" pending={t("Saving…","Сохраняем…")}>{t("Save material","Сохранить материал")}</BusySubmit>{m.id&&<button formNoValidate name="delete" value="yes">{t("Remove","Удалить")}</button>}</form>)}</details>}
  <Link className="btn" href={'/workspace/'+journey+'/'+unit}>{ctx.teacher?t("Teaching guide and practice materials","Руководство и материалы"):t("Practice library and private notes","Практика и личные заметки")}</Link></main>;
 }
+
+export const generateMetadata = () => titled("Guided lesson", "Урок вместе");

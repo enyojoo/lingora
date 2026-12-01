@@ -9,6 +9,7 @@ import { DeleteResults, Ideas, ShareToggle } from "./ideas";
 import { buildIdeas, type SharedInsights } from "../../../lib/care-view";
 import { LoveSummary, TraitSummary } from "./views";
 
+import { titled } from "../../../lib/locale-server";
 export default async function InsightsPage() {
   const { db, user, state } = await getWorkspace();
   const [profile, mine, feedback] = await Promise.all([
@@ -210,3 +211,5 @@ export default async function InsightsPage() {
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Know each other", "Узнаём друг друга");

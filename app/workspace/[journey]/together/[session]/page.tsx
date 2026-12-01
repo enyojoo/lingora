@@ -4,6 +4,7 @@ import { journeyContext } from "../../../../../lib/db/server";
 import { translator, toMode } from "../../../../../lib/demo";
 import { visibleSession, type TogetherView } from "../../../../../lib/session-view";
 import { LivePlay } from "../../../live-play";
+import { titled } from "../../../../../lib/locale-server";
 export default async function Page({
   params,
 }: {
@@ -33,3 +34,5 @@ export default async function Page({
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Together", "Вместе");

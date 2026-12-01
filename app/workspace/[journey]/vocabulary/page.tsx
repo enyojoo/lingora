@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { course, unitContent } from "../../../../lib/course";
 import { Vocabulary } from "../../vocabulary";
+import { titled } from "../../../../lib/locale-server";
 export default async function Page({
   params,
   searchParams,
@@ -66,3 +67,5 @@ export default async function Page({
     />
   );
 }
+
+export const generateMetadata = () => titled("Vocabulary", "Словарь");

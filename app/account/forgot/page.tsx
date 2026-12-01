@@ -2,7 +2,7 @@ import Link from "next/link";
 import { configured } from "../../../lib/db/server";
 import { recover } from "../actions";
 import { PublicHeader } from "../../public-header";
-import { resolveInterfaceMode } from "../../../lib/locale-server";
+import { resolveInterfaceMode, titled } from "../../../lib/locale-server";
 import { translator } from "../../../lib/demo";
 import { BusySubmit } from "../../busy-submit";
 
@@ -54,3 +54,5 @@ export default async function Forgot({
     </>
   );
 }
+
+export const generateMetadata = () => titled("Reset password", "Сброс пароля");

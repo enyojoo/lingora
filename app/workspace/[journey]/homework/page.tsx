@@ -5,6 +5,7 @@ import { course } from "../../../../lib/course";
 import { russianLayer, russianUnitIds } from "../../../../lib/guided-ru";
 import { Homework, type HomeworkItem } from "../../homework";
 import { dayIn } from "../../../../lib/today";
+import { titled } from "../../../../lib/locale-server";
 export default async function Page({
   params,
 }: {
@@ -54,3 +55,5 @@ export default async function Page({
     />
   );
 }
+
+export const generateMetadata = () => titled("Homework", "Задания");

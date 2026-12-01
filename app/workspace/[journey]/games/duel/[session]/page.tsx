@@ -8,6 +8,7 @@ import { Icon } from "../../../../../icons";
 import { DuelPlay } from "../../../../duel-play";
 import { readDuel } from "../../../../duel-actions";
 
+import { titled } from "../../../../../../lib/locale-server";
 export default async function Page({ params }: { params: Promise<{ journey: string; session: string }> }) {
   const { journey, session } = await params;
   const ctx = await journeyContext(journey);
@@ -43,3 +44,5 @@ export default async function Page({ params }: { params: Promise<{ journey: stri
     </main>
   );
 }
+
+export const generateMetadata = () => titled("Word game", "Игра слов");
