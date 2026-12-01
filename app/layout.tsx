@@ -1,14 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { resolveInterfaceMode } from "../lib/locale-server";
 import { htmlLang } from "../lib/locale";
+import { siteMeta, siteUrl } from "../lib/site-meta";
 import "./globals.css";
 import { ClickFeedback } from "./click-feedback";
 
-export const metadata: Metadata = {
-  title: "Lingora",
-  description:
-    "Learn a language. Discover each other. Учите язык. Узнавайте друг друга.",
-};
+/**
+ * Link preview in the visitor's language: a saved choice, then ?lang=en|ru on the shared link,
+ * then Accept-Language. Chat apps fetch previews without a language, so a link shared as
+ * /?lang=ru always previews in Russian; a plain link previews in English.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const mode = await resolveInterfaceMode();
+  const m = siteMeta[mode];
+  const other = siteMeta[mode === "en" ? "ru" : "en"];
+  const image = [{ url: "/og/" + mode, width: 1200, height: 630, alt: m.alt }];
+  return {
+    metadataBase: siteUrl(),
+    title: { default: "Lingora", template: "%s | Lingora" },
+    description: m.description,
+    applicationName: "Lingora",
+    openGraph: {
+      type: "website",
+      siteName: "Lingora",
+      title: m.title,
+      description: m.description,
+      locale: m.locale,
+      alternateLocale: [other.locale],
+      images: image,
+    },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: image },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

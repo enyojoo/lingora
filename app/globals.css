@@ -944,6 +944,10 @@ audio {
   justify-content: space-between;
   font: 20px Georgia;
 }
+.book-star {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
 .booktitle {
   font: italic 60px/1 Georgia;
   margin-top: 18px;

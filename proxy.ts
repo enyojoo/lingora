@@ -31,13 +31,21 @@ export async function proxy(request: NextRequest) {
     path.startsWith("/account") ||
     path.startsWith("/join") ||
     path.startsWith("/auth/");
+  // A shared link such as /?lang=ru opens in that language and remembers it.
+  const asked = parseStoredMode(request.nextUrl.searchParams.get("lang") ?? undefined);
   if (
     publicPath &&
-    !parseStoredMode(request.cookies.get(UI_MODE_COOKIE)?.value)
+    (asked || !parseStoredMode(request.cookies.get(UI_MODE_COOKIE)?.value))
   ) {
-    const mode = modeFromAcceptLanguage(
-      request.headers.get("accept-language")
-    );
+    const mode =
+      asked ?? modeFromAcceptLanguage(request.headers.get("accept-language"));
+    if (asked) {
+      // Make this very request see the choice, keeping any session cookies already set.
+      const carried = response.cookies.getAll();
+      request.cookies.set(UI_MODE_COOKIE, mode);
+      response = NextResponse.next({ request });
+      for (const c of carried) response.cookies.set(c);
+    }
     response.cookies.set(UI_MODE_COOKIE, mode, {
       path: "/",
       maxAge: 60 * 60 * 24 * 400,
