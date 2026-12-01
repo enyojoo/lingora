@@ -152,8 +152,16 @@ export async function pickVoice(lang: Lang): Promise<SpeechSynthesisVoice | null
 }
 
 /* ───────────── studio voices (pre-generated audio) ───────────── */
-/** Base URL of the generated audio and its manifest. Empty when no studio audio is set up. */
-const studioBase = (process.env.NEXT_PUBLIC_AUDIO_BASE || "").replace(/\/$/, "");
+/**
+ * Base URL of the generated audio and its manifest. NEXT_PUBLIC_AUDIO_BASE wins; otherwise it is the
+ * public curriculum-audio bucket of the project's own Supabase, so nothing extra has to be configured.
+ */
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+const studioBase = (
+  process.env.NEXT_PUBLIC_AUDIO_BASE || (supabaseUrl ? supabaseUrl + "/storage/v1/object/public/curriculum-audio" : "")
+).replace(/\/$/, "");
+/** True when a studio location is known, so screens can assume studio voices while the manifest loads. */
+export const studioConfigured = Boolean(studioBase);
 
 /** Same key the generator script writes: sha-1 of "voiceId|prepared text", first 16 hex characters. */
 export async function audioKey(voiceId: string, prepared: string) {

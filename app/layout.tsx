@@ -4,6 +4,7 @@ import { htmlLang } from "../lib/locale";
 import { siteMeta, siteUrl } from "../lib/site-meta";
 import "./globals.css";
 import { ClickFeedback } from "./click-feedback";
+import { OfflineSupport } from "./offline-support";
 
 /**
  * Link preview in the visitor's language: a saved choice, then ?lang=en|ru on the shared link,
@@ -45,6 +46,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang={htmlLang(mode)} data-ui-mode={mode}>
       <body>
         <ClickFeedback />
+        <OfflineSupport mode={mode} />
         {children}
       </body>
     </html>

@@ -12,16 +12,13 @@ import {
   speak,
   stopSpeaking,
   studioAvailable,
+  studioConfigured,
   writePrefs,
   type Lang,
   type SpeechPrefs,
 } from "../../../lib/speech";
-import { studioVoices } from "../../../lib/voices";
+import { studioVoices, voiceSamples as samples } from "../../../lib/voices";
 
-const samples: Record<Lang, string> = {
-  en: "Nice to meet you. How was your day? I would like a cup of tea, please.",
-  ru: "Приятно познакомиться. Как прошёл твой день? Я бы хотел чашку чая, пожалуйста.",
-};
 const noop = () => () => {};
 
 export function AudioSettings({ mode }: { mode: Mode }) {
@@ -29,7 +26,8 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   const client = useSyncExternalStore(noop, () => true, () => false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [prefs, setPrefs] = useState<SpeechPrefs>(() => (typeof window === "undefined" ? defaultPrefs : readPrefs()));
-  const [studio, setStudio] = useState<boolean | null>(null);
+  // Assume studio voices while the manifest is confirmed, so the section does not flash a loading line.
+  const [studio, setStudio] = useState<boolean>(studioConfigured);
   const [busy, setBusy] = useState<Lang | null>(null);
   const [problem, setProblem] = useState<Lang | null>(null);
   useEffect(() => {
@@ -59,7 +57,12 @@ export function AudioSettings({ mode }: { mode: Mode }) {
     }
     setBusy(null);
   }
-  if (!client) return <section className="panel" id="audio" aria-busy="true" />;
+  if (!client)
+    return (
+      <section className="panel" id="audio" aria-labelledby="audio-title">
+        <h2 id="audio-title">{t("Audio", "Звук")}</h2>
+      </section>
+    );
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   const langs: [Lang, string][] = [
     ["en", "English"],
@@ -69,9 +72,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   return (
     <section className="panel" id="audio" aria-labelledby="audio-title">
       <h2 id="audio-title">{t("Audio", "Звук")}</h2>
-      {studio === null ? (
-        <p className="hint" style={{ textAlign: "left" }}>{t("Checking voices…", "Проверяем голоса…")}</p>
-      ) : studio ? (
+      {studio ? (
         <>
           <p>
             {t(
@@ -80,32 +81,21 @@ export function AudioSettings({ mode }: { mode: Mode }) {
             )}
           </p>
           {langs.map(([lang, name]) => (
-            <div className="field" key={lang} role="radiogroup" aria-label={name}>
+            <div className="field" key={lang}>
               <span className="field-label">{name}</span>
-              <div className="voice-choices">
-                {studioVoices[lang].map((v) => {
-                  const on = (prefs.studio[lang] || studioVoices[lang][0].id) === v.id;
-                  return (
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      className={"voice-choice" + (on ? " on" : "")}
-                      key={v.id}
-                      onClick={() => {
-                        update({ ...prefs, studio: { ...prefs.studio, [lang]: v.id } });
-                        // Let the next sample use the new choice
-                        window.setTimeout(() => void test(lang, true), 0);
-                      }}
-                    >
-                      <strong>{v.name}</strong>
-                      <small>{t(v.note[0], v.note[1])}</small>
-                      {on && <Icon name="check" size={18} />}
-                    </button>
-                  );
-                })}
-                <button type="button" className="voice-test" onClick={() => void test(lang)} aria-pressed={busy === lang}>
-                  <Icon name="play" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Listen", "Послушать")}
+              <div className="invite-link">
+                <Select
+                  label={name}
+                  value={prefs.studio[lang] || studioVoices[lang][0].id}
+                  onChange={(value) => {
+                    update({ ...prefs, studio: { ...prefs.studio, [lang]: value } });
+                    // Play the sample in the voice just picked
+                    window.setTimeout(() => void test(lang, true), 0);
+                  }}
+                  options={studioVoices[lang].map((v) => ({ value: v.id, label: v.name + " · " + t(v.note[0], v.note[1]) }))}
+                />
+                <button type="button" onClick={() => void test(lang)} aria-pressed={busy === lang}>
+                  <Icon name="headphones" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Listen", "Послушать")}
                 </button>
               </div>
               {problem === lang && <small role="alert" className="feedback try">{t("Could not play the sample.", "Не удалось воспроизвести пример.")}</small>}
@@ -186,7 +176,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
         />
       </div>
       <p className="hint" style={{ textAlign: "left" }}>{t("Saved on this device only.", "Сохраняется только на этом устройстве.")}</p>
-      {studio === false && (
+      {!studio && (
       <details>
         <summary>{t("How to get more natural voices", "Как получить более естественные голоса")}</summary>
         <ul className="steps-list">

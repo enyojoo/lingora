@@ -17,7 +17,7 @@ export function PresencePing({ hasPartner }: { hasPartner: boolean }) {
     touch();
     const timer = setInterval(() => {
       touch();
-      if (hasPartner) startTransition(() => router.refresh());
+      if (hasPartner && !document.hidden) startTransition(() => router.refresh());
     }, 60000);
     document.addEventListener("visibilitychange", touch);
     return () => {

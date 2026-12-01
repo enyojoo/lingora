@@ -4082,34 +4082,36 @@ video {
   }
 }
 
-/* Studio voice choice: two clear options per language */
-.voice-choices {
+/* Offline notice */
+.offline-bar {
+  position: fixed;
+  z-index: 200;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  transform: translateX(-50%);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.voice-choice {
-  display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
-  text-align: left;
-  background: var(--surface);
-  color: var(--ink);
-  border: 2px solid var(--line);
+  max-width: min(92vw, 520px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  border: 2px solid var(--gold);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+.offline-bar button {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
   box-shadow: none;
-}
-.voice-choice small {
-  color: var(--muted);
-}
-.voice-choice.on {
-  border-color: var(--green);
-  background: var(--sage);
-  color: var(--green-deep);
-}
-.voice-choice.on small {
   color: inherit;
-}
-.voice-test {
-  margin-left: auto;
+  font-size: 20px;
+  line-height: 1;
 }

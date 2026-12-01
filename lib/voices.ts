@@ -32,3 +32,12 @@ export const allStudioVoices: StudioVoice[] = [...studioVoices.en, ...studioVoic
 export function studioVoiceFor(lang: Lang, saved?: string): StudioVoice {
   return studioVoices[lang].find((v) => v.id === saved) ?? studioVoices[lang][0];
 }
+
+/**
+ * The sentence played when someone tries a voice on the Profile page. Shared with the audio generator
+ * so it is recorded in every voice: a phrase with no recording would fall back to the device voice.
+ */
+export const voiceSamples: Record<Lang, string> = {
+  en: "Nice to meet you. How was your day? I would like a cup of tea, please.",
+  ru: "Приятно познакомиться. Как прошёл твой день? Я бы хотел чашку чая, пожалуйста.",
+};

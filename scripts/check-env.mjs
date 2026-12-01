@@ -44,7 +44,7 @@ if (["app", "production"].includes(target)) {
   row("SUPABASE_SECRET_KEY", false, "server only, recommended: lets removing a partner also delete their stored files", (v) =>
     env.NEXT_PUBLIC_SUPABASE_SECRET_KEY ? "never expose it with a NEXT_PUBLIC_ prefix" : v.startsWith("sb_publishable") ? "this looks like the publishable key" : ""
   );
-  row("NEXT_PUBLIC_AUDIO_BASE", false, "studio voices; empty means device voices", (v) => (!isUrl(v) ? "not a URL" : v.endsWith("/") ? "remove the trailing slash" : ""));
+  row("NEXT_PUBLIC_AUDIO_BASE", false, "optional: defaults to the Supabase curriculum-audio bucket", (v) => (!isUrl(v) ? "not a URL" : v.endsWith("/") ? "remove the trailing slash" : ""));
   if (env.NEXT_PUBLIC_SUPABASE_SECRET_KEY) problems.push("NEXT_PUBLIC_SUPABASE_SECRET_KEY must not exist: it would publish the secret key");
 }
 

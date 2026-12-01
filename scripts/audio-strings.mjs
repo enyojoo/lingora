@@ -5,6 +5,7 @@ import { buildRounds } from "../lib/guided.ts";
 import { buildRoundsRu, russianLayer } from "../lib/guided-ru.ts";
 import { forLearner } from "../lib/ru-forms.ts";
 import { speechText } from "../lib/speech.ts";
+import { voiceSamples } from "../lib/voices.ts";
 import { extraWords, weekGrammar, starterRu } from "../data/enrichment.ts";
 
 const read = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
@@ -18,6 +19,9 @@ export function collectStrings() {
     const prepared = speechText(String(text ?? ""));
     if (prepared && prepared.length <= 400) out[lang].add(prepared);
   };
+  // The voice-test sentence on the Profile page, so trying a voice plays that voice.
+  add("en", voiceSamples.en);
+  add("ru", voiceSamples.ru);
   raw.lessons.forEach((l, index) => {
     const extra = extraWords[index - 12];
     const words = extra ? [...l.words, ["", extra[0], extra[1]]] : l.words;

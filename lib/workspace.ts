@@ -45,13 +45,18 @@ export const getWorkspace = cache(async () => {
   return { db, user, state, missing };
 });
 
-/** Layout and dashboard share this read within the current React server render. */
+/** Layout and dashboard share this read within the current React server render. It runs alongside the workspace read, not after it. */
 export const getWorkspaceProfile = cache(async () => {
-  const { db, user } = await getWorkspace();
-  return db.from("profiles")
-    .select("mode,theme,display_name,preferred_address,preferred_minutes")
-    .eq("id", user.id)
-    .maybeSingle();
+  const { db, user } = await account();
+  const read = () =>
+    db.from("profiles")
+      .select("mode,theme,display_name,preferred_address,preferred_minutes")
+      .eq("id", user.id)
+      .maybeSingle();
+  const [profile] = await Promise.all([read(), getWorkspace()]);
+  // A brand-new account gets its name copied into the profile while the workspace is created: read again once.
+  if (!profile.data?.display_name && String(user.user_metadata?.display_name ?? "").trim()) return read();
+  return profile;
 });
 
 /** One-hour signed links for private profile photos. Missing or unreadable photos are simply omitted. */

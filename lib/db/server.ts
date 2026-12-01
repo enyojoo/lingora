@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 export function configured() {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -51,12 +52,13 @@ export async function sessionUser() {
   };
 }
 
-export async function account() {
+/** One verified session per server render: layout and page share it instead of each checking again. */
+export const account = cache(async () => {
   if (!configured()) redirect("/account");
   const session = await sessionUser();
   if (!session) redirect("/account");
   return session;
-}
+});
 export async function journeyContext(id: string) {
   const { db, user } = await account();
   const { data: j, error } = await db

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense, type ComponentProps } from "react";
 import { Bilingual } from "../bilingual-text";
 import { getWorkspace, getWorkspaceProfile, signedPhotos } from "../../lib/workspace";
 import { translator, toMode } from "../../lib/demo";
@@ -13,15 +14,10 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  const { db, user, state, missing } = await getWorkspace();
-  // Keep the optional photo column separate for installations on older migrations.
-  const [profile, mine] = await Promise.all([
-    getWorkspaceProfile(),
-    db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle(),
-  ]);
+  // Everything the header needs is read at once. Keep the optional photo column separate for installations on older migrations.
+  const [{ db, user, state, missing }, profile] = await Promise.all([getWorkspace(), getWorkspaceProfile()]);
+  const mine = await db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();
   const data = profile.data;
-  const photos = await signedPhotos(db, [mine.data?.avatar_path, state?.partner?.avatar]);
-  const myPhoto = mine.data?.avatar_path ? (photos.get(mine.data.avatar_path) ?? null) : null;
   const mode = toMode(data?.mode);
   const t = translator(mode);
   const role = state?.role ?? null;
@@ -71,6 +67,44 @@ export default async function Layout({
         </p>
       </main>
     );
+  const menu = {
+    initial,
+    name: displayName || "Lingora",
+    mode,
+    role,
+    partner: state?.partner
+      ? {
+          name: state.partner.name || state.partner.email || t("Your partner", "Ваш партнёр"),
+          online: Boolean(state.partner.online),
+          language: state.partner.native === "ru" ? "Русский" : state.partner.native === "en" ? "English" : null,
+        }
+      : null,
+    pendingEmail: state?.pending?.email ?? null,
+    canSwap: Boolean(state?.partner) && (state?.journeys.length ?? 0) > 0,
+    labels: {
+      account: t("Account menu", "Меню профиля"),
+      language: t("Language", "Язык"),
+      settings: t("Profile and settings", "Профиль и настройки"),
+      signOut: t("Sign out", "Выйти"),
+      partner: t("Partner", "Партнёр"),
+      yourPartner: t("Your partner", "Ваш партнёр"),
+      invite: t("Invite your partner", "Пригласить партнёра"),
+      manage: t("Partner and roles", "Партнёр и роли"),
+      none: t("No partner yet", "Партнёра пока нет"),
+      paired: t("Paired", "В паре"),
+      know: t("Know each other", "Узнаём друг друга"),
+      online: t("online", "в сети"),
+      waiting: t("Invited, waiting for", "Приглашён(а), ждём"),
+      invited: t("Invitation sent to", "Приглашение отправлено"),
+      iTeach: t("I teach", "Я преподаю"),
+      iLearn: t("I learn", "Я учусь"),
+      role: t("My role right now", "Моя роль сейчас"),
+      teaching: t("Teaching", "Преподаёт"),
+      learning: t("Learning", "Учится"),
+      noRole: t("No role chosen yet", "Роль ещё не выбрана"),
+      failed: t("Could not change role.", "Не удалось сменить роль."),
+                },
+  };
   return (
     <>
       <Appearance mode={mode} theme={data?.theme || "auto"} role={role ?? "none"} />
@@ -82,52 +116,39 @@ export default async function Layout({
         </Link>
         <NavLinks items={items} />
         <div className="header-end">
-          <ProfileMenu
-            initial={initial}
-            photo={myPhoto}
-            name={displayName || "Lingora"}
-            mode={mode}
-            role={role}
-            partner={
-              state?.partner
-                ? {
-                    name: state.partner.name || state.partner.email || t("Your partner", "Ваш партнёр"),
-                    online: Boolean(state.partner.online),
-                    photo: state.partner.avatar ? (photos.get(state.partner.avatar) ?? null) : null,
-                    language: state.partner.native === "ru" ? "Русский" : state.partner.native === "en" ? "English" : null,
-                  }
-                : null
-            }
-            pendingEmail={state?.pending?.email ?? null}
-            canSwap={Boolean(state?.partner) && (state?.journeys.length ?? 0) > 0}
-            labels={{
-              account: t("Account menu", "Меню профиля"),
-              language: t("Language", "Язык"),
-              settings: t("Profile and settings", "Профиль и настройки"),
-              signOut: t("Sign out", "Выйти"),
-              partner: t("Partner", "Партнёр"),
-              yourPartner: t("Your partner", "Ваш партнёр"),
-              invite: t("Invite your partner", "Пригласить партнёра"),
-              manage: t("Partner and roles", "Партнёр и роли"),
-              none: t("No partner yet", "Партнёра пока нет"),
-              paired: t("Paired", "В паре"),
-              know: t("Know each other", "Узнаём друг друга"),
-              online: t("online", "в сети"),
-              waiting: t("Invited, waiting for", "Приглашён(а), ждём"),
-              invited: t("Invitation sent to", "Приглашение отправлено"),
-              iTeach: t("I teach", "Я преподаю"),
-              iLearn: t("I learn", "Я учусь"),
-              role: t("My role right now", "Моя роль сейчас"),
-              teaching: t("Teaching", "Преподаёт"),
-              learning: t("Learning", "Учится"),
-              noRole: t("No role chosen yet", "Роль ещё не выбрана"),
-              failed: t("Could not change role.", "Не удалось сменить роль."),
-            }}
-          />
+          <Suspense fallback={<ProfileMenu {...menu} photo={null} partner={menu.partner && { ...menu.partner, photo: null }} />}>
+            <MenuWithPhotos menu={menu} db={db} mine={mine.data?.avatar_path ?? null} theirs={state?.partner?.avatar ?? null} />
+          </Suspense>
         </div>
       </header>
       {children}
       <NavLinks items={items} className="tabbar" />
     </>
+  );
+}
+
+type MenuBase = Omit<ComponentProps<typeof ProfileMenu>, "photo" | "partner"> & {
+  partner: Omit<NonNullable<ComponentProps<typeof ProfileMenu>["partner"]>, "photo"> | null;
+};
+
+/** Photo links are signed after the page is on screen, so the header never holds the page back. */
+async function MenuWithPhotos({
+  menu,
+  db,
+  mine,
+  theirs,
+}: {
+  menu: MenuBase;
+  db: Awaited<ReturnType<typeof getWorkspace>>["db"];
+  mine: string | null;
+  theirs: string | null;
+}) {
+  const photos = await signedPhotos(db, [mine, theirs]);
+  return (
+    <ProfileMenu
+      {...menu}
+      photo={mine ? (photos.get(mine) ?? null) : null}
+      partner={menu.partner && { ...menu.partner, photo: theirs ? (photos.get(theirs) ?? null) : null }}
+    />
   );
 }
