@@ -4,6 +4,7 @@ import { account, journeyContext } from "../../lib/db/server";
 import { course, unitContent } from "../../lib/course";
 import { normaliseRu, russianAnswers } from "../../lib/ru-course";
 import { revalidatePath } from "next/cache";
+import { cleanBirthday } from "../../lib/couple";
 import { UI_MODE_COOKIE, parseStoredMode } from "../../lib/locale";
 import { randomBytes, createHash } from "node:crypto";
 import { adminClient } from "../../lib/db/admin";
@@ -118,6 +119,21 @@ export async function preferences(form: FormData) {
   // Ignored on databases that have not applied the teacher-view migration yet.
   if (progress === "yes" || progress === "no")
     await db.from("profiles").update({ share_progress: progress === "yes" }).eq("id", user.id);
+  // Birthday: day and month, the year only if given. Left empty it is cleared. Ignored before migration 026.
+  if (form.has("birth_month")) {
+    const birthday = cleanBirthday(form.get("birth_month"), form.get("birth_day"), form.get("birth_year"));
+    // Something was picked but it is not a real day (30 February): say so instead of quietly clearing it.
+    if (!birthday && (form.get("birth_month") || form.get("birth_day"))) throw Error("Invalid birthday");
+    await db
+      .from("profiles")
+      .update({
+        birth_month: birthday?.month ?? null,
+        birth_day: birthday?.day ?? null,
+        birth_year: birthday?.year ?? null,
+        share_birthday: form.get("share_birthday") !== "no",
+      })
+      .eq("id", user.id);
+  }
   const native = String(form.get("native") ?? "");
   // Allowed only until a partner joins; the database refuses afterwards.
   if (native === "en" || native === "ru") await db.rpc("set_native_language", { lang: native });

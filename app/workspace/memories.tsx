@@ -1,42 +1,62 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { translator, type Mode } from "../../lib/demo";
-import { Recorder } from "./recorder";
 import { Icon } from "../icons";
 import { EmptyArt } from "../art";
-import { removeMemory, saveMemory, shareMemory, updateMemory } from "./together-actions";
-import { BusySubmit } from "../busy-submit";
+import { filterEntries, groupByMonth, monthLabel, onThisDay, photosOf, sortEntries, type Filter, type MemoryEntry } from "../../lib/memories";
+import { MemoryCard } from "./memory-card";
+import { MemoryForm } from "./memory-form";
+import { fileUrl } from "./memory-gallery";
 
-export type MemoryItem = {
-  id: string;
-  owner_id: string;
-  title: string;
-  body: string;
-  shared: boolean;
-  media_kind: "image" | "audio" | null;
-};
+/** Our moments: a timeline of memories by date, with filters, a gentle "on this day", and an easy way to add one. */
 export function Memories({
   journey,
   userId,
   items,
   mode,
+  today,
+  names,
 }: {
   journey: string;
   userId: string;
-  items: MemoryItem[];
+  items: MemoryEntry[];
   mode: Mode;
+  /** The viewer's calendar day. */
+  today: string;
+  names: { me: string; partner: string };
 }) {
   const t = translator(mode);
-  const [clip, setClip] = useState<File | null>(null);
-  const [consent, setConsent] = useState(false);
-  const [pendingDelete, setPending] = useState("");
+  const ru = mode === "ru";
+  const [filter, setFilter] = useState<Filter>("all");
+  const [composing, setComposing] = useState(items.length === 0);
+  const [editing, setEditing] = useState<string | null>(null);
+
+  const sorted = useMemo(() => sortEntries(items), [items]);
+  const visible = useMemo(() => filterEntries(sorted, filter, userId), [sorted, filter, userId]);
+  const groups = useMemo(() => groupByMonth(visible), [visible]);
+  const echoes = useMemo(() => onThisDay(sorted, today), [sorted, today]);
+  const counts = {
+    all: sorted.length,
+    mine: filterEntries(sorted, "mine", userId).length,
+    partner: filterEntries(sorted, "partner", userId).length,
+    private: filterEntries(sorted, "private", userId).length,
+  };
+  const filters: [Filter, string][] = [
+    ["all", t("All", "Все")],
+    ["mine", t("Mine", "Мои")],
+    ["partner", t("From " + names.partner, "От " + names.partner)],
+    ["private", t("Only me", "Только я")],
+  ];
+
   return (
-    <main className="reader">
+    <main className="reader wide memories">
       <Link className="back" href={"/workspace/" + journey + "/together"}>
         <Icon name="back" size={18} /> {t("Together", "Вместе")}
       </Link>
-      <p className="kicker"><Icon name="camera" size={14} /> {t("Memories", "Воспоминания")}</p>
+      <p className="kicker">
+        <Icon name="camera" size={14} /> {t("Memories", "Воспоминания")}
+      </p>
       <h1>{t("Our moments", "Наши моменты")}</h1>
       <p className="intro">
         {t(
@@ -44,132 +64,89 @@ export function Memories({
           "Воспоминание видите только вы, пока сами им не поделитесь. Его можно снова скрыть или удалить."
         )}
       </p>
-      <details className="panel" open={!items.length}>
-      <summary><Icon name="plus" size={18} /> {t("Keep a moment", "Сохранить момент")}</summary>
-      <form
-        className="settings"
-        onSubmit={async (event) => {
-          event.preventDefault();
-          const form = new FormData(event.currentTarget);
-          if (clip && consent) {
-            form.set("voice", clip);
-            form.set("consent", "yes");
-          }
-          await saveMemory(journey, form);
-          event.currentTarget.reset();
-          setClip(null);
-          setConsent(false);
-        }}
-      >
-        <label>
-          {t("Title", "Название")}
-          <input name="title" maxLength={160} required />
-        </label>
-        <label>
-          {t("Note", "Заметка")}
-          <textarea name="body" maxLength={4000} />
-        </label>
-        <label>
-          {t("Photo, optional", "Фото, по желанию")}
-          <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
-        </label>
-        <Recorder t={t} disabled={false} onClip={setClip} />
-        <label>
-          <input
-            type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-          />{" "}
-          {t(
-            "I choose to keep this recording with the memory",
-            "Я хочу сохранить эту запись вместе с воспоминанием"
-          )}
-        </label>
-        {consent && <input type="hidden" name="consent" value="yes" />}
-        <label>
-          <input type="checkbox" name="share" value="yes" />{" "}
-          {t("Share with my partner", "Поделиться с партнёром")}
-        </label>
-        <BusySubmit disabled={!!clip && !consent} pending={t("Saving…", "Сохраняем…")}>
-          {t("Save memory", "Сохранить воспоминание")}
-        </BusySubmit>
-      </form>
-      </details>
-      <div className="memory-grid">
-      {items.map((item) => {
-        const mine = item.owner_id === userId;
-        return (
-          <article className="memory" key={item.id}>
-            {item.media_kind === "image" && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                className="memory-photo"
-                loading="lazy"
-                alt={item.title}
-                src={"/workspace/" + journey + "/memories/" + item.id + "/media"}
-              />
-            )}
-            <div className="memory-body">
-            <span className={"chip " + (mine ? (item.shared ? "" : "rose") : "gold")}>
-              {mine
-                ? item.shared
-                  ? <><Icon name="together" size={14} /> {t("Shared with your partner", "Видно партнёру")}</>
-                  : <><Icon name="lock" size={14} /> {t("Only you", "Только вы")}</>
-                : <><Icon name="mail" size={14} /> {t("Shared by your partner", "Поделился партнёр")}</>}
-            </span>
-            <h2>{item.title}</h2>
-            {item.body && <p className="preserve">{item.body}</p>}
-            {item.media_kind === "audio" && (
-              <audio
-                controls
-                preload="none"
-                aria-label={t("Recording", "Запись")}
-                src={"/workspace/" + journey + "/memories/" + item.id + "/media"}
-              />
-            )}
-            {mine && (
-              <>
-                <details>
-                  <summary><Icon name="edit" size={16} /> {t("Edit", "Изменить")}</summary>
-                <form className="settings" action={updateMemory.bind(null, journey, item.id)}>
-                  <label>
-                    {t("Title", "Название")}
-                    <input name="title" maxLength={160} required defaultValue={item.title} />
-                  </label>
-                  <label>
-                    {t("Note", "Заметка")}
-                    <textarea name="body" maxLength={4000} defaultValue={item.body} />
-                  </label>
-                  <button>{t("Save changes", "Сохранить изменения")}</button>
-                </form>
-                </details>
-                <div className="row">
-                  <button onClick={() => shareMemory(journey, item.id, !item.shared)}>
-                    {item.shared
-                      ? t("Make private again", "Снова сделать личным")
-                      : t("Share with my partner", "Поделиться с партнёром")}
-                  </button>
-                  {pendingDelete === item.id ? (
-                    <button onClick={() => removeMemory(journey, item.id)}>
-                      {t("Confirm delete", "Подтвердить удаление")}
-                    </button>
-                  ) : (
-                    <button onClick={() => setPending(item.id)}>
-                      {t("Delete", "Удалить")}
-                    </button>
-                  )}
-                </div>
-              </>
-            )}
-            </div>
-          </article>
-        );
-      })}
+
+      <div className="mem-toolbar">
+        <div className="pills" role="group" aria-label={t("Show", "Показать")}>
+          {filters.map(([id, label]) => (
+            <button key={id} type="button" className="pill" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label} <small>{counts[id]}</small>
+            </button>
+          ))}
+        </div>
+        {!composing && (
+          <button type="button" className="primary" onClick={() => setComposing(true)}>
+            <Icon name="plus" size={18} /> {t("Add a memory", "Добавить воспоминание")}
+          </button>
+        )}
       </div>
-      {!items.length && (
+
+      {composing && (
+        <section className="mem-composer" aria-label={t("Add a memory", "Добавить воспоминание")}>
+          <MemoryForm journey={journey} mode={mode} today={today} partnerName={names.partner} onDone={() => setComposing(false)} onCancel={() => setComposing(false)} />
+        </section>
+      )}
+
+      {echoes.length > 0 && filter === "all" && (
+        <section className="mem-echo" aria-label={t("On this day", "В этот день")}>
+          <h2>
+            <Icon name="sparkles" size={20} /> {t("On this day", "В этот день")}
+          </h2>
+          <ul>
+            {echoes.map(({ entry, yearsAgo }) => {
+              const cover = photosOf(entry)[0];
+              return (
+                <li key={entry.id}>
+                  <a href={"#memory-" + entry.id}>
+                    {cover && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={fileUrl(journey, entry.id, cover.id)} alt="" loading="lazy" />
+                    )}
+                    <span>
+                      <small>{yearsAgo === 1 ? t("A year ago", "Год назад") : t(`${yearsAgo} years ago`, `${yearsAgo} лет назад`)}</small>
+                      <b>{entry.title}</b>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {groups.map((group) => (
+        <section className="mem-month" key={group.key} aria-label={monthLabel(group.key, ru)}>
+          <h2 className="mem-month-title">
+            {monthLabel(group.key, ru)} <small>{group.items.length}</small>
+          </h2>
+          <ol className="mem-line">
+            {group.items.map((entry) => (
+              <MemoryCard
+                key={entry.id}
+                entry={entry}
+                journey={journey}
+                mode={mode}
+                today={today}
+                mine={entry.owner_id === userId}
+                author={entry.owner_id === userId ? names.me : names.partner}
+                partnerName={names.partner}
+                editing={editing === entry.id}
+                onEdit={() => setEditing(entry.id)}
+                onClose={() => setEditing(null)}
+              />
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      {!sorted.length && !composing && (
         <div className="empty">
           <EmptyArt kind="photos" />
           <p>{t("No memories yet.", "Пока нет воспоминаний.")}</p>
+        </div>
+      )}
+      {sorted.length > 0 && !visible.length && (
+        <div className="empty">
+          <p>{t("Nothing here yet.", "Здесь пока ничего нет.")}</p>
         </div>
       )}
     </main>

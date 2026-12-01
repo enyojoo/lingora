@@ -20,6 +20,8 @@ export default async function ProfilePage() {
   const presence = await db.from("profiles").select("share_presence").eq("id", user.id).maybeSingle();
   // Also separate: the study-sharing column arrives with the teacher-view migration.
   const sharing = await db.from("profiles").select("share_progress").eq("id", user.id).maybeSingle();
+  // Separate again: birthdays arrive with the partner-page migration.
+  const birthday = await db.from("profiles").select("birth_month,birth_day,birth_year,share_birthday").eq("id", user.id).maybeSingle();
   const avatar = await db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();
   const photos = await signedPhotos(db, [avatar.data?.avatar_path]);
   const photo = avatar.data?.avatar_path ? (photos.get(avatar.data.avatar_path) ?? null) : null;
@@ -57,6 +59,11 @@ export default async function ProfilePage() {
           interests: data.interests,
           share_presence: presence.data?.share_presence ?? true,
           share_progress: sharing.data?.share_progress ?? true,
+          birth_month: birthday.data?.birth_month ?? null,
+          birth_day: birthday.data?.birth_day ?? null,
+          birth_year: birthday.data?.birth_year ?? null,
+          share_birthday: birthday.data?.share_birthday ?? true,
+          birthday_ready: !birthday.error,
         }}
       />
       <AudioSettings mode={mode} />

@@ -108,7 +108,7 @@ test("same-device cover, two-device reveal, and private memories", async ({
     await reader.goto(base + "memories");
     await reader.getByLabel("Название").fill("Private lantern");
     await reader.getByLabel("Заметка").fill("Keep this hidden");
-    await reader.getByLabel("Фото, по желанию").setInputFiles({
+    await reader.getByLabel("Добавить фото").setInputFiles({
       name: "pixel.png",
       mimeType: "image/png",
       buffer: Buffer.from(
@@ -123,7 +123,7 @@ test("same-device cover, two-device reveal, and private memories", async ({
     expect((await guide.request.get(href, { maxRedirects: 0 })).status()).toBe(404);
     await guide.goto(base + "memories");
     await expect(guide.getByText("Private lantern")).toHaveCount(0);
-    await reader.getByRole("button", { name: "Поделиться с партнёром" }).click();
+    await reader.getByRole("switch", { name: "Поделиться с партнёром" }).click();
     await guide.reload();
     await expect(guide.getByText("Private lantern")).toBeVisible();
     expect((await guide.request.get(href, { maxRedirects: 0 })).status()).toBe(307);

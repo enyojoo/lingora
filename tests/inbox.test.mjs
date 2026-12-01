@@ -58,3 +58,23 @@ test("the inbox is newest first, with an unread count", () => {
 test("the badge", () => {
   assert.deepEqual([0, 1, 9, 10, 57, -1].map(badge), ["", "1", "9", "9+", "9+", ""]);
 });
+
+test("reminders describe birthdays, anniversaries and milestones in both languages and link to the partner page", () => {
+  const rem = (data) => describe({ id: "r1", journey_id: null, kind: "reminder", data, created_at: "2026-12-05T10:00:00Z", read_at: null }, title);
+  const b = rem({ event: "birthday", days: 7, name: "Вика", years: 31 });
+  assert.deepEqual(b.title, ["Вика's birthday is in 7 days", "День рождения: Вика, через 7 дней"]);
+  assert.deepEqual(b.detail, ["Turning 31", "Исполняется 31"]);
+  assert.equal(b.href, "/workspace/partner");
+  assert.equal(b.icon, "gift");
+  assert.equal(rem({ event: "birthday", days: 0, name: "Anna" }).title[1], "Сегодня день рождения: Anna");
+  assert.equal(rem({ event: "birthday", days: 0, name: "Anna" }).detail, null);
+  const a = rem({ event: "anniversary", days: 0, years: 2 });
+  assert.deepEqual(a.title, ["Your anniversary is today", "Сегодня ваша годовщина"]);
+  assert.deepEqual(a.detail, ["2 years together", "2 года вместе"]);
+  const m = rem({ event: "milestone", days: 1, what: "first_trip", title: "", years: 1 });
+  assert.deepEqual(m.title, ['Anniversary of "First trip" is tomorrow', "Годовщина «Первая поездка»: завтра"]);
+  assert.equal(rem({ event: "milestone", days: 3, what: "custom", title: "Cat day" }).title[0], 'Anniversary of "Cat day" is in 3 days');
+  assert.equal(rem({ event: "nonsense", days: 1 }), null);
+  assert.equal(rem({ event: "birthday", days: -2 }), null);
+  assert.equal(rem({ event: "milestone", days: 2, what: "custom", title: "" }), null);
+});

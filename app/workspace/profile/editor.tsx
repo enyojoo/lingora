@@ -6,6 +6,7 @@ import { Icon } from "../../icons";
 import { Select } from "../../select";
 import { preferences } from "../actions";
 import { Swap } from "../../swap-label";
+import { maxDay, monthDay, monthName } from "../../../lib/couple";
 import {
   OTHER,
   foods,
@@ -28,6 +29,12 @@ export type ProfileValues = {
   interests: string;
   share_presence: boolean;
   share_progress: boolean;
+  birth_month: number | null;
+  birth_day: number | null;
+  birth_year: number | null;
+  share_birthday: boolean;
+  /** False until the partner-page migration has been applied: the fields are hidden. */
+  birthday_ready: boolean;
 };
 
 function Choice({
@@ -136,6 +143,8 @@ export function ProfileEditor({
   const [editing, setEditing] = useState(false);
   const [version, setVersion] = useState(0);
   const [pending, start] = useTransition();
+  const [bMonth, setBMonth] = useState(values.birth_month ? String(values.birth_month) : "");
+  const [bDay, setBDay] = useState(values.birth_day ? String(values.birth_day) : "");
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
   const ru = mode === "ru";
   const none = t("Not set", "Не указано");
@@ -148,6 +157,9 @@ export function ProfileEditor({
       .filter(Boolean)
       .map((i) => labelFor(interestOptions, i, ru))
       .join(", ") || none;
+  const birthdayText = values.birth_month && values.birth_day
+    ? monthDay(values.birth_month, values.birth_day, ru) + (values.birth_year ? " " + values.birth_year : "")
+    : none;
   const modeText = { ru: "Русский", en: "English" }[values.mode as "ru"] ?? "English";
   const themeText = { auto: t("System", "Системное"), light: t("Light", "Светлое"), dark: t("Dark", "Тёмное") }[values.theme as "auto"] ?? values.theme;
   const rows: [string, string][] = [
@@ -163,13 +175,19 @@ export function ProfileEditor({
     [t("Study rhythm", "Ритм занятий"), scheduleText],
     [t("Favourite dish for café practice", "Любимое блюдо для практики в кафе"), foodText],
     [t("Interests", "Интересы"), interestText],
+    ...(values.birthday_ready
+      ? ([
+          [t("Birthday", "День рождения"), birthdayText],
+          [t("Show my birthday to my partner", "Показывать день рождения партнёру"), values.share_birthday ? t("Yes", "Да") : t("No", "Нет")],
+        ] as [string, string][])
+      : []),
   ];
   return (
     <section className="panel profile-card" aria-live="polite">
       <div className="between">
         <h2>{editing ? t("Edit profile", "Редактирование профиля") : t("About you", "О вас")}</h2>
         {!editing && (
-          <button onClick={() => { setStatus("idle"); setEditing(true); }}>
+          <button onClick={() => { setStatus("idle"); setBMonth(values.birth_month ? String(values.birth_month) : ""); setBDay(values.birth_day ? String(values.birth_day) : ""); setEditing(true); }}>
             <Icon name="edit" size={18} /> {t("Edit", "Изменить")}
           </button>
         )}
@@ -299,6 +317,67 @@ export function ProfileEditor({
               )}
             </small>
           </div>
+          {values.birthday_ready && (
+            <>
+              <div className="field">
+                <span className="field-label">{t("Birthday", "День рождения")}</span>
+                <div className="birthday-row">
+                  <Select
+                    name="birth_month"
+                    label={t("Month", "Месяц")}
+                    value={bMonth}
+                    onChange={(m) => {
+                      setBMonth(m);
+                      // A day that month does not have (30 February) is dropped rather than saved wrong.
+                      if (Number(bDay) > maxDay(Number(m))) setBDay("");
+                    }}
+                    options={[
+                      { value: "", label: t("Month", "Месяц") },
+                      ...Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: monthName(i + 1, ru) })),
+                    ]}
+                  />
+                  <Select
+                    name="birth_day"
+                    label={t("Day", "День")}
+                    value={bDay}
+                    onChange={setBDay}
+                    options={[
+                      { value: "", label: t("Day", "День") },
+                      ...Array.from({ length: bMonth ? maxDay(Number(bMonth)) : 31 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) })),
+                    ]}
+                  />
+                  <input
+                    className="text-input"
+                    name="birth_year"
+                    inputMode="numeric"
+                    pattern="(19|20)[0-9]{2}"
+                    maxLength={4}
+                    defaultValue={values.birth_year ?? ""}
+                    aria-label={t("Year (optional)", "Год (необязательно)")}
+                    placeholder={t("Year (optional)", "Год (необязательно)")}
+                  />
+                </div>
+                <small className="hint" style={{ textAlign: "left" }}>
+                  {t(
+                    "Your partner is reminded a week before and on the day. Leave the year out if you prefer: it is never needed.",
+                    "Партнёр получит напоминание за неделю и в сам день. Год можно не указывать: он не нужен."
+                  )}
+                </small>
+              </div>
+              <div className="field">
+                <span className="field-label">{t("Show my birthday to my partner", "Показывать день рождения партнёру")}</span>
+                <Select
+                  name="share_birthday"
+                  label={t("Show my birthday", "Показывать день рождения")}
+                  defaultValue={values.share_birthday ? "yes" : "no"}
+                  options={[
+                    { value: "yes", label: t("Yes", "Да") },
+                    { value: "no", label: t("No", "Нет") },
+                  ]}
+                />
+              </div>
+            </>
+          )}
           <Choice name="learning_goal" label={t("Learning goal", "Цель обучения")} options={goals} value={values.learning_goal} mode={mode} max={180} />
           <Choice name="study_schedule" label={t("Study rhythm", "Ритм занятий")} options={schedules} value={values.study_schedule} mode={mode} max={120} />
           <Choice name="favourite_food" label={t("Favourite dish for café practice", "Любимое блюдо для практики в кафе")} options={foods} value={values.favourite_food} mode={mode} max={80} />
@@ -310,7 +389,7 @@ export function ProfileEditor({
             <button
               type="button"
               disabled={pending}
-              onClick={() => { setEditing(false); setStatus("idle"); setVersion(version + 1); }}
+              onClick={() => { setEditing(false); setStatus("idle"); setVersion(version + 1); setBMonth(values.birth_month ? String(values.birth_month) : ""); setBDay(values.birth_day ? String(values.birth_day) : ""); }}
             >
               {t("Cancel", "Отмена")}
             </button>

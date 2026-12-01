@@ -7,14 +7,17 @@ import { translator, type Mode } from "../../lib/demo";
 import { badge, type Inbox } from "../../lib/inbox";
 import { agoLabel } from "../../lib/teacher-view";
 import { markAllRead, markRead, readInbox } from "./inbox-actions";
+import { syncReminders } from "./couple-actions";
 
 /** The calls the bell makes. Replaceable so the bell can be exercised without a server. */
 export type InboxApi = {
   read: () => Promise<Inbox>;
   markRead: (ids: string[]) => Promise<void>;
   markAll: () => Promise<void>;
+  /** Writes birthday and anniversary reminders that are due; returns how many are new. */
+  sync?: () => Promise<number>;
 };
-const serverApi: InboxApi = { read: readInbox, markRead, markAll: markAllRead };
+const serverApi: InboxApi = { read: readInbox, markRead, markAll: markAllRead, sync: syncReminders };
 
 /**
  * The notification bell: a count of what is new, and a list that opens at once. Marking things as read is
@@ -52,6 +55,23 @@ export function NotificationBell({
         /* the next check tries again */
       }
     }
+    // Birthday and anniversary reminders are written when the app is opened, at most every few hours.
+    async function remind() {
+      if (!calls.sync) return;
+      try {
+        const last = Number(localStorage.getItem("lingora-reminders") || 0);
+        if (Date.now() - last < 3 * 3600 * 1000) return;
+        localStorage.setItem("lingora-reminders", String(Date.now()));
+      } catch {
+        /* storage blocked: check this once per page load */
+      }
+      try {
+        if ((await calls.sync()) > 0) await refresh();
+      } catch {
+        /* the next visit tries again */
+      }
+    }
+    void remind();
     // Checks every half minute and whenever the app comes back to the front...
     const timer = setInterval(refresh, 30000);
     window.addEventListener("focus", refresh);

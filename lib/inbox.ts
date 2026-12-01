@@ -1,5 +1,6 @@
 /** The bell's inbox: raw database rows become short messages with a link, in both languages. */
-export const kinds = ["homework_new", "homework_answer", "homework_feedback", "lesson_invite", "duel_started"] as const;
+import { inDaysLabel, milestoneName, yearsText } from "./couple.ts";
+export const kinds = ["homework_new", "homework_answer", "homework_feedback", "lesson_invite", "duel_started", "reminder"] as const;
 export type NoticeKind = (typeof kinds)[number];
 
 export type NoticeRow = {
@@ -11,7 +12,7 @@ export type NoticeRow = {
   read_at: string | null;
 };
 
-export type IconKey = "homework" | "send" | "chat" | "together" | "play";
+export type IconKey = "homework" | "send" | "chat" | "together" | "play" | "gift" | "calendar";
 export type InboxItem = {
   id: string;
   kind: NoticeKind;
@@ -34,13 +35,55 @@ const lessonId = /^(ru-en|en-ru)-\d{3}$/;
 
 const GAMES = ["dash", "find", "listen"];
 
+/** A birthday, anniversary or milestone coming up (written by the database when the app is opened). */
+function reminder(row: NoticeRow, d: Record<string, unknown>): InboxItem | null {
+  const days = Number(d.days);
+  const years = Number(d.years);
+  if (!Number.isInteger(days) || days < 0 || days > 31) return null;
+  const hasYears = Number.isInteger(years) && years >= 1 && years < 200;
+  const when: [string, string] = [inDaysLabel(days, false), inDaysLabel(days, true)];
+  const common = { id: row.id, kind: "reminder", at: row.created_at, read: row.read_at !== null, href: "/workspace/partner" } as const;
+  switch (text(d.event, 12)) {
+    case "birthday": {
+      const name = text(d.name, 40);
+      return {
+        ...common,
+        icon: "gift",
+        title: [`${name ? name + "'s" : "Your partner's"} birthday is ${when[0]}`, days === 0 ? `Сегодня день рождения: ${name || "партнёр"}` : `День рождения: ${name || "партнёр"}, ${when[1]}`],
+        detail: hasYears ? [`Turning ${years}`, `Исполняется ${years}`] : null,
+      };
+    }
+    case "anniversary":
+      return {
+        ...common,
+        icon: "together",
+        title: [`Your anniversary is ${when[0]}`, days === 0 ? "Сегодня ваша годовщина" : `Ваша годовщина: ${when[1]}`],
+        detail: hasYears ? [`${yearsText(years, false)} together`, `${yearsText(years, true)} вместе`] : null,
+      };
+    case "milestone": {
+      const kind = text(d.what, 20);
+      const label = [milestoneName({ kind, title: text(d.title) }, false), milestoneName({ kind, title: text(d.title) }, true)] as [string, string];
+      if (!label[0] || (kind === "custom" && !text(d.title))) return null;
+      return {
+        ...common,
+        icon: "calendar",
+        title: [`Anniversary of "${label[0]}" is ${when[0]}`, days === 0 ? `Сегодня годовщина: «${label[1]}»` : `Годовщина «${label[1]}»: ${when[1]}`],
+        detail: hasYears ? [yearsText(years, false), yearsText(years, true)] : null,
+      };
+    }
+  }
+  return null;
+}
+
 /**
  * Describes one notification. `lessonTitle` supplies a lesson's name (it needs the course data, which only
  * the server has). Returns null for rows that cannot be shown, so a bad row never breaks the bell.
  */
 export function describe(row: NoticeRow, lessonTitle: (id: string) => [string, string] | null): InboxItem | null {
-  if (!isKind(row.kind) || !row.journey_id || !uuid.test(row.journey_id)) return null;
+  if (!isKind(row.kind)) return null;
   const d = (row.data && typeof row.data === "object" ? row.data : {}) as Record<string, unknown>;
+  if (row.kind === "reminder") return reminder(row, d);
+  if (!row.journey_id || !uuid.test(row.journey_id)) return null;
   const actor = text(d.actor);
   const lesson = lessonId.test(text(d.lesson)) ? text(d.lesson) : "";
   const detail = lesson ? lessonTitle(lesson) : null;

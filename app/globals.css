@@ -2043,38 +2043,6 @@ audio {
   font-size: 44px;
   line-height: 1;
 }
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 18px;
-  margin-top: 18px;
-  align-items: start;
-}
-.memory {
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--surface);
-  border: 2px solid var(--line);
-  box-shadow: 0 6px 0 var(--line);
-  min-width: 0;
-}
-.memory-photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--sage);
-}
-.memory-body {
-  padding: 16px 18px 18px;
-}
-.memory-body h2 {
-  font-size: 24px;
-  margin: 10px 0 6px;
-}
-.memory-body details {
-  margin-top: 8px;
-}
 select {
   text-align: left;
   text-align-last: left;
@@ -5018,4 +4986,710 @@ button[aria-busy="true"]::after {
   .menu-panel.bell-panel {
     max-width: none;
   }
+}
+
+/* ───────────── Memories: a timeline ───────────── */
+.mem-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+.mem-toolbar .pills {
+  margin: 0;
+}
+.mem-toolbar .pill small {
+  margin-left: 4px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+.mem-composer,
+.mem-echo {
+  margin: 0 0 22px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--line);
+}
+.mem-echo {
+  padding: 16px 18px;
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  box-shadow: none;
+}
+.mem-echo h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  color: var(--gold-ink);
+}
+.mem-echo ul {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+.mem-echo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.mem-echo img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.mem-echo span {
+  display: grid;
+  line-height: 1.25;
+}
+.mem-echo small {
+  color: var(--muted);
+}
+.mem-month-title {
+  position: sticky;
+  top: calc(60px + env(safe-area-inset-top, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 22px 0 12px;
+  padding: 8px 0;
+  font-size: 1.25rem;
+  text-transform: capitalize;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mem-month-title small {
+  color: var(--muted);
+  font: 800 0.85rem var(--ui);
+}
+.mem-line {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mem-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  scroll-margin-top: 130px;
+}
+/* The line down the left of the timeline, with a dot for each memory */
+.mem-item::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 52px;
+  bottom: -18px;
+  width: 2px;
+  background: var(--line);
+}
+.mem-item:last-child::before {
+  display: none;
+}
+.mem-date {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding-top: 4px;
+}
+.mem-date b {
+  font: 700 26px/1 var(--serif);
+  color: var(--green-deep);
+}
+.mem-date small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mem-date::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.mem-card {
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--line);
+}
+.mem-card.editing {
+  border-color: var(--green);
+}
+.mem-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.mem-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.mem-author > span:last-child {
+  display: grid;
+  line-height: 1.2;
+}
+.mem-author small {
+  color: var(--muted);
+  font-weight: 700;
+}
+.mem-av {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green-deep);
+  font-weight: 800;
+}
+.mem-card h3 {
+  margin: 10px 0 4px;
+  font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.mem-note {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}
+.mem-note.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mem-more-btn {
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--green);
+  font-weight: 800;
+}
+.mem-gallery {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+.mem-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sage);
+}
+.mem-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mem-gallery.one .mem-photo {
+  max-height: 480px;
+  aspect-ratio: 4 / 3;
+}
+.mem-gallery.two {
+  grid-template-columns: 1fr 1fr;
+}
+.mem-gallery.two .mem-photo,
+.mem-gallery.four .mem-photo {
+  aspect-ratio: 1;
+}
+.mem-gallery.three {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+}
+.mem-gallery.three .mem-photo:first-child {
+  grid-row: 1 / 3;
+}
+.mem-gallery.four {
+  grid-template-columns: 1fr 1fr;
+}
+.mem-more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font: 800 28px var(--ui);
+}
+.mem-audio {
+  width: 100%;
+  margin: 8px 0;
+}
+.mem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+}
+.mem-share-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.mem-buttons {
+  display: inline-flex;
+  gap: 8px;
+}
+.mem-buttons .compact {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+.mem-confirm {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--pink);
+  color: var(--rose-deep);
+}
+.mem-confirm p {
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+/* Memories: the add / edit form */
+.mem-form {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 24px);
+}
+.mem-form h2 {
+  margin: 0;
+}
+.mem-form-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.mem-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 700;
+}
+.mem-form input:not([type="checkbox"]):not([type="file"]),
+.mem-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.mem-form input:focus,
+.mem-form textarea:focus {
+  border-color: var(--green);
+}
+.mem-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+.mem-pick {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sage);
+}
+.mem-pick img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mem-pick-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  box-shadow: none;
+}
+.mem-pick.add {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 2px dashed var(--line);
+  background: var(--bg-2);
+  color: var(--green-deep);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+}
+.mem-pick.add:focus-within {
+  border-color: var(--green);
+}
+.mem-pick.add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mem-voice {
+  display: grid;
+  gap: 8px;
+}
+.mem-voice audio {
+  width: 100%;
+}
+.mem-share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+.mem-share span {
+  display: grid;
+  line-height: 1.3;
+}
+.mem-share small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.mem-progress {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .mem-form-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mem-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .mem-item::before {
+    left: 21px;
+  }
+  .mem-card {
+    padding: 14px 14px 16px;
+  }
+  .mem-actions {
+    align-items: flex-start;
+  }
+}
+
+/* Memories: full-screen photo viewer */
+.mem-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 12, 10, 0.94);
+  touch-action: pan-y;
+}
+.mem-viewer-img {
+  max-width: 100vw;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mem-viewer-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
+  color: #fff;
+  font-weight: 800;
+}
+.mem-viewer-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: none;
+}
+.mem-viewer-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+.mem-viewer-btn.prev,
+.mem-viewer-btn.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.mem-viewer-btn.prev {
+  left: 12px;
+}
+.mem-viewer-btn.next {
+  right: 12px;
+}
+
+.mem-toolbar .pills {
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.mem-toolbar .pills::-webkit-scrollbar {
+  display: none;
+}
+.mem-toolbar .pill {
+  flex: 0 0 auto;
+}
+@media (max-width: 560px) {
+  .mem-toolbar .pills {
+    flex: 1 1 100%;
+  }
+}
+
+/* Videos in a memory */
+.mem-photo video,
+.mem-pick video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #101814;
+}
+.mem-play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+.mem-play.small {
+  right: 6px;
+  bottom: 6px;
+  width: 26px;
+  height: 26px;
+}
+video.mem-viewer-img {
+  width: min(100vw, 1100px);
+  background: #000;
+}
+
+/* ───────────── Partner page: story, coming up, milestones ───────────── */
+.story-count {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.story-count strong {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--rose-deep);
+}
+.story-count span,
+.story-empty {
+  color: var(--muted);
+}
+.story-how {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+.story-how small {
+  color: var(--muted);
+  font-weight: 700;
+}
+.story-how p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.couple-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+.couple-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 700;
+}
+.couple-form input:not([type="checkbox"]):not(.text-input),
+.couple-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+.couple-form input:focus,
+.couple-form textarea:focus {
+  border-color: var(--green);
+  outline: none;
+}
+.birthday-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.soon-list,
+.mile-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.soon-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--line);
+}
+.soon-list li:last-child {
+  border-bottom: 0;
+}
+.soon-list span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+}
+.soon-list small,
+.mile-body small {
+  color: var(--muted);
+}
+.mile-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 10px 0;
+}
+.mile-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 22%, transparent);
+}
+.mile-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.mile-del {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+@media (max-width: 520px) {
+  .birthday-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .birthday-row .text-input {
+    grid-column: 1 / -1;
+  }
+}
+.story-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.mile-actions,
+.mile-confirm {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.mile-confirm {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.mile-list li.editing {
+  opacity: 0.55;
+}
+.couple-form h3 {
+  margin: 0;
 }

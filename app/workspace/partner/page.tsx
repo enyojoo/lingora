@@ -5,6 +5,11 @@ import { translator, type Mode, toMode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { PartnerInvite, RemovePartner, RoleChooser } from "../pairing";
 import { removalSummary } from "../actions";
+import { dayIn } from "../../../lib/today";
+import { inDaysLabel, monthDay, upcoming, yearsText, type Facts } from "../../../lib/couple";
+import { onThisDay } from "../../../lib/memories";
+import { StoryCard } from "./story";
+import { Milestones, type MemoryChoice, type Milestone } from "./milestones";
 
 function ago(iso: string, mode: Mode) {
   const minutes = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -14,9 +19,83 @@ function ago(iso: string, mode: Mode) {
   return rtf.format(-Math.round(minutes / 1440), "day");
 }
 
+type Db = Awaited<ReturnType<typeof getWorkspace>>["db"];
+async function loadCouple(db: Db, me: string, space: string, journey: string | null, today: string) {
+  const [story, mile, theirs, mine] = await Promise.all([
+    db.from("couple_story").select("started_on,stage,how_met").eq("space_id", space).maybeSingle(),
+    db.from("couple_milestones").select("id,kind,title,happened_on,memory_id").eq("space_id", space).order("happened_on"),
+    db.rpc("partner_birthday"),
+    db.from("profiles").select("birth_month,birth_day,birth_year").eq("id", me).maybeSingle(),
+  ]);
+  // Not applied yet (or unreachable): leave the new sections out.
+  if (story.error || mile.error) return null;
+  // The pair's memories this person can see (their own, and the ones shared with them).
+  const mem = journey
+    ? await db.from("memories").select("id,title,happened_on").eq("journey_id", journey).order("happened_on", { ascending: false }).limit(60)
+    : { data: [] as MemoryChoice[] };
+  const memories = ((mem.data ?? []) as MemoryChoice[]).filter((m) => typeof m.id === "string");
+  const birth = (v: { month?: number; day?: number; year?: number | null } | null) =>
+    v && v.month && v.day ? { month: v.month, day: v.day, year: v.year ?? null } : null;
+  const own = mine.data?.birth_month && mine.data?.birth_day
+    ? { month: mine.data.birth_month as number, day: mine.data.birth_day as number, year: (mine.data.birth_year as number | null) ?? null }
+    : null;
+  const milestones = (mile.data ?? []) as Milestone[];
+  return {
+    story: { started_on: story.data?.started_on ?? null, stage: story.data?.stage ?? "", how_met: story.data?.how_met ?? "" },
+    milestones,
+    memories,
+    partnerBirthday: birth(theirs.error ? null : (theirs.data as { month?: number; day?: number; year?: number | null } | null)),
+    facts: {
+      started_on: story.data?.started_on ?? null,
+      milestones,
+      me: own,
+      partner: birth(theirs.error ? null : (theirs.data as { month?: number; day?: number; year?: number | null } | null)),
+    } satisfies Facts,
+    today: onThisDay(memories, today)[0] ?? null,
+    latest: memories[0] ?? null,
+  };
+}
+
+/** Birthdays, the anniversary and yearly echoes of milestones over the next two months. */
+function ComingUp({ mode, facts, today, partnerName }: { mode: Mode; facts: Facts; today: string; partnerName: string }) {
+  const t = translator(mode);
+  const ru = mode === "ru";
+  const list = upcoming(facts, today, 60, ru);
+  if (!list.length) return null;
+  const text = (o: (typeof list)[number]) => {
+    if (o.kind === "birthday")
+      return o.whose === "me"
+        ? [t("Your birthday", "Ваш день рождения"), o.years ? t(`Turning ${o.years}`, `Исполняется ${o.years}`) : ""]
+        : [ru ? `День рождения: ${partnerName}` : `${partnerName}'s birthday`, o.years ? t(`Turning ${o.years}`, `Исполняется ${o.years}`) : ""];
+    if (o.kind === "anniversary")
+      return [t("Your anniversary", "Ваша годовщина"), o.years ? t(`${yearsText(o.years, false)} together`, `${yearsText(o.years, true)} вместе`) : ""];
+    return [ru ? `Годовщина: ${o.label}` : `Anniversary: ${o.label}`, o.years ? yearsText(o.years, ru) : ""];
+  };
+  return (
+    <section className="panel" aria-labelledby="soon-title">
+      <h2 id="soon-title">{t("Coming up", "Скоро")}</h2>
+      <ul className="soon-list">
+        {list.map((o, i) => {
+          const [title, detail] = text(o);
+          return (
+            <li key={i}>
+              <Icon name={o.kind === "birthday" ? "gift" : o.kind === "anniversary" ? "together" : "calendar"} size={20} />
+              <span>
+                <strong>{title}</strong>
+                <small>{[monthDay(Number(o.on.slice(5, 7)), Number(o.on.slice(8, 10)), ru), detail].filter(Boolean).join(" · ")}</small>
+              </span>
+              <span className={"chip" + (o.inDays <= 7 ? " gold" : "")}>{inDaysLabel(o.inDays, ru)}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default async function PartnerPage() {
   const { db, user, state } = await getWorkspace();
-  const { data } = await db.from("profiles").select("mode").eq("id", user.id).single();
+  const { data } = await db.from("profiles").select("mode,review_timezone").eq("id", user.id).single();
   const mode = toMode(data?.mode);
   const t = translator(mode);
   const partner = state?.partner ?? null;
@@ -25,6 +104,10 @@ export default async function PartnerPage() {
   const name = partner?.name || partner?.email || t("Your partner", "Ваш партнёр");
   const photos = await signedPhotos(db, [partner?.avatar]);
   const partnerPhoto = partner?.avatar ? (photos.get(partner.avatar) ?? null) : null;
+  const today = dayIn(data?.review_timezone || "UTC");
+  const ru = mode === "ru";
+  // Everything below reads tables from migration 026: a database without it simply shows the page as before.
+  const couple = partner && state ? await loadCouple(db, user.id, state.space, state.journey, today) : null;
   const since = partner?.joined
     ? new Date(partner.joined).toLocaleDateString(mode === "en" ? "en-GB" : "ru-RU", { dateStyle: "long" })
     : null;
@@ -97,6 +180,12 @@ export default async function PartnerPage() {
                   <dt>{t("First language", "Родной язык")}</dt>
                   <dd>{partner.native === "ru" ? "Русский" : partner.native === "en" ? "English" : t("not set", "не указан")}</dd>
                 </div>
+                {couple?.partnerBirthday && (
+                  <div>
+                    <dt>{t("Birthday", "День рождения")}</dt>
+                    <dd>{monthDay(couple.partnerBirthday.month, couple.partnerBirthday.day, ru)}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>{t("Paired", "В паре")}</dt>
                   <dd>{since || t("Paired", "В паре")}</dd>
@@ -110,6 +199,44 @@ export default async function PartnerPage() {
               )}
             </div>
           </section>
+          {couple && (
+            <>
+              <StoryCard mode={mode} story={couple.story} today={today} />
+              {!couple.facts.me && (
+                <p className="prompt">
+                  {t("Add your birthday in your profile so your partner can be reminded.", "Добавьте день рождения в профиле, чтобы партнёр получил напоминание.")}{" "}
+                  <Link href="/workspace/profile">{t("Open profile", "Открыть профиль")}</Link>
+                </p>
+              )}
+              <ComingUp mode={mode} facts={couple.facts} today={today} partnerName={name} />
+              <Milestones mode={mode} items={couple.milestones} memories={couple.memories} journey={state?.journey ?? null} today={today} startedOn={couple.story.started_on} />
+              {state?.journey && (couple.latest || couple.today) && (
+                <section className="panel">
+                  <h2>{t("Memories", "Воспоминания")}</h2>
+                  {couple.today && (
+                    <p>
+                      <Icon name="calendar" size={16} />{" "}
+                      {t("On this day", "В этот день")}
+                      {" · "}
+                      {couple.today.yearsAgo === 1 ? t("1 year ago", "1 год назад") : t(`${couple.today.yearsAgo} years ago`, `${yearsText(couple.today.yearsAgo, true)} назад`)}
+                      {": "}
+                      <Link href={`/workspace/${state.journey}/memories#memory-${couple.today.entry.id}`}>{couple.today.entry.title}</Link>
+                    </p>
+                  )}
+                  {couple.latest && (
+                    <p>
+                      {t("Latest", "Последнее")}
+                      {": "}
+                      <Link href={`/workspace/${state.journey}/memories#memory-${couple.latest.id}`}>{couple.latest.title}</Link>
+                    </p>
+                  )}
+                  <Link className="btn" href={`/workspace/${state.journey}/memories`}>
+                    <Icon name="image" size={18} /> {t("Open memories", "Открыть воспоминания")}
+                  </Link>
+                </section>
+              )}
+            </>
+          )}
           {state && state.journeys.length > 0 ? (
             <RoleChooser mode={mode} partnerName={partner.name} current={state.role} />
           ) : (
