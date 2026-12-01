@@ -149,7 +149,14 @@ export function MemoryCard({
         )}
         {confirming && (
           <div className="mem-confirm" role="alertdialog" aria-label={t("Delete this memory", "Удалить воспоминание")}>
-            <p>{t("Delete this memory? Its photos and recording go too. This cannot be undone.", "Удалить воспоминание? Фото и запись тоже исчезнут. Отменить нельзя.")}</p>
+            <p>
+              {shared.value
+                ? t(
+                    "Delete this memory? It will disappear for " + partnerName + " too, along with its photos, videos and recording. This cannot be undone.",
+                    "Удалить воспоминание? Оно исчезнет и у: " + partnerName + ", вместе с фото, видео и записью. Отменить нельзя."
+                  )
+                : t("Delete this memory? Its photos, videos and recording go too. This cannot be undone.", "Удалить воспоминание? Фото, видео и запись тоже исчезнут. Отменить нельзя.")}
+            </p>
             <div className="row">
               <button
                 type="button"
@@ -168,6 +175,25 @@ export function MemoryCard({
               <button type="button" onClick={() => setConfirming(false)}>
                 {t("Keep it", "Оставить")}
               </button>
+              {shared.value && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    // Keeps the memory and takes it away from the partner's view only.
+                    shared.choose(false);
+                    setConfirming(false);
+                    setProblem(false);
+                    try {
+                      await shareMemory(journey, entry.id, false);
+                    } catch {
+                      shared.revert();
+                      setProblem(true);
+                    }
+                  }}
+                >
+                  {t("Stop sharing instead", "Лучше скрыть от партнёра")}
+                </button>
+              )}
             </div>
           </div>
         )}

@@ -28,7 +28,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     const full = await ctx.db
       .from("memories")
       .select("id,owner_id,title,body,shared,happened_on,created_at,memory_media(id,kind,position,width,height)")
-      .eq("journey_id", journey)
+      .eq("space_id", ctx.journey.space_id)
       .order("happened_on", { ascending: false })
       .order("created_at", { ascending: false });
     if (!full.error) return full;
@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     return ctx.db
       .from("memories")
       .select("id,owner_id,title,body,shared,created_at,media_kind")
-      .eq("journey_id", journey)
+      .eq("space_id", ctx.journey.space_id)
       .order("created_at", { ascending: false });
   };
   const [profile, items, workspace] = await Promise.all([

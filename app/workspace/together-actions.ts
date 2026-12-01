@@ -225,8 +225,11 @@ export async function shareMemory(journey: string, id: string, shared: boolean) 
 }
 export async function removeMemory(journey: string, id: string) {
   const ctx = await room(journey);
+  // The memory's files live under the journey it was saved in, which may not be the one open now (roles can swap).
+  const found = await ctx.db.from("memories").select("journey_id").eq("id", id).maybeSingle();
+  const home = (found.data?.journey_id as string | undefined) ?? journey;
   const bucket = ctx.db.storage.from("together-media");
-  const prefix = [journey, ctx.user.id, id].join("/");
+  const prefix = [home, ctx.user.id, id].join("/");
   const listed = await bucket.list(prefix, { limit: 100 });
   if (listed.error) throw Error("Could not delete the memory");
   if (listed.data.length) {
@@ -241,5 +244,5 @@ export async function removeMemory(journey: string, id: string) {
     .eq("id", id)
     .select("id");
   if (error || !data?.length) throw Error("Could not delete the memory");
-  revalidatePath("/workspace/" + journey + "/memories");
+  for (const j of new Set([journey, home])) revalidatePath("/workspace/" + j + "/memories");
 }

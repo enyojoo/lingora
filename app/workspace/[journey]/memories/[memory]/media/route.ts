@@ -9,7 +9,6 @@ export async function GET(
   const { data } = await ctx.db
     .from("memories")
     .select("media_path")
-    .eq("journey_id", journey)
     .eq("id", memory)
     .maybeSingle();
   if (!data?.media_path) return new Response(null, { status: 404 });

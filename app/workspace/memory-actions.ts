@@ -26,9 +26,15 @@ function words(form: FormData) {
   if (!title || title.length > 160 || body.length > 4000) throw Error("Invalid memory");
   return { title, body };
 }
-const refresh = (journey: string) => {
-  revalidatePath("/workspace/" + journey + "/memories");
-  revalidatePath("/workspace/" + journey + "/together");
+/**
+ * A memory belongs to the pair, not to a role. It is saved under whichever journey (teaching direction) was open
+ * when it was made, and shown under both, so every page that lists memories is refreshed for both.
+ */
+const refresh = (journey: string, home: string = journey) => {
+  for (const j of new Set([journey, home])) {
+    revalidatePath("/workspace/" + j + "/memories");
+    revalidatePath("/workspace/" + j + "/together");
+  }
 };
 
 /** Creates the memory itself (title, note, the day it happened, whether it is shared). Files are added next, one by one. */
@@ -60,9 +66,14 @@ export async function updateMemoryDetails(journey: string, id: string, form: For
   refresh(journey);
 }
 
-async function ownMemory(ctx: Awaited<ReturnType<typeof room>>, journey: string, memory: string) {
-  const { data, error } = await ctx.db.from("memories").select("id,owner_id,journey_id").eq("id", memory).eq("journey_id", journey).maybeSingle();
+/**
+ * Checks the memory is the signed-in person's and returns the journey it was saved under. Its files live under
+ * that journey, which may not be the one open now (roles can swap), so paths are built from it.
+ */
+async function ownMemory(ctx: Awaited<ReturnType<typeof room>>, memory: string): Promise<string> {
+  const { data, error } = await ctx.db.from("memories").select("id,owner_id,journey_id").eq("id", memory).maybeSingle();
   if (error || !data || data.owner_id !== ctx.user.id) throw Error("Memory unavailable");
+  return data.journey_id as string;
 }
 
 /** Adds the database row for a file that is already in storage. */
@@ -116,7 +127,7 @@ const dimension = (v: FormDataEntryValue | null) => {
 /** Adds one photo (the phone has already shrunk it). Checked as a real image and counted against the limit. */
 export async function addMemoryPhoto(journey: string, memory: string, form: FormData): Promise<{ id: string }> {
   const ctx = await room(journey);
-  await ownMemory(ctx, journey, memory);
+  const home = await ownMemory(ctx, memory);
   const file = form.get("photo");
   if (!(file instanceof File) || file.size === 0) throw Error("No photo");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -126,15 +137,15 @@ export async function addMemoryPhoto(journey: string, memory: string, form: Form
   if (needsUpdate(count.error)) throw Error(UPDATE_NEEDED);
   if ((count.count ?? 0) >= MAX_PHOTOS) throw Error("This memory already has the most photos it can hold.");
   const width = dimension(form.get("width")), height = dimension(form.get("height"));
-  const id = await attach(ctx, journey, memory, "image", bytes, type, width && height ? { width, height } : undefined);
-  refresh(journey);
+  const id = await attach(ctx, home, memory, "image", bytes, type, width && height ? { width, height } : undefined);
+  refresh(journey, home);
   return { id };
 }
 
 /** Adds (or replaces) the voice note. Needs the person's explicit choice to keep a recording. */
 export async function addMemoryVoice(journey: string, memory: string, form: FormData): Promise<{ id: string }> {
   const ctx = await room(journey);
-  await ownMemory(ctx, journey, memory);
+  const home = await ownMemory(ctx, memory);
   if (form.get("consent") !== "yes") throw Error("A recording needs an explicit choice to keep it");
   const file = form.get("voice");
   if (!(file instanceof File) || file.size === 0) throw Error("No recording");
@@ -145,8 +156,8 @@ export async function addMemoryVoice(journey: string, memory: string, form: Form
   const old = await ctx.db.from("memory_media").select("id,path").eq("memory_id", memory).eq("kind", "audio");
   if (needsUpdate(old.error)) throw Error(UPDATE_NEEDED);
   for (const o of old.data ?? []) await removeFile(ctx, memory, o.id as string, o.path as string);
-  const id = await attach(ctx, journey, memory, "audio", bytes, type);
-  refresh(journey);
+  const id = await attach(ctx, home, memory, "audio", bytes, type);
+  refresh(journey, home);
   return { id };
 }
 
@@ -160,11 +171,11 @@ async function removeFile(ctx: Awaited<ReturnType<typeof room>>, memory: string,
 /** Removes one photo or the voice note from your memory. */
 export async function removeMemoryFile(journey: string, memory: string, file: string) {
   const ctx = await room(journey);
-  await ownMemory(ctx, journey, memory);
+  const home = await ownMemory(ctx, memory);
   const { data, error } = await ctx.db.from("memory_media").select("path").eq("id", file).eq("memory_id", memory).maybeSingle();
   if (error || !data) throw Error("File unavailable");
   await removeFile(ctx, memory, file, data.path as string);
-  refresh(journey);
+  refresh(journey, home);
 }
 
 const pathPattern = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/[a-f0-9]{64}$/;
@@ -175,7 +186,7 @@ const pathPattern = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/[a-f0-9]{64}$
  */
 export async function prepareMemoryVideo(journey: string, memory: string, mime: string, size: number): Promise<{ path: string; token: string }> {
   const ctx = await room(journey);
-  await ownMemory(ctx, journey, memory);
+  const home = await ownMemory(ctx, memory);
   if (!(VIDEO_TYPES as readonly string[]).includes(mime)) throw Error("Unsupported video");
   if (!Number.isFinite(size) || size < 1 || size > VIDEO_LIMIT) throw Error("That video is too large");
   const counts = await ctx.db.from("memory_media").select("kind").eq("memory_id", memory);
@@ -183,7 +194,7 @@ export async function prepareMemoryVideo(journey: string, memory: string, mime: 
   const kinds = (counts.data ?? []).map((r) => r.kind as string);
   if (kinds.filter((k) => k !== "audio").length >= MAX_PHOTOS) throw Error("This memory already has the most photos and videos it can hold.");
   if (kinds.filter((k) => k === "video").length >= MAX_VIDEOS) throw Error("A memory holds up to three videos.");
-  const path = [journey, ctx.user.id, memory, randomBytes(32).toString("hex")].join("/");
+  const path = [home, ctx.user.id, memory, randomBytes(32).toString("hex")].join("/");
   const ticket = await ctx.db.storage.from("together-media").createSignedUploadUrl(path);
   if (ticket.error || !ticket.data) throw Error("Could not prepare the upload");
   return { path, token: ticket.data.token };
@@ -192,8 +203,8 @@ export async function prepareMemoryVideo(journey: string, memory: string, mime: 
 /** Step two: the clip is in storage. It is checked (really a video, within the size limit) before it is attached. */
 export async function addMemoryVideo(journey: string, memory: string, path: string, width: number, height: number): Promise<{ id: string }> {
   const ctx = await room(journey);
-  await ownMemory(ctx, journey, memory);
-  const prefix = [journey, ctx.user.id, memory].join("/");
+  const home = await ownMemory(ctx, memory);
+  const prefix = [home, ctx.user.id, memory].join("/");
   if (!pathPattern.test(path) || !path.startsWith(prefix + "/")) throw Error("Invalid file");
   const bucket = ctx.db.storage.from("together-media");
   const name = path.slice(prefix.length + 1);
@@ -208,7 +219,7 @@ export async function addMemoryVideo(journey: string, memory: string, path: stri
     throw Error("That file is not a video within the size limit");
   }
   const dims = Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0 && width <= 10000 && height <= 10000 ? { width, height } : undefined;
-  const id = await register(ctx, journey, memory, "video", path, dims);
-  refresh(journey);
+  const id = await register(ctx, home, memory, "video", path, dims);
+  refresh(journey, home);
   return { id };
 }

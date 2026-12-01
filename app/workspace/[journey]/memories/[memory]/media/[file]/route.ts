@@ -11,7 +11,6 @@ export async function GET(
   const { data } = await ctx.db
     .from("memory_media")
     .select("path")
-    .eq("journey_id", journey)
     .eq("memory_id", memory)
     .eq("id", file)
     .maybeSingle();

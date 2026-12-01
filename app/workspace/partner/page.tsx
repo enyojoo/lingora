@@ -32,7 +32,7 @@ async function loadCouple(db: Db, me: string, space: string, journey: string | n
   if (story.error || mile.error) return null;
   // The pair's memories this person can see (their own, and the ones shared with them).
   const mem = journey
-    ? await db.from("memories").select("id,title,happened_on").eq("journey_id", journey).order("happened_on", { ascending: false }).limit(60)
+    ? await db.from("memories").select("id,title,happened_on").eq("space_id", space).order("happened_on", { ascending: false }).limit(60)
     : { data: [] as MemoryChoice[] };
   const memories = ((mem.data ?? []) as MemoryChoice[]).filter((m) => typeof m.id === "string");
   const birth = (v: { month?: number; day?: number; year?: number | null } | null) =>
