@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../../lib/db/server";
-import { course } from "../../../../../lib/course";
-import { translator, type Mode } from "../../../../../lib/demo";
+import { course, unitContent } from "../../../../../lib/course";
+import { translator, toMode } from "../../../../../lib/demo";
 import { Print } from "./print";
 export default async function Page({
   params,
@@ -24,7 +24,7 @@ export default async function Page({
   ]);
   if (saved.error || profile.error) throw Error("Could not load certificate");
   if (!saved.data?.completed_at) notFound();
-  const t = translator(profile.data.mode as Mode),
+  const t = translator(toMode(profile.data.mode)),
     month = Number(unit.slice(-1)),
     [en, ru] = course.months[month - 1];
   return (
@@ -39,7 +39,7 @@ export default async function Page({
           {t("Monthly review", "Итоги месяца")} · {month}
         </p>
         <h2>{t(en, ru)}</h2>
-        <p>{t(...course.milestones[month - 1])}</p>
+        <p>{t(...(unitContent(unit, ctx.reversed)?.goal ?? course.milestones[month - 1]))}</p>
         <time dateTime={saved.data.completed_at}>
           {new Intl.DateTimeFormat(
             profile.data.mode === "en" ? "en-GB" : "ru-RU",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../../lib/db/server";
 import { activities, type Activity } from "../../../../../lib/discover";
-import { translator, type Mode } from "../../../../../lib/demo";
+import { translator, toMode } from "../../../../../lib/demo";
 import { SameDevice } from "../../../pass-play";
 export default async function Page({
   params,
@@ -23,7 +23,7 @@ export default async function Page({
     .eq("id", ctx.user.id)
     .single();
   if (profile.error) throw Error("Could not open this round");
-  const mode = profile.data.mode as Mode;
+  const mode = toMode(profile.data.mode);
   const t = translator(mode);
   return (
     <main className="reader">

@@ -11,11 +11,13 @@ export default async function Confirm({
     type?: string;
     ticket?: string;
     token_hash?: string;
+    next?: string;
   }>;
 }) {
   const params = await searchParams;
   const mode = await resolveInterfaceMode();
   const t = translator(mode);
+  const signup = params.type === "signup";
   const kind = params.type === "invite" ? "invite" : "recovery";
   const copy = confirmCopy(mode, kind);
   return (
@@ -26,14 +28,25 @@ export default async function Confirm({
         {t("Lingora · Private space", "Lingora · Личное пространство")}
       </p>
       <h1>
-        {copy.title}
-        <br />
-        <em>{copy.titleEm}</em>
+        {signup ? t("Confirm your email.", "Подтвердите почту.") : copy.title}
+        {!signup && (
+          <>
+            <br />
+            <em>{copy.titleEm}</em>
+          </>
+        )}
       </h1>
       <form className="panel settings" action={confirm}>
-        {(["type", "ticket", "token_hash"] as const).map((key) => (
+        {(["type", "ticket", "token_hash", "next"] as const).map((key) => (
           <input key={key} type="hidden" name={key} value={params[key] || ""} />
         ))}
+        {signup ? (
+          <>
+            <p>{t("Confirm your email address to finish creating your account.", "Подтвердите адрес почты, чтобы завершить создание аккаунта.")}</p>
+            <button className="primary">{t("Confirm email", "Подтвердить почту")}</button>
+          </>
+        ) : (
+        <>
         <label>
           {copy.password}
           <input
@@ -46,6 +59,8 @@ export default async function Confirm({
         </label>
         <p>{copy.hint}</p>
         <button className="primary">{copy.submit}</button>
+        </>
+        )}
       </form>
     </main>
     </>

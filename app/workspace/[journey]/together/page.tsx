@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { dailyCard } from "../../../../lib/discover";
-import { translator, type Mode } from "../../../../lib/demo";
+import { translator, toMode } from "../../../../lib/demo";
 import { TogetherHub } from "../../together-hub";
 export default async function Page({
   params,
@@ -25,12 +25,12 @@ export default async function Page({
   ]);
   if (profile.error || saved.error || sessions.error)
     throw Error("Could not open Together");
-  const mode = profile.data.mode as Mode;
+  const mode = toMode(profile.data.mode);
   const t = translator(mode);
   return (
     <main className="reader">
-      <Link href="/workspace">← {t("Course map", "Карта курса")}</Link>
-      <p className="kicker">{t("Together", "Вместе")}</p>
+      <Link className="back" href="/workspace">← {t("Course map", "Карта курса")}</Link>
+      
       <h1>{t("Discover each other", "Узнаём друг друга")}</h1>
       <TogetherHub
         journey={journey}

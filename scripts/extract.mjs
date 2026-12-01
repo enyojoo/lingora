@@ -102,5 +102,8 @@ function quotedPairs(script, start, separator) {
 }
 writeFileSync(
   new URL("../data/ru-en.v1.json", import.meta.url),
-  JSON.stringify(output, null, 2) + "\n"
+  // House style: no em or en dashes in learner-facing text.
+  JSON.stringify(output, null, 2)
+    .replaceAll("\u2014", "-")
+    .replaceAll("\u2013", "-") + "\n"
 );

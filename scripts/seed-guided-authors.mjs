@@ -103,7 +103,7 @@ function weekskill(id, lesson, phrases) {
       correct: 0,
       partner: [
         "You are Robin at the table. Ask for tea and say how you feel.",
-        "Ты — Робин за столом. Попроси чай и скажи, как ты себя чувствуешь.",
+        "Ты - Робин за столом. Попроси чай и скажи, как ты себя чувствуешь.",
       ],
       soloCue: soloListen,
     };
@@ -338,7 +338,7 @@ function buildLesson(lesson, index) {
               "Optional: say the letters in your invented name. Skip if you prefer speaking.",
               "По желанию: произнеси буквы в вымышленном имени. Можно пропустить.",
             ],
-            model: ["Robin — R O B I N", "Робин — R O B I N"],
+            model: ["Robin: R O B I N", "Робин: R O B I N"],
             extra: true,
           },
         ]

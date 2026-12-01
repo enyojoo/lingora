@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { database } from "../../lib/db/server";
 import { parseStoredMode, UI_MODE_COOKIE } from "../../lib/locale";
+import { safeNext, ticketPattern } from "../../lib/next-path";
+const site = () => process.env.LINGORA_SITE_URL || "http://127.0.0.1:3000";
 const string = (form: FormData, key: string) => String(form.get(key) ?? "");
 export async function signIn(form: FormData) {
   const db = await database();
@@ -10,7 +12,36 @@ export async function signIn(form: FormData) {
     email: string(form, "email"),
     password: string(form, "password"),
   });
-  redirect(error ? "/account?notice=denied" : "/workspace");
+  const next = safeNext(string(form, "next"));
+  redirect(error ? "/account?notice=denied&next=" + encodeURIComponent(next) : next);
+}
+export async function signUp(form: FormData) {
+  const db = await database();
+  const next = safeNext(string(form, "next"));
+  const native = string(form, "native");
+  const here = "/account/new?next=" + encodeURIComponent(next);
+  const password = string(form, "password");
+  const name = string(form, "name").trim().slice(0, 80);
+  if (!name || !["en", "ru"].includes(native) || password.length < 10 || !string(form, "consent"))
+    redirect(here + "&notice=invalid");
+  const { data, error } = await db.auth.signUp({
+    email: string(form, "email").trim(),
+    password,
+    options: {
+      data: { native_lang: native, display_name: name },
+      emailRedirectTo: site() + "/auth/confirm?type=signup&next=" + encodeURIComponent(next),
+    },
+  });
+  if (error) redirect(here + "&notice=" + (/signup/i.test(error.message) ? "closed" : "failed"));
+  // With email confirmation off the new account is already signed in.
+  redirect(data.session ? next : here + "&notice=check");
+}
+export async function joinWorkspace(form: FormData) {
+  const db = await database();
+  const ticket = string(form, "ticket");
+  if (!ticketPattern.test(ticket)) redirect("/workspace");
+  const { error } = await db.rpc("redeem_invitation", { ticket });
+  redirect(error ? "/join?ticket=" + ticket + "&notice=failed" : "/workspace");
 }
 export async function recover(form: FormData) {
   const db = await database();
@@ -19,7 +50,7 @@ export async function recover(form: FormData) {
       (process.env.LINGORA_SITE_URL || "http://127.0.0.1:3000") +
       "/auth/confirm?type=recovery",
   });
-  redirect("/account?notice=sent");
+  redirect("/account/forgot?notice=sent");
 }
 export async function signOut() {
   const db = await database();
@@ -33,11 +64,18 @@ export async function confirm(form: FormData) {
     ticket = string(form, "ticket"),
     hash = string(form, "token_hash");
   if (
-    !["invite", "recovery"].includes(type) ||
+    !["invite", "recovery", "signup"].includes(type) ||
     !hash ||
     (type === "invite" && !/^[a-f0-9]{64}$/.test(ticket))
   )
     redirect("/account?notice=invalid");
+  if (type === "signup") {
+    // Consumed only on submission so email link scanners cannot confirm an address by accident.
+    const next = safeNext(string(form, "next"));
+    const { error } = await db.auth.verifyOtp({ type: "email", token_hash: hash });
+    if (error && !(await db.auth.getUser()).data.user) redirect("/account?notice=invalid");
+    redirect(next);
+  }
   const password = string(form, "password");
   if (password.length < 10) redirect("/account?notice=invalid");
   // Consume the OTP only on explicit submission. Email link scanners can safely open the page.

@@ -29,6 +29,7 @@ export async function proxy(request: NextRequest) {
   const publicPath =
     path === "/" ||
     path.startsWith("/account") ||
+    path.startsWith("/join") ||
     path.startsWith("/auth/");
   if (
     publicPath &&

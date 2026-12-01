@@ -1,0 +1,753 @@
+{
+ "version": 1,
+ "lessons": {
+  "en-ru-013": {
+   "title": [
+    "Wake up & get ready",
+    "Просыпаемся и собираемся"
+   ],
+   "goal": [
+    "Describe your morning routine and say what time you wake up, in Russian.",
+    "Рассказать об утре и назвать время подъёма по-русски."
+   ],
+   "sound": {
+    "task": [
+     "After a vowel, «ю» says “yoo”: in «просыпаюсь» the ending is -yoos, with a soft final «с» (the «ь» only softens it). Stress falls on «па».",
+     "После гласной «ю» читается как [йу]: «просыпаюсь» - [просыпа́йус'], ударение на «па», а «ь» смягчает «с»."
+    ],
+    "model": [
+     "просыпаюсь",
+     "I wake up"
+    ],
+    "tr": "pra-sy-PA-yoos"
+   },
+   "grammar": {
+    "task": [
+     "Verbs change with the person: «я просыпаюсь, ты просыпаешься, мы просыпаемся». The ending «-ся / -сь» means the action is done to yourself. For time say «в» + number: «в семь».",
+     "Глагол меняется по лицам: «я просыпаюсь, ты просыпаешься, мы просыпаемся». «-ся / -сь» - действие направлено на себя. Время: «в» + число: «в семь»."
+    ],
+    "model": [
+     "Я просыпаюсь в семь. А ты?",
+     "I wake up at seven. And you?"
+    ]
+   }
+  },
+  "en-ru-014": {
+   "title": [
+    "Our afternoons",
+    "Наши дни"
+   ],
+   "goal": [
+    "Say what you do in the daytime, and ask your partner about work or study.",
+    "Рассказать, чем занят днём, и спросить партнёра о работе или учёбе."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ё» is always stressed and always says “yo”. «днём» is one syllable: DNYOM. In many texts «ё» is printed as «е», so learn the word with «ё».",
+     "Буква «ё» всегда под ударением и читается [йо]. «днём» - один слог. В текстах «ё» часто пишут как «е», поэтому запоминайте слово с «ё»."
+    ],
+    "model": [
+     "днём",
+     "in the daytime"
+    ],
+    "tr": "DNYOM"
+   },
+   "grammar": {
+    "task": [
+     "Many verbs ending in «-ать» follow one pattern: «я работаю, ты работаешь, мы работаем». For when, use «днём» (in the daytime) or «каждый день» (every day).",
+     "Многие глаголы на «-ать» спрягаются одинаково: «я работаю, ты работаешь, мы работаем». Когда: «днём», «каждый день»."
+    ],
+    "model": [
+     "Ты работаешь каждый день?",
+     "Do you work every day?"
+    ]
+   }
+  },
+  "en-ru-015": {
+   "title": [
+    "Evening routine",
+    "Вечерний распорядок"
+   ],
+   "goal": [
+    "Describe your usual evening and ask what your partner is doing.",
+    "Рассказать о привычном вечере и спросить, что делает партнёр."
+   ],
+   "sound": {
+    "task": [
+     "«ж» is a voiced “zh”, like the s in “measure”, and is always hard. After it, «и» sounds like «ы»: «ужин» is OO-zhyn, not “oo-zheen”.",
+     "«ж» - всегда твёрдый звонкий звук. После «ж» буква «и» читается как «ы»: «ужин» - [у́жын]."
+    ],
+    "model": [
+     "ужин",
+     "dinner"
+    ],
+    "tr": "OO-zhyn"
+   },
+   "grammar": {
+    "task": [
+     "Words like «обычно» (usually) and «иногда» (sometimes) go before the verb: «Я иногда смотрю телевизор». Russian has one present tense, so «Что ты делаешь?» means both “What do you do?” and “What are you doing?”.",
+     "Слова «обычно» и «иногда» стоят перед глаголом. В русском одно настоящее время: «Что ты делаешь?» - и «что ты делаешь обычно», и «что делаешь сейчас»."
+    ],
+    "model": [
+     "Что ты делаешь вечером?",
+     "What are you doing in the evening?"
+    ]
+   }
+  },
+  "en-ru-016": {
+   "title": [
+    "Food we love",
+    "Любимая еда"
+   ],
+   "goal": [
+    "Say what you like to eat and what you don't eat.",
+    "Сказать, что любишь есть и чего не ешь."
+   ],
+   "sound": {
+    "task": [
+     "«ц» is one sound, “ts”, and is always hard. In «курица» the stress is on «ку» and the last «а» is weak: KOO-ry-tsa.",
+     "«ц» - один твёрдый звук [ц]. В слове «курица» ударение на «ку», последнее «а» слабое: [ку́рыца]."
+    ],
+    "model": [
+     "курица",
+     "chicken"
+    ],
+    "tr": "KOO-ry-tsa"
+   },
+   "grammar": {
+    "task": [
+     "The verb «есть» (to eat) is irregular: «я ем, ты ешь, мы едим». Put «не» right before the verb to say no: «Я не ем мясо». The same word «есть» also means “there is”.",
+     "Глагол «есть» неправильный: «я ем, ты ешь, мы едим». Отрицание - «не» перед глаголом: «Я не ем мясо». Слово «есть» ещё значит «имеется»."
+    ],
+    "model": [
+     "Я не ем мясо. А ты ешь?",
+     "I don't eat meat. Do you?"
+    ]
+   }
+  },
+  "en-ru-017": {
+   "title": [
+    "At the café",
+    "В кафе"
+   ],
+   "goal": [
+    "Ask for the menu, order a drink and ask for the bill politely.",
+    "Попросить меню, заказать напиток и вежливо попросить счёт."
+   ],
+   "sound": {
+    "task": [
+     "A consonant before «ю» is soft. In «меню» the «н» is “ny”: me-NYOO. Press the tongue flat against the roof of the mouth for the «н».",
+     "Согласный перед «ю» смягчается: в слове «меню» «н» мягкий [н'], ударение на последнем слоге."
+    ],
+    "model": [
+     "меню",
+     "menu"
+    ],
+    "tr": "me-NYOO"
+   },
+   "grammar": {
+    "task": [
+     "«Можно + infinitive?» is the polite way to ask permission: «Можно посмотреть меню?». To order, say «Мне воды, пожалуйста» (literally “to me some water”). Both are natural and kind.",
+     "«Можно» + инфинитив - вежливая просьба о разрешении: «Можно посмотреть меню?». Заказ: «Мне воды, пожалуйста»."
+    ],
+    "model": [
+     "Можно нам счёт, пожалуйста?",
+     "Could we have the bill, please?"
+    ]
+   }
+  },
+  "en-ru-018": {
+   "title": [
+    "Cooking together",
+    "Готовим вместе"
+   ],
+   "goal": [
+    "Ask for help in the kitchen and give simple cooking instructions.",
+    "Попросить помощи на кухне и дать простые указания по готовке."
+   ],
+   "sound": {
+    "task": [
+     "The soft sign «ь» has no sound of its own: it makes the consonant before it soft. «соль» ends in a soft “l”: say it with the tongue pressed forward, SOL-y.",
+     "Мягкий знак «ь» сам не произносится, он смягчает согласный: в слове «соль» последний «л» мягкий [л']."
+    ],
+    "model": [
+     "соль",
+     "salt"
+    ],
+    "tr": "SOL-y"
+   },
+   "grammar": {
+    "task": [
+     "To tell a friend what to do, use the command form: «помой», «добавь». Add «пожалуйста» to keep it warm, or ask instead: «Можешь помочь?». Say «немного соли» for “a little salt”.",
+     "Просьба к близкому - повелительное наклонение: «помой», «добавь». Для мягкости: «пожалуйста» или «Можешь помочь?». «Немного соли» - «a little salt»."
+    ],
+    "model": [
+     "Помой овощи, пожалуйста.",
+     "Please wash the vegetables."
+    ]
+   }
+  },
+  "en-ru-019": {
+   "title": [
+    "Rooms and furniture",
+    "Комнаты и мебель"
+   ],
+   "goal": [
+    "Name rooms and furniture and say what there is (or isn't) in each room.",
+    "Назвать комнаты и мебель и сказать, что в них есть или чего нет."
+   ],
+   "sound": {
+    "task": [
+     "«о» and «у» are different vowels: «стол» (table) has a clear “o”, «стул» (chair) has “oo” as in “food”. Say STOL and STOOL slowly, both stressed.",
+     "«о» и «у» - разные гласные: «стол» и «стул». В обоих словах ударный слог - единственный."
+    ],
+    "model": [
+     "стул",
+     "chair"
+    ],
+    "tr": "STOOL"
+   },
+   "grammar": {
+    "task": [
+     "«Есть» means “there is / there are”: «На кухне есть стол». To say there isn't, use «нет» + a changed ending: «В спальне нет стула». With 2 to 4 things the noun also changes: «два стула».",
+     "«Есть» - «имеется»: «На кухне есть стол». Отсутствие: «нет» + родительный падеж: «нет стула». После 2-4: «два стула»."
+    ],
+    "model": [
+     "В спальне нет стула.",
+     "There is no chair in the bedroom."
+    ]
+   }
+  },
+  "en-ru-020": {
+   "title": [
+    "Where is it?",
+    "Где это?"
+   ],
+   "goal": [
+    "Ask where things are and say where they are with «на», «в» and «рядом с».",
+    "Спросить, где вещи, и сказать, где они, с помощью «на», «в», «рядом с»."
+   ],
+   "sound": {
+    "task": [
+     "A preposition joins the next word as one: «на столе» is said na-sta-LYE. Notice the stress moves to the ending: «стол» becomes «на столе».",
+     "Предлог произносится слитно со словом: «на столе» - [настал'э́]. Ударение переходит на окончание."
+    ],
+    "model": [
+     "на столе",
+     "on the table"
+    ],
+    "tr": "na-sta-LYE"
+   },
+   "grammar": {
+    "task": [
+     "Use «на» for a surface and «в» for “inside”. The noun then takes the ending «-е»: «на столе», «в сумке» (feminine «-а» changes to «-е»). Ask with «Где …?».",
+     "«На» - поверхность, «в» - внутри. Существительное получает окончание «-е»: «на столе», «в сумке». Вопрос: «Где …?»."
+    ],
+    "model": [
+     "Ключи на столе.",
+     "The keys are on the table."
+    ]
+   }
+  },
+  "en-ru-021": {
+   "title": [
+    "Our dream home",
+    "Дом нашей мечты"
+   ],
+   "goal": [
+    "Describe a dream home and say what you would like in it.",
+    "Описать дом мечты и сказать, что бы тебе хотелось в нём иметь."
+   ],
+   "game": [
+    "Sketch an imaginary home together and label each item in Russian.",
+    "Нарисуйте воображаемый дом и подпишите предметы по-русски."
+   ],
+   "sound": {
+    "task": [
+     "A consonant before «и» is soft. «диван» starts with a soft “d” and the stress is on the last syllable: dee-VAN. Keep the «д» light.",
+     "Согласный перед «и» смягчается: в слове «диван» «д» мягкий, ударение на последнем слоге."
+    ],
+    "model": [
+     "диван",
+     "sofa"
+    ],
+    "tr": "dee-VAN"
+   },
+   "grammar": {
+    "task": [
+     "«Бы» makes a polite wish: «Я бы хотел / хотела большое окно» (“I would like a big window”). A man says «хотел», a woman «хотела». «Нам нужен диван» uses «нужен» because «диван» is masculine.",
+     "«Бы» делает желание вежливым: «Я бы хотел / хотела …». «Нам нужен диван» - «нужен» согласуется с «диван» (м. р.)."
+    ],
+    "model": [
+     "Я бы хотел / хотела большое окно.",
+     "I would like a big window."
+    ]
+   }
+  },
+  "en-ru-022": {
+   "title": [
+    "Days and time",
+    "Дни и время"
+   ],
+   "goal": [
+    "Ask and tell the time in whole hours.",
+    "Спросить и назвать время в целых часах."
+   ],
+   "sound": {
+    "task": [
+     "The word for “hour” changes and the stress moves: «час», «два часа», «пять часов». In «часа» and «часов» the stress is on the ending: cha-SA, cha-SOV.",
+     "Слово «час» меняется, и ударение переходит на окончание: «три часа», «пять часов»."
+    ],
+    "model": [
+     "три часа",
+     "three o'clock"
+    ],
+    "tr": "tree cha-SA"
+   },
+   "grammar": {
+    "task": [
+     "After 1 say «час», after 2, 3, 4 say «часа», after 5 and above say «часов»: «один час, три часа, пять часов». Ask «Который час?» and answer «Сейчас пять часов».",
+     "После 1 - «час», после 2-4 - «часа», после 5 и больше - «часов». Вопрос: «Который час?»; ответ: «Сейчас пять часов»."
+    ],
+    "model": [
+     "Сейчас пять часов.",
+     "It is five o'clock now."
+    ]
+   }
+  },
+  "en-ru-023": {
+   "title": [
+    "When are you free?",
+    "Когда ты свободна?"
+   ],
+   "goal": [
+    "Say whether you are busy or free today or tomorrow.",
+    "Сказать, занят ты или свободен сегодня или завтра."
+   ],
+   "sound": {
+    "task": [
+     "In «сегодня» the «г» is pronounced like «в», and the first «е» is weak: see-VOD-nya. A few word endings (-ого, -его) work the same way.",
+     "В слове «сегодня» «г» читается как «в»: [сиво́дн'а]. Так же читается «г» в окончаниях «-ого», «-его»."
+    ],
+    "model": [
+     "сегодня",
+     "today"
+    ],
+    "tr": "see-VOD-nya"
+   },
+   "grammar": {
+    "task": [
+     "Short adjectives agree with the speaker: a man says «Я занят» and «Я свободен», a woman «Я занята» and «Я свободна». The man's form gets an «е» in «свободен». Ask: «Ты свободна в шесть?»",
+     "Краткие прилагательные согласуются с говорящим: «занят / занята», «свободен / свободна». Вопрос: «Ты свободна в шесть?»"
+    ],
+    "model": [
+     "Я сегодня занят / занята.",
+     "I'm busy today."
+    ]
+   }
+  },
+  "en-ru-024": {
+   "title": [
+    "Plan our weekend",
+    "Планируем выходные"
+   ],
+   "goal": [
+    "Suggest a day and a time to meet and agree on the place.",
+    "Предложить день и время встречи и договориться о месте."
+   ],
+   "sound": {
+    "task": [
+     "Double consonants are really held longer: «суббота» has a long “b”, soo-BBO-ta. Close the lips for a moment before «о». The stress is on «бо».",
+     "Двойные согласные произносятся дольше: в слове «суббота» «бб» - долгий [б:]. Ударение на «бо»."
+    ],
+    "model": [
+     "суббота",
+     "Saturday"
+    ],
+    "tr": "soo-BBO-ta"
+   },
+   "grammar": {
+    "task": [
+     "For “on a day” use «в» + the day. Days ending in «-а» change to «-у»: «в субботу», «в пятницу»; others stay the same: «в понедельник». Add a time: «в шесть часов».",
+     "«В» + день недели. Слова на «-а» меняют окончание на «-у»: «в субботу», «в пятницу»; остальные не меняются: «в понедельник». Время: «в шесть часов»."
+    ],
+    "model": [
+     "Давай встретимся в субботу в шесть часов.",
+     "Let's meet on Saturday at six o'clock."
+    ]
+   }
+  },
+  "en-ru-025": {
+   "title": [
+    "Feelings today",
+    "Чувства сегодня"
+   ],
+   "goal": [
+    "Say how you feel today with an adverb or an adjective.",
+    "Сказать, как ты себя чувствуешь сегодня, наречием или прилагательным."
+   ],
+   "sound": {
+    "task": [
+     "The «в» in «чувствую» is silent: we say CHOO-stoo-yoo. The same happens in «здравствуйте» and «чувство». Stress is on the first syllable.",
+     "В слове «чувствую» «в» не произносится: [чу́ствуйу]. Так же в словах «чувство», «здравствуйте»."
+    ],
+    "model": [
+     "чувствую",
+     "I feel"
+    ],
+    "tr": "CHOO-stoo-yoo"
+   },
+   "grammar": {
+    "task": [
+     "After «чувствовать себя» use an adverb ending in «-о»: «Я чувствую себя спокойно». You can also say «Я спокоен / спокойна» with an adjective that agrees with you.",
+     "После «чувствовать себя» ставится наречие на «-о»: «спокойно». Можно и так: «Я спокоен / спокойна» - прилагательное согласуется с говорящим."
+    ],
+    "model": [
+     "Сегодня я чувствую себя спокойно.",
+     "Today I feel calm."
+    ]
+   }
+  },
+  "en-ru-026": {
+   "title": [
+    "What helps me?",
+    "Что мне помогает?"
+   ],
+   "goal": [
+    "Say what you need and offer help or a hug.",
+    "Сказать, что тебе нужно, и предложить помощь или объятие."
+   ],
+   "sound": {
+    "task": [
+     "«ш» is a hard “sh”, but «щ» is a long soft “shch”, like “fresh cheese” said fast. «помощь» ends in «щ»; the final «ь» is only spelling and adds no sound.",
+     "«ш» - твёрдый, «щ» - долгий мягкий звук [щ']. В слове «помощь» конечный «ь» на произношение не влияет."
+    ],
+    "model": [
+     "помощь",
+     "help"
+    ],
+    "tr": "PO-moshch"
+   },
+   "grammar": {
+    "task": [
+     "«Мне нужно» + noun says “I need”: «Мне нужно немного тишины». Say «мне» (to me), not «я». After «немного» the noun changes its ending («тишина» becomes «тишины»); learn it as a chunk for now.",
+     "«Мне нужно» + существительное - «мне это необходимо»: «Мне нужно немного тишины». После «немного» - родительный падеж: «тишины»."
+    ],
+    "model": [
+     "Мне нужно немного тишины.",
+     "I need a little quiet."
+    ]
+   }
+  },
+  "en-ru-027": {
+   "title": [
+    "Little joys",
+    "Маленькие радости"
+   ],
+   "goal": [
+    "Say what makes you happy and what you are grateful for.",
+    "Сказать, что делает тебя счастливым и за что ты благодарен."
+   ],
+   "sound": {
+    "task": [
+     "An unstressed «е» after a soft consonant sounds like a short «и»: «смеяться» is smee-YA-tsa. The «-ться» ending sounds like “tsa”.",
+     "Безударная «е» после мягкого согласного звучит как «и»: [см'ия́ца]. «-ться» читается [ца]."
+    ],
+    "model": [
+     "смеяться",
+     "to laugh"
+    ],
+    "tr": "smee-YA-tsa"
+   },
+   "grammar": {
+    "task": [
+     "«Меня» and «тебя» are “me” and “you” as the object: «Музыка делает меня счастливой». The adjective after «делает» changes its ending, as a chunk: «счастливым» for a man, «счастливой» for a woman.",
+     "«Меня», «тебя» - «me», «you» в роли дополнения. Прилагательное после «делает» принимает форму: «счастливым» (м.), «счастливой» (ж.)."
+    ],
+    "model": [
+     "Музыка делает меня счастливым / счастливой.",
+     "Music makes me happy."
+    ]
+   }
+  },
+  "en-ru-028": {
+   "title": [
+    "Showing appreciation",
+    "Благодарность"
+   ],
+   "goal": [
+    "Thank your partner and say what you value in them.",
+    "Поблагодарить партнёра и сказать, что в нём ценишь."
+   ],
+   "sound": {
+    "task": [
+     "The ending «-ая» in «добрая» is weak and quick: DOB-ra-ya. A man is «добрый», ending like “-yy”: DOB-ryy. The stress stays on the first syllable.",
+     "Безударное «-ая» в слове «добрая» произносится быстро и слабо. Ударение на первом слоге."
+    ],
+    "model": [
+     "добрая",
+     "kind (woman)"
+    ],
+    "tr": "DOB-ra-ya"
+   },
+   "grammar": {
+    "task": [
+     "Feminine nouns change «-а» to «-у» when they are the object, and «твоя» becomes «твою»: «Я ценю твою поддержку». «Твоё терпение» does not change. Compare «Спасибо за твою доброту».",
+     "Женский род на «-а» в роли дополнения: «-а» → «-у», «твоя» → «твою»: «Я ценю твою поддержку». «Твоё терпение» не меняется."
+    ],
+    "model": [
+     "Я ценю твою поддержку.",
+     "I value your support."
+    ]
+   }
+  },
+  "en-ru-029": {
+   "title": [
+    "What I need",
+    "Что мне нужно"
+   ],
+   "goal": [
+    "Ask for time or attention and ask to talk later.",
+    "Попросить времени или внимания и предложить поговорить позже."
+   ],
+   "sound": {
+    "task": [
+     "Two consonants at the start flow together with no vowel between: «внимание» is vni-MA-ni-ye. Do not add an «э» before the «н». The stress is on «ма».",
+     "В начале слова два согласных идут подряд: «внимание» - [вн'има́н'ие], без гласной между «в» и «н»."
+    ],
+    "model": [
+     "внимание",
+     "attention"
+    ],
+    "tr": "vni-MA-ni-ye"
+   },
+   "grammar": {
+    "task": [
+     "«Мочь» (can) changes: «я могу, ты можешь, мы можем». It is followed by an infinitive: «Можем поговорить позже?». Command «выслушай» is a kind way to ask to be heard.",
+     "«Мочь» спрягается: «я могу, ты можешь, мы можем» + инфинитив: «Можем поговорить позже?». «Выслушай меня» - мягкая просьба."
+    ],
+    "model": [
+     "Можем поговорить позже?",
+     "Can we talk later?"
+    ]
+   }
+  },
+  "en-ru-030": {
+   "title": [
+    "Our good moments",
+    "Наши хорошие моменты"
+   ],
+   "goal": [
+    "Say what you enjoy about the time you spend together.",
+    "Сказать, что нравится в совместном времени."
+   ],
+   "sound": {
+    "task": [
+     "A voiced consonant before a voiceless one turns voiceless: in «улыбка» the «б» sounds like «п»: oo-LYP-ka. The stress is on «лы».",
+     "Звонкий согласный перед глухим оглушается: в слове «улыбка» «б» звучит как «п»: [улы́пка]."
+    ],
+    "model": [
+     "улыбка",
+     "smile"
+    ],
+    "tr": "oo-LYP-ka"
+   },
+   "grammar": {
+    "task": [
+     "«Мне хорошо» means “I feel good”. «С тобой» means “with you” and «со мной» “with me”: the pronoun changes after «с». Learn these as pairs: «Мне хорошо с тобой».",
+     "«Мне хорошо» - «мне комфортно». После «с» местоимение меняется: «с тобой», «со мной». Учите готовыми парами."
+    ],
+    "model": [
+     "Мне хорошо с тобой.",
+     "I feel good with you."
+    ]
+   }
+  },
+  "en-ru-031": {
+   "title": [
+    "Invitations",
+    "Приглашения"
+   ],
+   "goal": [
+    "Invite someone to do something and accept warmly.",
+    "Пригласить кого-то и тепло согласиться."
+   ],
+   "sound": {
+    "task": [
+     "After «ц» the letter «е» sounds like «э», and the first «о» is weak: «концерт» is kan-TSERT. Stress is on the second syllable.",
+     "После «ц» «е» читается как «э», безударное «о» как «а»: «концерт» - [канцэ́рт]."
+    ],
+    "model": [
+     "концерт",
+     "concert"
+    ],
+    "tr": "kan-TSERT"
+   },
+   "grammar": {
+    "task": [
+     "Two easy ways to invite: «Хочешь + infinitive?» («Хочешь прогуляться?») and «Как насчёт + ending?» («Как насчёт концерта?»). Say yes with «С удовольствием!».",
+     "Два простых приглашения: «Хочешь + инфинитив?» и «Как насчёт + родительный?» («концерта»). Согласие: «С удовольствием!»."
+    ],
+    "model": [
+     "Как насчёт концерта?",
+     "How about a concert?"
+    ]
+   }
+  },
+  "en-ru-032": {
+   "title": [
+    "Changing plans",
+    "Меняем планы"
+   ],
+   "goal": [
+    "Politely decline, suggest another time and agree on a new plan.",
+    "Вежливо отказаться, предложить другое время и договориться."
+   ],
+   "sound": {
+    "task": [
+     "Before a voiceless «т», the «в» in «завтра» sounds like «ф»: ZAF-tra. The same shift happens whenever «в» meets a voiceless consonant.",
+     "Перед глухим «т» «в» в слове «завтра» звучит как «ф»: [за́фтра]."
+    ],
+    "model": [
+     "завтра",
+     "tomorrow"
+    ],
+    "tr": "ZAF-tra"
+   },
+   "grammar": {
+    "task": [
+     "Decline kindly: «Извини, я занят / занята» or «К сожалению, не могу». Then suggest something else: «Может, завтра?» («Maybe tomorrow?»). «Мне подходит» means “That suits me”.",
+     "Мягкий отказ: «Извини, я занят / занята» или «К сожалению, не могу». Затем предложение: «Может, завтра?». «Мне подходит» - «меня устраивает»."
+    ],
+    "model": [
+     "К сожалению, сегодня вечером я не могу.",
+     "Unfortunately I can't tonight."
+    ]
+   }
+  },
+  "en-ru-033": {
+   "title": [
+    "Surprise date",
+    "Свидание-сюрприз"
+   ],
+   "goal": [
+    "Suggest an idea for a date and choose the place together.",
+    "Предложить идею для свидания и вместе выбрать место."
+   ],
+   "sound": {
+    "task": [
+     "After «ш», the soft sign «ь» is only spelling: it marks the «ты» form of the verb. «любишь» is LYOO-beesh. The same «-шь» appears in «делаешь» and «знаешь».",
+     "После «ш» «ь» не смягчает, а только показывает форму «ты»: «любишь», «делаешь», «знаешь»."
+    ],
+    "model": [
+     "любишь",
+     "you love / like"
+    ],
+    "tr": "LYOO-beesh"
+   },
+   "grammar": {
+    "task": [
+     "Russian verbs come in pairs: «выбирать» is the process or habit, «выбрать» is one finished choice. In a suggestion use the «мы» form: «Давай выберем место» (“Let's choose a place”).",
+     "Глаголы бывают двух видов: «выбирать» - процесс, «выбрать» - результат. В предложении: «Давай выберем место»."
+    ],
+    "model": [
+     "Давай выберем место.",
+     "Let's choose a place."
+    ]
+   }
+  },
+  "en-ru-034": {
+   "title": [
+    "Our playlist",
+    "Наш плейлист"
+   ],
+   "goal": [
+    "Say which songs you like and give a reason.",
+    "Сказать, какие песни тебе нравятся, и объяснить почему."
+   ],
+   "sound": {
+    "task": [
+     "In «песня» the «сн» are two soft sounds in a row, and the final «я» is weak: PYES-nya. Do not add a vowel between «с» and «н».",
+     "В слове «песня» «сн» мягкие, конечное «я» слабое: [пе́сн'а]."
+    ],
+    "model": [
+     "песня",
+     "song"
+    ],
+    "tr": "PYES-nya"
+   },
+   "grammar": {
+    "task": [
+     "«Потому что» means “because” and starts the reason: «Мне нравится эта песня, потому что она спокойная». It answers «Почему?» (why?). Put a comma before it.",
+     "«Потому что» вводит причину: «Мне нравится эта песня, потому что она спокойная». Отвечает на «Почему?». Перед ним - запятая."
+    ],
+    "model": [
+     "Мне нравится эта песня, потому что она спокойная.",
+     "I like this song because it is calm."
+    ]
+   }
+  },
+  "en-ru-035": {
+   "title": [
+    "Movie night",
+    "Вечер кино"
+   ],
+   "goal": [
+    "Talk about films you like and dislike.",
+    "Поговорить о фильмах, которые нравятся и не нравятся."
+   ],
+   "sound": {
+    "task": [
+     "In a few common words «чн» is said «шн»: «скучный» often sounds like SKOOSH-nyy, and «конечно» like kan-YESH-na. Elsewhere «чн» stays «чн».",
+     "В некоторых словах «чн» читается как «шн»: «скучный», «конечно». В других словах - [чн]."
+    ],
+    "model": [
+     "скучный",
+     "boring"
+    ],
+    "tr": "SKOOSH-nyy"
+   },
+   "grammar": {
+    "task": [
+     "«Нравится» agrees with the thing liked: «Мне нравится фильм» (one), «Мне нравятся фильмы» (several). Adjectives change too: «смешной фильм», «страшные фильмы». Put «не» before the verb.",
+     "«Нравится» согласуется с тем, что нравится: «нравится фильм», «нравятся фильмы». Прилагательные тоже: «смешной фильм», «страшные фильмы»."
+    ],
+    "model": [
+     "Мне не нравятся страшные фильмы.",
+     "I don't like scary films."
+    ]
+   }
+  },
+  "en-ru-036": {
+   "title": [
+    "What are you doing?",
+    "Что ты делаешь?"
+   ],
+   "goal": [
+    "Say what you are doing now and ask what your partner is doing.",
+    "Сказать, что ты делаешь сейчас, и спросить, что делает партнёр."
+   ],
+   "sound": {
+    "task": [
+     "Statements fall at the end: «Я смотрю фильм.» A yes/no question rises on the key word, with the same words: «Ты смотришь ФИЛЬМ?». No extra word is needed.",
+     "В утверждении голос падает; в вопросе без вопросительного слова голос поднимается на ключевом слове: «Ты смотришь ФИЛЬМ?»."
+    ],
+    "model": [
+     "Ты смотришь фильм?",
+     "Are you watching a film?"
+    ],
+    "tr": "ty SMOT-reesh FEELM"
+   },
+   "grammar": {
+    "task": [
+     "One present tense covers “watch” and “am watching”: «я смотрю, ты смотришь, она читает, мы слушаем». The ending shows the person, and there is no «-ing» form. Ask with «Что ты сейчас делаешь?»",
+     "Одно настоящее время: «я смотрю, ты смотришь, она читает, мы слушаем». Формы «-ing» нет. Вопрос: «Что ты сейчас делаешь?»"
+    ],
+    "model": [
+     "Что ты сейчас делаешь? - Я смотрю фильм.",
+     "What are you doing now? - I'm watching a film."
+    ]
+   }
+  }
+ }
+}

@@ -1,6 +1,8 @@
+import { toMode } from "../../../../lib/demo";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { course } from "../../../../lib/course";
+import { russianLayer, russianUnitIds } from "../../../../lib/guided-ru";
 import { Homework, type HomeworkItem } from "../../homework";
 export default async function Page({
   params,
@@ -27,14 +29,18 @@ export default async function Page({
     <Homework
       journey={journey}
       teacher={ctx.teacher}
-      mode={profile.data.mode}
+      mode={toMode(profile.data.mode)}
       items={(items.data as unknown as HomeworkItem[]).map((item) => ({
         ...item,
         pendingVoice: (pending.data as { assignment_id: string }[]).some(
           (p) => p.assignment_id === item.id
         ),
       }))}
-      lessons={course.lessons.map((l) => ({ id: l.id, en: l.title, ru: l.ru }))}
+      lessons={
+        ctx.reversed
+          ? russianUnitIds.map((id) => ({ id, en: russianLayer[id].title[0], ru: russianLayer[id].title[1] }))
+          : course.lessons.map((l) => ({ id: l.id, en: l.title, ru: l.ru }))
+      }
     />
   );
 }

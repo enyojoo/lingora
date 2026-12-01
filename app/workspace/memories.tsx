@@ -3,6 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { translator, type Mode } from "../../lib/demo";
 import { Recorder } from "./recorder";
+import { Icon } from "../icons";
+import { EmptyArt } from "../art";
 import { removeMemory, saveMemory, shareMemory, updateMemory } from "./together-actions";
 
 export type MemoryItem = {
@@ -30,18 +32,21 @@ export function Memories({
   const [pendingDelete, setPending] = useState("");
   return (
     <main className="reader">
-      <Link href={"/workspace/" + journey + "/together"}>
-        ← {t("Together", "Вместе")}
+      <Link className="back" href={"/workspace/" + journey + "/together"}>
+        <Icon name="back" size={18} /> {t("Together", "Вместе")}
       </Link>
+      <p className="kicker"><Icon name="camera" size={14} /> {t("Memories", "Воспоминания")}</p>
       <h1>{t("Our moments", "Наши моменты")}</h1>
-      <p>
+      <p className="intro">
         {t(
           "A memory stays visible only to you until you share it. You can make it private again or delete it.",
           "Воспоминание видите только вы, пока сами им не поделитесь. Его можно снова скрыть или удалить."
         )}
       </p>
+      <details className="panel" open={!items.length}>
+      <summary><Icon name="plus" size={18} /> {t("Keep a moment", "Сохранить момент")}</summary>
       <form
-        className="panel settings"
+        className="settings"
         onSubmit={async (event) => {
           event.preventDefault();
           const form = new FormData(event.currentTarget);
@@ -55,7 +60,6 @@ export function Memories({
           setConsent(false);
         }}
       >
-        <h2>{t("Keep a moment", "Сохранить момент")}</h2>
         <label>
           {t("Title", "Название")}
           <input name="title" maxLength={160} required />
@@ -85,35 +89,48 @@ export function Memories({
           <input type="checkbox" name="share" value="yes" />{" "}
           {t("Share with my partner", "Поделиться с партнёром")}
         </label>
-        <button disabled={!!clip && !consent}>
+        <button className="primary" disabled={!!clip && !consent}>
           {t("Save memory", "Сохранить воспоминание")}
         </button>
       </form>
+      </details>
+      <div className="memory-grid">
       {items.map((item) => {
         const mine = item.owner_id === userId;
         return (
-          <article className="panel" key={item.id}>
-            <small>
+          <article className="memory" key={item.id}>
+            {item.media_kind === "image" && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="memory-photo"
+                loading="lazy"
+                alt={item.title}
+                src={"/workspace/" + journey + "/memories/" + item.id + "/media"}
+              />
+            )}
+            <div className="memory-body">
+            <span className={"chip " + (mine ? (item.shared ? "" : "rose") : "gold")}>
               {mine
                 ? item.shared
-                  ? t("Shared with your partner", "Видно партнёру")
-                  : t("Only you", "Только вы")
-                : t("Shared by your partner", "Поделился партнёр")}
-            </small>
+                  ? <><Icon name="together" size={14} /> {t("Shared with your partner", "Видно партнёру")}</>
+                  : <><Icon name="lock" size={14} /> {t("Only you", "Только вы")}</>
+                : <><Icon name="mail" size={14} /> {t("Shared by your partner", "Поделился партнёр")}</>}
+            </span>
             <h2>{item.title}</h2>
             {item.body && <p className="preserve">{item.body}</p>}
-            {item.media_kind && (
-              <p>
-                <a href={"/workspace/" + journey + "/memories/" + item.id + "/media"}>
-                  {item.media_kind === "image"
-                    ? t("Open photo", "Открыть фото")
-                    : t("Open recording", "Открыть запись")}
-                </a>
-              </p>
+            {item.media_kind === "audio" && (
+              <audio
+                controls
+                preload="none"
+                aria-label={t("Recording", "Запись")}
+                src={"/workspace/" + journey + "/memories/" + item.id + "/media"}
+              />
             )}
             {mine && (
               <>
-                <form action={updateMemory.bind(null, journey, item.id)}>
+                <details>
+                  <summary><Icon name="edit" size={16} /> {t("Edit", "Изменить")}</summary>
+                <form className="settings" action={updateMemory.bind(null, journey, item.id)}>
                   <label>
                     {t("Title", "Название")}
                     <input name="title" maxLength={160} required defaultValue={item.title} />
@@ -124,6 +141,7 @@ export function Memories({
                   </label>
                   <button>{t("Save changes", "Сохранить изменения")}</button>
                 </form>
+                </details>
                 <div className="row">
                   <button onClick={() => shareMemory(journey, item.id, !item.shared)}>
                     {item.shared
@@ -142,11 +160,16 @@ export function Memories({
                 </div>
               </>
             )}
+            </div>
           </article>
         );
       })}
+      </div>
       {!items.length && (
-        <p>{t("No memories yet.", "Пока нет воспоминаний.")}</p>
+        <div className="empty">
+          <EmptyArt kind="photos" />
+          <p>{t("No memories yet.", "Пока нет воспоминаний.")}</p>
+        </div>
       )}
     </main>
   );

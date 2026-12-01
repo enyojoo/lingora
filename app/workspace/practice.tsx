@@ -1,5 +1,4 @@
 "use client";
-import { monthly } from "../../lib/monthly";
 import Link from "next/link";
 import { MemoryMatch, RolePlay } from "./games";
 import { useState } from "react";
@@ -13,15 +12,17 @@ import {
 import type { Unit } from "../../lib/course";
 import type { Translate } from "../../lib/demo";
 import { checkBlank } from "./actions";
-function Sentence({ phrase, t }: { phrase: Pair; t: Translate }) {
+function Sentence({ phrase, t, target }: { phrase: Pair; t: Translate; target: "en" | "ru" }) {
   const tokens = phrase[0].split(/\s+/);
   const [picked, set] = useState<number[]>([]);
   const order = tokens.map((_, i) => i).reverse();
   return (
     <>
       <p>
-        {t("Build the English sentence.", "Собери фразу на английском.")}{" "}
-        <b lang="ru">{phrase[1]}</b>
+        {target === "ru"
+          ? t("Build the Russian sentence.", "Собери фразу на русском.")
+          : t("Build the English sentence.", "Собери фразу на английском.")}{" "}
+        <b lang={target === "ru" ? "en" : "ru"}>{phrase[1]}</b>
       </p>
       <div className="answer">
         {picked.map((i) => (
@@ -91,7 +92,7 @@ function Blanks({
     >
       <label>
         {t("Fill the blank", "Заполни пропуск")} · {questions[index][0]}
-        <span lang="ru">{questions[index][1]}</span>
+        <span lang={unit.startsWith("en-ru-") ? "en" : "ru"}>{questions[index][1]}</span>
         <input
           required
           disabled={busy}
@@ -156,10 +157,9 @@ export function Practice({
         return (
           <>
             <p>
-              {t(
-                "Say this in English, then check.",
-                "Скажи по-английски и проверь себя."
-              )}
+              {content.target === "ru"
+                ? t("Say this in Russian, then check.", "Скажи по-русски и проверь себя.")
+                : t("Say this in English, then check.", "Скажи по-английски и проверь себя.")}
             </p>
             <button className="flash" onClick={() => flip(!reveal)}>
               {content.cards[card][reveal ? 0 : 1]}
@@ -183,7 +183,7 @@ export function Practice({
                 "Попробуй выполнить задания вслух самостоятельно или с партнёром. Отметь то, что получилось сегодня. Любое задание можно повторить или пропустить."
               )}
             </p>
-            {monthly[Number(unit.slice(-1)) - 1].map(([a, b]) => (
+            {content.selfCheck.map(([a, b]) => (
               <p key={a}>
                 <label>
                   <input type="checkbox" /> {t(a, b)}
@@ -217,9 +217,9 @@ export function Practice({
     case "warmup":
       return (
         <>
-          <h3 lang="en">{l.phrases[0][0]}</h3>
-          <p lang="ru">{l.phrases[0][1]}</p>
-          <AudioButton phrase={l.phrases[0][0]} t={t} />
+          <h3 lang={content.target}>{l.phrases[0][0]}</h3>
+          <p lang={content.target === "ru" ? "en" : "ru"}>{l.phrases[0][1]}</p>
+          <AudioButton phrase={l.phrases[0][0]} t={t} language={content.target} />
           <p>{t(content.grammar[0], content.grammar[1])}</p>
           <p>
             {t(
@@ -227,6 +227,17 @@ export function Practice({
               "Измени одну деталь. Пример может быть настоящим или вымышленным."
             )}
           </p>
+          {unit === "en-ru-001" && (
+            <details>
+              <summary>{t("New to Cyrillic?", "Знакомишься с кириллицей?")}</summary>
+              <p>
+                {t(
+                  "Find П and р in Привет. The Russian р is a quick tap of the tongue, not the English r. Say pree-VYET slowly.",
+                  "Найди П и р в слове «Привет». Русское «р» - быстрый удар языка. Произнеси при-ВЕТ медленно."
+                )}
+              </p>
+            </details>
+          )}
           {unit === "ru-en-001" && (
             <details>
               <summary>
@@ -245,14 +256,14 @@ export function Practice({
     case "words":
       return (
         <>
-          <Flashcards t={t} words={l.words.slice(0, 8)} />
+          <Flashcards t={t} target={content.target} words={l.words.slice(0, 8)} />
           {!teacher && (
             <Link href={"/workspace/" + journey + "/vocabulary?lesson=" + unit}>
               {t("Save and review these words", "Сохранить и повторить слова")}{" "}
               →
             </Link>
           )}
-          <MemoryMatch words={l.words} t={t} />
+          <MemoryMatch words={l.words} t={t} target={content.target} />
           {l.words.length > 8 && (
             <details>
               <summary>{t("Stretch words", "Дополнительные слова")}</summary>
@@ -266,9 +277,9 @@ export function Practice({
           {content.supplement.length > 0 && (
             <details>
               <summary>
-                {unit === "ru-en-004"
+                {unit.endsWith("-004")
                   ? t("Numbers", "Числа")
-                  : unit === "ru-en-010"
+                  : unit.endsWith("-010")
                   ? t("Colours", "Цвета")
                   : t("Daily traditions", "Повседневные традиции")}
               </summary>
@@ -291,7 +302,7 @@ export function Practice({
         </>
       );
     case "listening":
-      return <Listening phrases={l.phrases} t={t} />;
+      return <Listening phrases={l.phrases} t={t} target={content.target} />;
     case "practice":
       return (
         <>
@@ -305,6 +316,7 @@ export function Practice({
               ) || l.phrases[0]
             }
             t={t}
+            target={content.target}
           />
           <Blanks
             questions={content.questions}
@@ -328,17 +340,17 @@ export function Practice({
           </button>
           {l.dialog.map(([a, b], i) => (
             <p className="line" key={i}>
-              <b lang="en">{a}</b>
-              {translated && <span lang="ru">{b}</span>}
+              <b lang={content.target}>{a}</b>
+              {translated && <span lang={content.target === "ru" ? "en" : "ru"}>{b}</span>}
             </p>
           ))}
-          <RolePlay lines={l.dialog} t={t} scene={content.scene} />
+          <RolePlay lines={l.dialog} t={t} scene={content.scene} target={content.target} />
           <h3>{t("Speaking mission", "Разговорное задание")}</h3>
           <p>{t(l.game, l.gameRu)}</p>
         </>
       );
     case "conversation":
-      return <Conversation cards={l.cards} level={content.level} t={t} />;
+      return <Conversation cards={l.cards} level={content.level} t={t} target={content.target} />;
     default:
       return (
         <>

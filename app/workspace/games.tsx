@@ -1,9 +1,17 @@
 "use client";
 import { useState } from "react";
 import { memoryTiles, matches, type Tile } from "../../lib/study";
-import { AudioButton, type Triple, type Pair } from "../activities";
+import { AudioButton, type Triple, type Pair, type Target } from "../activities";
 import type { Translate } from "../../lib/demo";
-export function MemoryMatch({ words, t }: { words: Triple[]; t: Translate }) {
+export function MemoryMatch({
+  words,
+  t,
+  target = "en",
+}: {
+  words: Triple[];
+  t: Translate;
+  target?: Target;
+}) {
   const [tiles, setTiles] = useState<Tile[]>([]),
     [picked, pick] = useState<number[]>([]),
     [solved, solve] = useState<number[]>([]);
@@ -44,10 +52,15 @@ export function MemoryMatch({ words, t }: { words: Triple[]; t: Translate }) {
     <section>
       <h3>{t("Memory match", "Найди пару")}</h3>
       <p>
-        {t(
-          "Turn over two tiles. Match each English word with its Russian translation.",
-          "Открой две карточки. Найди русский перевод каждого английского слова."
-        )}
+        {target === "ru"
+          ? t(
+              "Turn over two tiles. Match each Russian word with its English translation.",
+              "Открой две карточки. Найди английский перевод каждого русского слова."
+            )
+          : t(
+              "Turn over two tiles. Match each English word with its Russian translation.",
+              "Открой две карточки. Найди русский перевод каждого английского слова."
+            )}
       </p>
       <button onClick={restart}>
         {tiles.length
@@ -98,11 +111,14 @@ export function RolePlay({
   lines,
   t,
   scene,
+  target = "en",
 }: {
   lines: Pair[];
   t: Translate;
   scene: Pair;
+  target?: Target;
 }) {
+  const native = target === "en" ? "ru" : "en";
   const [role, swap] = useState(0),
     [turn, setTurn] = useState(0),
     [hint, reveal] = useState(false);
@@ -122,19 +138,22 @@ export function RolePlay({
           <small>
             {turn + 1} / {lines.length}
           </small>
-          <p lang="ru">{lines[turn][1]}</p>
+          <p lang={native}>{lines[turn][1]}</p>
           {(turn % 2 !== role || hint) && (
             <>
-              <p lang="en">{lines[turn][0]}</p>
+              <p lang={target}>{lines[turn][0]}</p>
               <AudioButton
                 t={t}
+                language={target}
                 phrase={lines[turn][0].replace(/^[AB]:\s*/, "")}
               />
             </>
           )}
           {turn % 2 === role && (
             <button onClick={() => reveal(!hint)} aria-pressed={hint}>
-              {t("English cue", "Подсказка на английском")}
+              {target === "ru"
+                ? t("Russian cue", "Подсказка на русском")
+                : t("English cue", "Подсказка на английском")}
             </button>
           )}{" "}
           <button

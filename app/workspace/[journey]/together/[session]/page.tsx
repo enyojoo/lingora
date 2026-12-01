@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../../lib/db/server";
-import { translator, type Mode } from "../../../../../lib/demo";
+import { translator, toMode } from "../../../../../lib/demo";
 import { visibleSession, type TogetherView } from "../../../../../lib/session-view";
 import { LivePlay } from "../../../live-play";
 export default async function Page({
@@ -17,7 +17,7 @@ export default async function Page({
     ctx.db.rpc("together_view", { session }),
   ]);
   if (profile.error || state.error || !state.data) notFound();
-  const t = translator(profile.data.mode as Mode);
+  const t = translator(toMode(profile.data.mode));
   return (
     <main className="reader">
       <Link href={"/workspace/" + journey + "/together"}>
@@ -28,7 +28,7 @@ export default async function Page({
         journey={journey}
         userId={ctx.user.id}
         initial={visibleSession(state.data as TogetherView)}
-        mode={profile.data.mode as Mode}
+        mode={toMode(profile.data.mode)}
       />
     </main>
   );

@@ -6,7 +6,6 @@ import { setVisitorUiMode } from "./ui-mode";
 const options: { id: Mode; label: string }[] = [
   { id: "ru", label: "RU" },
   { id: "en", label: "EN" },
-  { id: "both", label: "RU / EN" },
 ];
 
 export function LanguagePicker({

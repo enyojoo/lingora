@@ -95,9 +95,9 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "A person who matters to me is …",
-      "ru": "Человек, который мне дорог, — это …",
+      "ru": "Человек, который мне дорог, - это …",
       "starterEn": "A person who matters to me is …",
-      "starterRu": "Человек, который мне дорог, — это …"
+      "starterRu": "Человек, который мне дорог, - это …"
     },
     {
       "id": "disc-009",
@@ -140,7 +140,7 @@
       "en": "What is your favorite color?",
       "ru": "Какой твой любимый цвет?",
       "starterEn": "My favorite color is …",
-      "starterRu": "Мой любимый цвет — …"
+      "starterRu": "Мой любимый цвет - …"
     },
     {
       "id": "disc-012",
@@ -204,7 +204,7 @@
       "sensitivity": "everyday",
       "kind": "compliment",
       "en": "A small thing you do that I notice is …",
-      "ru": "Маленькое дело, которое ты делаешь и которое я замечаю, — это …",
+      "ru": "Маленькое дело, которое ты делаешь и которое я замечаю, - это …",
       "starterEn": "A small thing you do is …",
       "starterRu": "Ты делаешь одну маленькую вещь: …"
     },
@@ -226,7 +226,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "Something I want to say to you more often is …",
-      "ru": "Что я хочу говорить тебе чаще — это …",
+      "ru": "Что я хочу говорить тебе чаще - это …",
       "starterEn": "I want to tell you …",
       "starterRu": "Я хочу сказать тебе …"
     },
@@ -336,7 +336,7 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "A sound I remember from childhood is …",
-      "ru": "Звук, который я помню из детства, — это …",
+      "ru": "Звук, который я помню из детства, - это …",
       "starterEn": "A sound I remember is …",
       "starterRu": "Я помню звук …"
     },
@@ -347,7 +347,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A place from childhood I can describe is …",
-      "ru": "Место из детства, которое я могу описать, — это …",
+      "ru": "Место из детства, которое я могу описать, - это …",
       "starterEn": "I remember a place where …",
       "starterRu": "Я помню место, где …"
     },
@@ -380,9 +380,9 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "A family custom from your childhood was …",
-      "ru": "Семейный обычай из твоего детства — это …",
+      "ru": "Семейный обычай из твоего детства - это …",
       "starterEn": "One custom was …",
-      "starterRu": "Один обычай — …"
+      "starterRu": "Один обычай - …"
     },
     {
       "id": "disc-034",
@@ -402,7 +402,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A story people told more than once was …",
-      "ru": "История, которую рассказывали не один раз, — это …",
+      "ru": "История, которую рассказывали не один раз, - это …",
       "starterEn": "People often told a story about …",
       "starterRu": "Часто рассказывали о …"
     },
@@ -434,7 +434,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A dish from home I would like to share is …",
-      "ru": "Блюдо, которым я хотел / хотела бы поделиться, — это …",
+      "ru": "Блюдо, которым я хотел / хотела бы поделиться, - это …",
       "starterEn": "I would like to share …",
       "starterRu": "Я хотел / хотела бы поделиться …"
     },
@@ -445,7 +445,7 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "A holiday I enjoy is …",
-      "ru": "Праздник, который мне нравится, — это …",
+      "ru": "Праздник, который мне нравится, - это …",
       "starterEn": "A holiday I enjoy is …",
       "starterRu": "Мне нравится праздник …"
     },
@@ -478,7 +478,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A phrase people in my family say is …",
-      "ru": "Фраза, которую говорят в моей семье, — это …",
+      "ru": "Фраза, которую говорят в моей семье, - это …",
       "starterEn": "My family says …",
       "starterRu": "В моей семье говорят …"
     },
@@ -500,7 +500,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A celebration I would like to share with you is …",
-      "ru": "Праздник, которым я хотел / хотела бы поделиться с тобой, — это …",
+      "ru": "Праздник, которым я хотел / хотела бы поделиться с тобой, - это …",
       "starterEn": "I would like to share …",
       "starterRu": "Я хотел / хотела бы разделить с тобой …"
     },
@@ -511,7 +511,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "Something people sometimes misunderstand about my home is …",
-      "ru": "То, что иногда неверно понимают о моём доме, — это …",
+      "ru": "То, что иногда неверно понимают о моём доме, - это …",
       "starterEn": "People sometimes think …",
       "starterRu": "Иногда люди думают, что …"
     },
@@ -522,7 +522,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A place I would like you to see is …",
-      "ru": "Место, которое я хотел / хотела бы тебе показать, — это …",
+      "ru": "Место, которое я хотел / хотела бы тебе показать, - это …",
       "starterEn": "I would like you to see …",
       "starterRu": "Я хотел / хотела бы показать тебе …"
     },
@@ -533,7 +533,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A custom I still keep is …",
-      "ru": "Обычай, который я сохраняю, — это …",
+      "ru": "Обычай, который я сохраняю, - это …",
       "starterEn": "I still …",
       "starterRu": "Я до сих пор …"
     },
@@ -586,7 +586,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A place I would like to visit is …",
-      "ru": "Место, которое я хотел / хотела бы посетить, — это …",
+      "ru": "Место, которое я хотел / хотела бы посетить, - это …",
       "starterEn": "I would like to visit …",
       "starterRu": "Я хотел / хотела бы посетить …"
     },
@@ -597,7 +597,7 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "Something I want to learn is …",
-      "ru": "Чему я хочу научиться — это …",
+      "ru": "Чему я хочу научиться - это …",
       "starterEn": "I want to learn …",
       "starterRu": "Я хочу научиться …"
     },
@@ -619,7 +619,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A quiet dream I have is …",
-      "ru": "Моя тихая мечта — …",
+      "ru": "Моя тихая мечта - …",
       "starterEn": "I quietly hope to …",
       "starterRu": "Я тихо надеюсь …"
     },
@@ -630,7 +630,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "Work or study I would like to try is …",
-      "ru": "Работа или учёба, которую я хотел / хотела бы попробовать, — это …",
+      "ru": "Работа или учёба, которую я хотел / хотела бы попробовать, - это …",
       "starterEn": "I would like to try …",
       "starterRu": "Я хотел / хотела бы попробовать …"
     },
@@ -641,7 +641,7 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "A skill I would like to practice is …",
-      "ru": "Навык, который я хотел / хотела бы тренировать, — это …",
+      "ru": "Навык, который я хотел / хотела бы тренировать, - это …",
       "starterEn": "I would like to practice …",
       "starterRu": "Я хотел / хотела бы тренировать …"
     },
@@ -694,7 +694,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A book, film, or song I hope we can share is …",
-      "ru": "Книга, фильм или песня, которыми я надеюсь поделиться, — это …",
+      "ru": "Книга, фильм или песня, которыми я надеюсь поделиться, - это …",
       "starterEn": "I hope we can share …",
       "starterRu": "Я надеюсь, мы разделим …"
     },
@@ -727,7 +727,7 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "One brave small step I want to try is …",
-      "ru": "Один смелый маленький шаг, который я хочу попробовать, — это …",
+      "ru": "Один смелый маленький шаг, который я хочу попробовать, - это …",
       "starterEn": "I want to try …",
       "starterRu": "Я хочу попробовать …"
     },
@@ -793,7 +793,7 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "A boundary that matters to me is …",
-      "ru": "Граница, которая для меня важна, — это …",
+      "ru": "Граница, которая для меня важна, - это …",
       "starterEn": "A boundary for me is …",
       "starterRu": "Для меня важно, чтобы …"
     },
@@ -859,7 +859,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A question I am happy to answer is …",
-      "ru": "Вопрос, на который я с радостью отвечу, — это …",
+      "ru": "Вопрос, на который я с радостью отвечу, - это …",
       "starterEn": "You can ask me …",
       "starterRu": "Ты можешь спросить меня …"
     },
@@ -912,7 +912,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A small silly talent I have is …",
-      "ru": "Мой маленький смешной талант — …",
+      "ru": "Мой маленький смешной талант - …",
       "starterEn": "I can …",
       "starterRu": "Я умею …"
     },
@@ -1061,7 +1061,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A playful game we could try is …",
-      "ru": "Игра, в которую мы могли бы поиграть, — это …",
+      "ru": "Игра, в которую мы могли бы поиграть, - это …",
       "starterEn": "We could try …",
       "starterRu": "Мы могли бы попробовать …"
     },
@@ -1093,7 +1093,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A city or town we could visit is …",
-      "ru": "Город, который мы могли бы посетить, — это …",
+      "ru": "Город, который мы могли бы посетить, - это …",
       "starterEn": "We could visit …",
       "starterRu": "Мы могли бы посетить …"
     },
@@ -1104,7 +1104,7 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "In five years, one hope I have for us is …",
-      "ru": "Через пять лет одна моя надежда для нас — это …",
+      "ru": "Через пять лет одна моя надежда для нас - это …",
       "starterEn": "I hope we can …",
       "starterRu": "Я надеюсь, мы сможем …"
     },
@@ -1115,7 +1115,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A small tradition I would like to start is …",
-      "ru": "Маленькая традиция, которую я хотел / хотела бы начать, — это …",
+      "ru": "Маленькая традиция, которую я хотел / хотела бы начать, - это …",
       "starterEn": "I would like us to …",
       "starterRu": "Я хотел / хотела бы, чтобы мы …"
     },
@@ -1180,7 +1180,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "One trip I imagine, near or far, is …",
-      "ru": "Одна поездка, близкая или далёкая, которую я представляю, — это …",
+      "ru": "Одна поездка, близкая или далёкая, которую я представляю, - это …",
       "starterEn": "I imagine a trip to …",
       "starterRu": "Я представляю поездку в …"
     },
@@ -1191,7 +1191,7 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "A promise I can keep this month is …",
-      "ru": "Обещание, которое я могу сдержать в этом месяце, — это …",
+      "ru": "Обещание, которое я могу сдержать в этом месяце, - это …",
       "starterEn": "This month I can …",
       "starterRu": "В этом месяце я могу …"
     },
@@ -1213,7 +1213,7 @@
       "sensitivity": "everyday",
       "kind": "prediction",
       "en": "The season I like most is …",
-      "ru": "Время года, которое я люблю больше всего, — это …",
+      "ru": "Время года, которое я люблю больше всего, - это …",
       "starterEn": "The season I like most is …",
       "starterRu": "Больше всего я люблю …"
     },
@@ -1290,7 +1290,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A kind message I still remember is …",
-      "ru": "Доброе сообщение, которое я помню, — это …",
+      "ru": "Доброе сообщение, которое я помню, - это …",
       "starterEn": "I remember the words …",
       "starterRu": "Я помню слова …"
     },
@@ -1322,7 +1322,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "One thing you have taught me is …",
-      "ru": "Одна вещь, которой ты меня научил / научила, — это …",
+      "ru": "Одна вещь, которой ты меня научил / научила, - это …",
       "starterEn": "You taught me …",
       "starterRu": "Ты научил / научила меня …"
     },
@@ -1344,7 +1344,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A small gift of time I would like to give you is …",
-      "ru": "Небольшой подарок времени, который я хотел / хотела бы тебе подарить, — это …",
+      "ru": "Небольшой подарок времени, который я хотел / хотела бы тебе подарить, - это …",
       "starterEn": "I would like to give you time to …",
       "starterRu": "Я хотел / хотела бы подарить тебе время, чтобы …"
     },
@@ -1366,7 +1366,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A value I try to practice is …",
-      "ru": "Ценность, которую я стараюсь воплощать, — это …",
+      "ru": "Ценность, которую я стараюсь воплощать, - это …",
       "starterEn": "I try to practice …",
       "starterRu": "Я стараюсь воплощать …"
     },
@@ -1377,9 +1377,9 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "To me, family means …",
-      "ru": "Для меня семья — это …",
+      "ru": "Для меня семья - это …",
       "starterEn": "To me, family means …",
-      "starterRu": "Для меня семья — это …"
+      "starterRu": "Для меня семья - это …"
     },
     {
       "id": "disc-111",
@@ -1390,7 +1390,7 @@
       "en": "Honesty at home looks like …",
       "ru": "Честность дома для меня выглядит так: …",
       "starterEn": "Honesty looks like …",
-      "starterRu": "Честность — это …"
+      "starterRu": "Честность - это …"
     },
     {
       "id": "disc-112",
@@ -1421,7 +1421,7 @@
       "sensitivity": "optional",
       "kind": "open",
       "en": "A belief I hold gently is …",
-      "ru": "Взгляд, которого я мягко придерживаюсь, — это …",
+      "ru": "Взгляд, которого я мягко придерживаюсь, - это …",
       "starterEn": "I hold this gently: …",
       "starterRu": "Я мягко держусь того, что …"
     },
@@ -1443,9 +1443,9 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "Kindness at home means …",
-      "ru": "Доброта дома — это …",
+      "ru": "Доброта дома - это …",
       "starterEn": "Kindness means …",
-      "starterRu": "Доброта — это …"
+      "starterRu": "Доброта - это …"
     },
     {
       "id": "disc-117",
@@ -1486,7 +1486,7 @@
       "sensitivity": "everyday",
       "kind": "open",
       "en": "A rule I keep for myself is …",
-      "ru": "Правило, которое я соблюдаю для себя, — это …",
+      "ru": "Правило, которое я соблюдаю для себя, - это …",
       "starterEn": "I keep this rule: …",
       "starterRu": "Я соблюдаю такое правило: …"
     },
@@ -1591,7 +1591,7 @@
       "en": "Mystery date: write the simple plan you would choose, then guess the plan your partner will write.",
       "ru": "Свидание-загадка: напишите простой план, который выбрали бы вы, и угадайте план партнёра.",
       "starterEn": "My plan is …",
-      "starterRu": "Мой план — …"
+      "starterRu": "Мой план - …"
     },
     {
       "id": "date-011",
@@ -1712,56 +1712,56 @@
       "en": "Write two true sentences about today and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о сегодняшнем дне и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-002",
       "en": "Write two true sentences about food and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о еде и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-003",
       "en": "Write two true sentences about your week and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о своей неделе и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-004",
       "en": "Write two true sentences about music and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о музыке и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-005",
       "en": "Write two true sentences about home and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о доме и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-006",
       "en": "Write two true sentences about travel and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о поездках и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-007",
       "en": "Write two true sentences about languages and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о языках и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     },
     {
       "id": "truth-008",
       "en": "Write two true sentences about a friend or relative and one invented sentence, in any order.",
       "ru": "Напишите два правдивых предложения о друге или родственнике и одно выдуманное, в любом порядке.",
       "starterEn": "One true thing is …",
-      "starterRu": "Одна правда — …"
+      "starterRu": "Одна правда - …"
     }
   ]
 }

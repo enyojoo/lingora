@@ -12,3 +12,4 @@ playwright-report/
 supabase/.temp/
 supabase/.branches/
 .lingora-test-runtime.json
+audio-out/

@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { EmptyArt } from "../../../art";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
-import { translator, type Mode } from "../../../../lib/demo";
+import { translator, toMode } from "../../../../lib/demo";
 import { unitContent } from "../../../../lib/course";
 export default async function Notes({
   params,
@@ -21,21 +22,27 @@ export default async function Notes({
       .order("unit_id"),
   ]);
   if (profile.error || notes.error) throw Error("Could not load notes");
-  const t = translator(profile.data.mode as Mode);
+  const t = translator(toMode(profile.data.mode));
   return (
     <main className="reader">
-      <Link href="/workspace">← {t("Course map", "Карта курса")}</Link>
+      <Link className="back" href="/workspace">← {t("Course map", "Карта курса")}</Link>
       <h1>{t("My private notes", "Мои личные заметки")}</h1>
       {!notes.data.length && (
-        <p>
-          {t(
-            "You can save a private note in any lesson or monthly review.",
-            "Личную заметку можно сохранить в любом уроке или в итогах месяца."
-          )}
-        </p>
+        <div className="empty">
+          <EmptyArt kind="tasks" />
+          <p>
+            {t(
+              "You can save a private note in any lesson or monthly review. Only you can read them.",
+              "Личную заметку можно сохранить в любом уроке или в итогах месяца. Прочитать её можете только вы."
+            )}
+          </p>
+          <Link className="btn primary" href="/workspace">
+            {t("Open my course", "Открыть мой курс")}
+          </Link>
+        </div>
       )}
       {notes.data.map((note) => {
-        const unit = unitContent(note.unit_id);
+        const unit = unitContent(note.unit_id, ctx.reversed);
         if (!unit) return null;
         return (
           <article className="panel" key={note.unit_id}>

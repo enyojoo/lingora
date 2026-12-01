@@ -9,7 +9,7 @@ const row = z
   })
   .refine(
     ({ unit_id, activity_id }) =>
-      (/^ru-en-(00[1-9]|0[1-6][0-9]|07[0-2])$/.test(unit_id) &&
+      (/^(ru-en|en-ru)-(00[1-9]|0[1-6][0-9]|07[0-2])$/.test(unit_id) &&
         lessonSteps.some((s) => s === activity_id)) ||
       (/^review-0[1-6]$/.test(unit_id) &&
         reviewSteps.some((s) => s === activity_id))

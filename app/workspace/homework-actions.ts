@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { journeyContext } from "../../lib/db/server";
 import { course } from "../../lib/course";
+import { russianLayer } from "../../lib/guided-ru";
 import { assignedSteps, audioFormat, voiceLimit } from "../../lib/study";
 
 export async function assign(journey: string, id: string, form: FormData) {
@@ -12,7 +13,9 @@ export async function assign(journey: string, id: string, form: FormData) {
     prompt = String(form.get("prompt") || "").trim();
   if (
     !ctx?.teacher ||
-    !course.lessons.some((l) => l.id === lesson) ||
+    !(ctx?.reversed
+      ? Boolean(russianLayer[lesson])
+      : course.lessons.some((l) => l.id === lesson)) ||
     !assignedSteps.some((s) => s === step) ||
     !prompt ||
     prompt.length > 2000

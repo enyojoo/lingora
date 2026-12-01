@@ -12,6 +12,9 @@ import {
   discardPendingVoice,
 } from "./homework-actions";
 import { Recorder } from "./recorder";
+import { Icon } from "../icons";
+import { Select, lessonOptions } from "../select";
+import { EmptyArt } from "../art";
 export type HomeworkItem = {
   pendingVoice: boolean;
   id: string;
@@ -73,18 +76,35 @@ function Task({
     [confirm, ask] = useState(false);
   const sub = item.submissions;
   return (
-    <article className="panel">
-      <small>
-        {t(
-          ...(assignmentLabels[assignedSteps.indexOf(item.activity_id)] as [
-            string,
-            string
-          ])
-        )}
-      </small>
+    <article className="panel hw">
+      <div className="between">
+        <span className="chip gold">
+          <Icon name="homework" size={15} />{" "}
+          {t(
+            ...(assignmentLabels[assignedSteps.indexOf(item.activity_id)] as [
+              string,
+              string
+            ])
+          )}
+        </span>
+        <span
+          className={
+            "chip " + (sub?.teacher_feedback ? "" : sub && !sub.withdrawn ? "rose" : "")
+          }
+        >
+          {sub && !sub.withdrawn
+            ? sub.teacher_feedback
+              ? <><Icon name="done" size={15} /> {t("Feedback received", "Есть комментарий")}</>
+              : <><Icon name="send" size={15} /> {t("Submitted", "Отправлено")}</>
+            : teacher
+              ? <><Icon name="hourglass" size={15} /> {t("Waiting for your partner", "Ждём ответ партнёра")}</>
+              : <><Icon name="edit" size={15} /> {t("To do", "Нужно сделать")}</>}
+        </span>
+      </div>
       <h2>{t(lesson.en, lesson.ru)}</h2>
       <p className="preserve">{item.prompt}</p>
       <Link
+        className="btn"
         href={
           "/workspace/" +
           journey +
@@ -126,19 +146,20 @@ function Task({
                   onChange={(e) => setFeedback(e.target.value)}
                 />
               </label>
-              <button disabled={busy}>
+              <button className="primary" disabled={busy}>
                 {t("Save feedback", "Сохранить комментарий")}
               </button>
             </form>
           ) : (
             <>
-              <p>
-                {sub.teacher_feedback
-                  ? t("Teacher feedback", "Комментарий преподавателя") +
-                    " · " +
-                    sub.teacher_feedback.body
-                  : t("Awaiting feedback", "Ожидает комментария")}
-              </p>
+              {sub.teacher_feedback ? (
+                <blockquote className="note-bubble">
+                  <small><Icon name="mail" size={14} /> {t("Teacher feedback", "Комментарий преподавателя")}</small>
+                  <p className="preserve">{sub.teacher_feedback.body}</p>
+                </blockquote>
+              ) : (
+                <p className="hint">{t("Awaiting feedback", "Ожидает комментария")}</p>
+              )}
               <button disabled={busy} onClick={() => ask(!confirm)}>
                 {t("Withdraw answer", "Отозвать ответ")}
               </button>
@@ -265,11 +286,19 @@ export function Homework({
     formRef = useRef<HTMLFormElement>(null);
   return (
     <main className="reader">
-      <Link href="/workspace">← {t("Course map", "Карта курса")}</Link>
-      <h1>{t("Assignments and feedback", "Задания и комментарии")}</h1>
+      <Link className="back" href="/workspace"><Icon name="back" size={18} /> {t("Course map", "Карта курса")}</Link>
+      <p className="kicker">{teacher ? t("Teacher", "Преподаватель") : t("Practice at home", "Практика дома")}</p>
+      <h1>{teacher ? t("Assignments and feedback", "Задания и комментарии") : t("Homework", "Домашнее задание")}</h1>
+      <p className="intro">
+        {teacher
+          ? t("Set a small task, read her answer, reply kindly.", "Дай небольшое задание, прочитай ответ, ответь тепло.")
+          : t("Small tasks from your teacher. Answer in writing or with your voice, whichever is easier.", "Небольшие задания от преподавателя. Отвечай письменно или голосом - как удобнее.")}
+      </p>
       {teacher && (
+        <details className="panel" open={!items.length}>
+          <summary><Icon name="plus" size={18} /> {t("New assignment", "Новое задание")}</summary>
         <form
-          className="panel settings"
+          className="settings"
           ref={formRef}
           onSubmit={(e) => {
             e.preventDefault();
@@ -284,23 +313,18 @@ export function Homework({
         >
           <label>
             {t("Lesson", "Урок")}
-            <select name="lesson" aria-label={t("Lesson", "Урок")}>
-              {lessons.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {t(l.en, l.ru)}
-                </option>
-              ))}
-            </select>
+            <Select name="lesson" label={t("Lesson", "Урок")} options={lessonOptions(lessons, t)} />
           </label>
           <label>
             {t("Activity", "Упражнение")}
-            <select name="step" aria-label={t("Activity", "Упражнение")}>
-              {assignedSteps.map((s, i) => (
-                <option key={s} value={s}>
-                  {t(...(assignmentLabels[i] as [string, string]))}
-                </option>
-              ))}
-            </select>
+            <Select
+              name="step"
+              label={t("Activity", "Упражнение")}
+              options={assignedSteps.map((s, i) => ({
+                value: s,
+                label: t(...(assignmentLabels[i] as [string, string])),
+              }))}
+            />
           </label>
           <label>
             {t("Instructions for the learner", "Задание для ученика")}
@@ -311,8 +335,14 @@ export function Homework({
           </button>
           <p role="status">{message}</p>
         </form>
+        </details>
       )}
-      {!items.length && <p>{t("No assignments yet.", "Заданий пока нет.")}</p>}
+      {!items.length && (
+        <div className="empty">
+          <EmptyArt kind="tasks" />
+          <p>{t("No assignments yet.", "Заданий пока нет.")}</p>
+        </div>
+      )}
       {items.map((item) => (
         <Task
           key={item.id + (item.submissions?.response_id || "draft")}

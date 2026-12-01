@@ -1,15 +1,22 @@
+import { redirect } from "next/navigation";
 import { configured } from "../../lib/db/server";
-import { recover, signIn } from "./actions";
-import { PublicHeader } from "../public-header";
+import { signIn } from "./actions";
+import { PublicHeader, signedIn } from "../public-header";
 import { resolveInterfaceMode } from "../../lib/locale-server";
+import { Bilingual } from "../bilingual-text";
 import { accountCopy } from "../../lib/public-copy";
+import { safeNext } from "../../lib/next-path";
+import { translator } from "../../lib/demo";
+import Link from "next/link";
 
 export default async function Account({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string }>;
+  searchParams: Promise<{ notice?: string; next?: string }>;
 }) {
-  const { notice } = await searchParams;
+  const { notice, next: rawNext } = await searchParams;
+  const next = safeNext(rawNext);
+  if (await signedIn()) redirect(next);
   const mode = await resolveInterfaceMode();
   const copy = accountCopy(mode);
   const status =
@@ -20,11 +27,14 @@ export default async function Account({
     <>
       <PublicHeader />
       <main className="reader">
-      <h1>{copy.title}</h1>
+      <h1>
+        <Bilingual text={copy.title} mode={mode} block />
+      </h1>
       {status && <p role="status">{status}</p>}
       {configured() ? (
         <>
           <form className="panel settings" action={signIn}>
+            <input type="hidden" name="next" value={next} />
             <label>
               {copy.email}
               <input
@@ -45,20 +55,19 @@ export default async function Account({
             </label>
             <button className="primary">{copy.submit}</button>
           </form>
-          <details className="panel">
-            <summary>{copy.forgot}</summary>
-            <form className="settings" action={recover}>
-              <label>
-                {copy.email}
-                <input type="email" name="email" required />
-              </label>
-              <button>{copy.sendLink}</button>
-            </form>
-          </details>
+          <p>
+            <Link href="/account/forgot">{copy.forgot}</Link>
+          </p>
         </>
       ) : (
         <p>{copy.configure}</p>
       )}
+      <p>
+        {translator(mode)("New here?", "Впервые у нас?")}{" "}
+        <Link href={"/account/new?next=" + encodeURIComponent(next)}>
+          {translator(mode)("Create an account", "Создать аккаунт")}
+        </Link>
+      </p>
     </main>
     </>
   );

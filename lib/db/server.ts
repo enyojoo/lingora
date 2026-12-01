@@ -40,9 +40,16 @@ export async function journeyContext(id: string) {
   const { db, user } = await account();
   const { data: j, error } = await db
     .from("learning_journeys")
-    .select("id,space_id,teacher_id,learner_id")
+    .select("id,space_id,teacher_id,learner_id,source_lang")
     .eq("id", id)
     .maybeSingle();
   if (error || !j) return null;
-  return { db, user, journey: j, teacher: j.teacher_id === user.id };
+  return {
+    db,
+    user,
+    journey: j,
+    teacher: j.teacher_id === user.id,
+    /** en→ru journeys teach Russian: lessons are en-ru-NNN. */
+    reversed: j.source_lang === "en",
+  };
 }

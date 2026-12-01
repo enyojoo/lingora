@@ -1,0 +1,385 @@
+{
+ "version": 1,
+ "lessons": {
+  "en-ru-001": {
+   "title": [
+    "Nice to meet you",
+    "Приятно познакомиться"
+   ],
+   "goal": [
+    "Greet someone, say your name and ask theirs in Russian.",
+    "Поздороваться, назвать своё имя и спросить имя собеседника по-русски."
+   ],
+   "sound": {
+    "task": [
+     "Meet the Cyrillic letters in «Привет»: П = p, р = a quick tapped r, и = ee, в = v, е = ye, т = t. The stress falls on the second part.",
+     "Знакомство с буквами в слове «Привет»: П, р, и, в, е, т. Ударение на втором слоге."
+    ],
+    "model": [
+     "Привет!",
+     "Hello!"
+    ],
+    "tr": "pree-VYET"
+   },
+   "grammar": {
+    "task": [
+     "Russian has no “am / is / are” in the present: «Я Алекс» means “I am Alex”. Use «ты» with friends and family, «вы» with strangers or to be formal.",
+     "В русском нет глагола-связки в настоящем времени: «Я Алекс». «Ты» - для близких, «вы» - для незнакомых и вежливого обращения."
+    ],
+    "model": [
+     "Меня зовут Алекс. А тебя?",
+     "My name is Alex. And you?"
+    ]
+   }
+  },
+  "en-ru-002": {
+   "title": [
+    "How are you feeling?",
+    "Как ты себя чувствуешь?"
+   ],
+   "goal": [
+    "Say how you feel and ask «Как дела?».",
+    "Сказать, как ты себя чувствуешь, и спросить «Как дела?»."
+   ],
+   "sound": {
+    "task": [
+     "The letters «сч» in «счастлив» sound like one long soft “sh”, and the «т» is silent: SHAS-leef.",
+     "Буквы «сч» читаются как долгий мягкий звук [щ], а «т» не слышно: [щас'лиф]."
+    ],
+    "model": [
+     "Я счастлив / счастлива.",
+     "I’m happy."
+    ],
+    "tr": "ya SHAS-leef"
+   },
+   "grammar": {
+    "task": [
+     "The ending shows the speaker’s gender: a man says «Я устал», a woman «Я устала». «Я счастлив / счастлива» works the same way.",
+     "Окончание показывает пол говорящего: «Я устал» - говорит мужчина, «Я устала» - женщина; «счастлив / счастлива»."
+    ],
+    "model": [
+     "Я устал. А ты?",
+     "I’m tired. And you?"
+    ]
+   },
+   "game": [
+    "Emotion charades: act out the feeling on the card, then let your partner guess in Russian.",
+    "Покажите эмоции без слов и угадывайте их по-русски."
+   ]
+  },
+  "en-ru-003": {
+   "title": [
+    "Our first Russian date",
+    "Наше первое свидание на русском"
+   ],
+   "goal": [
+    "Politely ask for help: say you don’t understand and ask to repeat.",
+    "Вежливо попросить о помощи: сказать, что не понимаешь, и попросить повторить."
+   ],
+   "sound": {
+    "task": [
+     "Spelling and sound differ: «пожалуйста» is said pa-ZHAL-sta - the «й» and «у» almost disappear. Say it fast and relaxed.",
+     "Пишется «пожалуйста», а произносится почти «пожалста»: «й» и «у» едва слышны."
+    ],
+    "model": [
+     "Пожалуйста.",
+     "Please. / You’re welcome."
+    ],
+    "tr": "pa-ZHAL-sta"
+   },
+   "grammar": {
+    "task": [
+     "Put «не» right before the verb to say no: «Я не понимаю» (I don’t understand). To ask kindly, use the command form plus «пожалуйста»: «Повтори, пожалуйста».",
+     "«Не» ставится перед глаголом: «Я не понимаю». Для просьбы - повелительное наклонение и «пожалуйста»: «Повтори, пожалуйста»."
+    ],
+    "model": [
+     "Повтори, пожалуйста.",
+     "Please repeat."
+    ]
+   },
+   "game": [
+    "Make tea and have a five-minute Russian café date. Use help phrases whenever you get stuck.",
+    "Приготовьте чай и устройте пятиминутное свидание на русском. Используй фразы-подсказки, если трудно."
+   ]
+  },
+  "en-ru-004": {
+   "title": [
+    "All about me",
+    "Всё обо мне"
+   ],
+   "goal": [
+    "Say your age, where you live and what you do.",
+    "Назвать возраст, место жительства и занятие."
+   ],
+   "sound": {
+    "task": [
+     "A voiced consonant at the end of a word turns voiceless: «город» is said GO-rat, with «д» sounding like «т».",
+     "В конце слова звонкий согласный оглушается: «город» читается [горат]."
+    ],
+    "model": [
+     "Город",
+     "City"
+    ],
+    "tr": "GO-rat"
+   },
+   "grammar": {
+    "task": [
+     "Age uses «мне» (“to me”): «Мне тридцать лет». Say where someone lives with «в» + place; the place changes its ending: «Алекс живёт в Лондоне».",
+     "Возраст: «Мне … лет». Место: «в» + предложный падеж: «Алекс живёт в Лондоне»."
+    ],
+    "model": [
+     "Алекс живёт в Лондоне.",
+     "Alex lives in London."
+    ]
+   }
+  },
+  "en-ru-005": {
+   "title": [
+    "Where are you from?",
+    "Откуда ты?"
+   ],
+   "goal": [
+    "Say which country you are from and ask someone else.",
+    "Сказать, из какой ты страны, и спросить собеседника."
+   ],
+   "sound": {
+    "task": [
+     "In «откуда» the first «о» is unstressed and sounds like a short “a”: at-KOO-da. Unstressed «о» is almost always “a”.",
+     "В «откуда» безударная «о» звучит как «а»: [аткуда]."
+    ],
+    "model": [
+     "Откуда ты?",
+     "Where are you from?"
+    ],
+    "tr": "at-KOO-da ty"
+   },
+   "grammar": {
+    "task": [
+     "Use «из» + the country with a changed ending: Россия → «из России», Англия → «из Англии», Нигерия → «из Нигерии».",
+     "«Из» + родительный падеж: Россия → «из России», Англия → «из Англии»."
+    ],
+    "model": [
+     "Алекс из Англии.",
+     "Alex is from England."
+    ]
+   }
+  },
+  "en-ru-006": {
+   "title": [
+    "How well do you know me?",
+    "Насколько хорошо ты меня знаешь?"
+   ],
+   "goal": [
+    "Ask and answer simple questions about each other.",
+    "Задавать друг другу простые вопросы и отвечать на них."
+   ],
+   "sound": {
+    "task": [
+     "«Что» is a famous exception: it is said “shto”, not “chto”.",
+     "«Что» читается как [што] - частое исключение."
+    ],
+    "model": [
+     "Что это?",
+     "What is this?"
+    ],
+    "tr": "SHTO E-ta"
+   },
+   "grammar": {
+    "task": [
+     "Put the question word first and keep the verb simple - no “do”: «Где ты живёшь?» For yes/no questions, raise your voice on the key word: «Ты любишь кофе?»",
+     "Вопросительное слово ставится в начало: «Где ты живёшь?» В вопросе «да/нет» повышается тон на ключевом слове."
+    ],
+    "model": [
+     "Где ты живёшь?",
+     "Where do you live?"
+    ]
+   }
+  },
+  "en-ru-007": {
+   "title": [
+    "My family and friends",
+    "Моя семья и друзья"
+   ],
+   "goal": [
+    "Introduce family members and friends.",
+    "Представить членов семьи и друзей."
+   ],
+   "sound": {
+    "task": [
+     "Stress matters: the stressed vowel is long and clear, the others are weak. Say «ма́ма» MA-ma and «ба́бушка» BA-boosh-ka.",
+     "Ударный гласный слышен чётко, безударные - слабее: «ма́ма», «ба́бушка»."
+    ],
+    "model": [
+     "Бабушка",
+     "Grandmother"
+    ],
+    "tr": "BA-boosh-ka"
+   },
+   "grammar": {
+    "task": [
+     "“My” changes with the noun’s gender: «мой брат» (he), «моя сестра» (she), «моё» (it). To say “I have”, use «У меня есть …» (“by me there is”).",
+     "«Мой / моя / моё» согласуется с родом существительного. «У меня есть …» - «я имею»."
+    ],
+    "model": [
+     "Это моя сестра. У меня есть брат.",
+     "This is my sister. I have a brother."
+    ]
+   }
+  },
+  "en-ru-008": {
+   "title": [
+    "You and me",
+    "Ты и я"
+   ],
+   "goal": [
+    "Say kind things to each other.",
+    "Говорить друг другу тёплые слова."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ы» does not exist in English: say “ee” with your tongue pulled back. Practise «красивый»: kra-SEE-vyy.",
+     "Звук «ы» - язык отодвинут назад: «красивый»."
+    ],
+    "model": [
+     "Красивый",
+     "Handsome / beautiful"
+    ],
+    "tr": "kra-SEE-vyy"
+   },
+   "grammar": {
+    "task": [
+     "Adjectives agree with the person: «ты красивый» to a man, «ты красивая» to a woman. «Мне нравится …» means “I like …” (“to me is pleasing”).",
+     "Прилагательное согласуется с родом: «красивый / красивая». «Мне нравится …» - «мне приятно»."
+    ],
+    "model": [
+     "Ты красивая. Мне нравится твоя улыбка.",
+     "You’re beautiful. I like your smile."
+    ]
+   }
+  },
+  "en-ru-009": {
+   "title": [
+    "Our little world",
+    "Наш маленький мир"
+   ],
+   "goal": [
+    "Suggest things to do together.",
+    "Предлагать, чем заняться вместе."
+   ],
+   "sound": {
+    "task": [
+     "«Х» is a rough, breathy “kh”, like softly clearing your throat: «хочу» kha-CHOO.",
+     "«Х» - шумный выдох: «хочу»."
+    ],
+    "model": [
+     "Я хочу гулять.",
+     "I want to walk."
+    ],
+    "tr": "ya kha-CHOO goo-LYAT'"
+   },
+   "grammar": {
+    "task": [
+     "After «хочу» (I want) use the dictionary form of the verb: «Я хочу гулять». To suggest something, say «Давай» + the “we” form: «Давай погуляем!» (Let’s go for a walk).",
+     "После «хочу» - инфинитив. Предложение: «Давай» + форма «мы»: «Давай погуляем!»"
+    ],
+    "model": [
+     "Давай погуляем!",
+     "Let’s go for a walk!"
+    ]
+   }
+  },
+  "en-ru-010": {
+   "title": [
+    "Things I love",
+    "То, что я люблю"
+   ],
+   "goal": [
+    "Talk about things you like and love.",
+    "Рассказывать о том, что нравится и что любишь."
+   ],
+   "sound": {
+    "task": [
+     "The ending «-тся» is said “tsa”: «нравится» NRA-vee-tsa.",
+     "Окончание «-тся» читается как [ца]: «нравится»."
+    ],
+    "model": [
+     "Мне нравится музыка.",
+     "I like music."
+    ],
+    "tr": "mnye NRA-vee-tsa MOO-zy-ka"
+   },
+   "grammar": {
+    "task": [
+     "Two ways to say you like something: «Мне нравится + thing» (it pleases me) and «Я люблю + thing» (I love). To say “don’t”, put «не» before the verb.",
+     "Два способа: «Мне нравится …» и «Я люблю …». Отрицание - «не» перед глаголом."
+    ],
+    "model": [
+     "Мне не нравится кофе. Я люблю чай.",
+     "I don’t like coffee. I love tea."
+    ]
+   }
+  },
+  "en-ru-011": {
+   "title": [
+    "This or that?",
+    "То или это?"
+   ],
+   "goal": [
+    "Choose between two things and give a short reason.",
+    "Выбирать из двух вариантов и коротко объяснять почему."
+   ],
+   "sound": {
+    "task": [
+     "Unstressed «о» is said like “a”: «собаки» sa-BA-kee.",
+     "Безударная «о» читается как «а»: «собаки» [сабаки]."
+    ],
+    "model": [
+     "Собаки",
+     "Dogs"
+    ],
+    "tr": "sa-BA-kee"
+   },
+   "grammar": {
+    "task": [
+     "«Или» (“or”) links two options: «Кофе или чай?» Answer with «Я предпочитаю …» (I prefer …), or «и то, и другое» for both.",
+     "«Или» - выбор из двух: «Кофе или чай?» Ответ: «Я предпочитаю …» или «и то, и другое»."
+    ],
+    "model": [
+     "Кофе или чай? Я предпочитаю чай.",
+     "Coffee or tea? I prefer tea."
+    ]
+   }
+  },
+  "en-ru-012": {
+   "title": [
+    "Our Russian date night",
+    "Наше свидание на русском"
+   ],
+   "goal": [
+    "Use everything from Month 1 in one relaxed evening.",
+    "Использовать всё из первого месяца в одном спокойном вечере."
+   ],
+   "sound": {
+    "task": [
+     "The Russian «р» is a quick tap of the tongue tip, like the “tt” in American “butter”. Try «горжусь»: gar-ZHOOS.",
+     "Русское «р» - быстрый удар кончиком языка: «горжусь»."
+    ],
+    "model": [
+     "Я горжусь тобой.",
+     "I’m proud of you."
+    ],
+    "tr": "ya gar-ZHOOS' ta-BOY"
+   },
+   "grammar": {
+    "task": [
+     "«Спасибо за …» thanks someone for something: «Спасибо за помощь». For now learn «горжусь тобой» as a ready-made phrase; the case endings come later.",
+     "«Спасибо за …» - благодарность. «Горжусь тобой» пока учим как готовую фразу."
+    ],
+    "model": [
+     "Спасибо за помощь.",
+     "Thank you for your help."
+    ]
+   }
+  }
+ }
+}

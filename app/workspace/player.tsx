@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import {followingUnit,guidedPath} from "../../lib/course-sequence";
+import {nextUnit as nextInSequence,guidedPath} from "../../lib/course-sequence";
 import Link from "next/link";
 import { lessonSteps, reviewSteps } from "../../lib/activities";
 import { stages, translator, type Mode } from "../../lib/demo";
@@ -30,6 +30,7 @@ export function Player({
   owner,
   initial,
   initialNote,
+  reversed = false,
 }: {
   journey: string;
   unit: string;
@@ -39,6 +40,7 @@ export function Player({
   owner: string;
   initial: Progress;
   initialNote: string;
+  reversed?: boolean;
 }) {
   const t = translator(mode);
   const steps: readonly string[] =
@@ -55,7 +57,7 @@ export function Player({
     [noteStatus, noteState] = useState<"idle" | "saving" | "saved" | "error">(
       "idle"
     );
-  const nextUnit=followingUnit(unit);
+  const nextUnit=nextInSequence(unit,reversed);
   const index = Math.max(0, steps.indexOf(activity));
   async function move(intent: Intent) {
     if (teacher) {

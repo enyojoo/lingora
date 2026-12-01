@@ -1,6 +1,6 @@
+import { toMode } from "../../../../lib/demo";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
-import type { Mode } from "../../../../lib/demo";
 import { Memories, type MemoryItem } from "../../memories";
 export default async function Page({
   params,
@@ -24,7 +24,7 @@ export default async function Page({
       journey={journey}
       userId={ctx.user.id}
       items={(items.data || []) as MemoryItem[]}
-      mode={profile.data.mode as Mode}
+      mode={toMode(profile.data.mode)}
     />
   );
 }

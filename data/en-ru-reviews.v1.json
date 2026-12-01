@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "shared": {
+    "skills": [
+      ["I can understand familiar phrases in Russian.", "Я понимаю знакомые фразы по-русски."],
+      ["I can answer simple questions in Russian.", "Я могу отвечать на простые вопросы по-русски."],
+      ["I can ask my own questions in Russian.", "Я могу задавать свои вопросы по-русски."],
+      ["I can use this month’s topics in a Russian conversation.", "Я могу разговаривать по-русски на темы этого месяца."]
+    ],
+    "reflection": [
+      ["What was fun?", "Что было весело?"],
+      ["What was hard in Russian?", "Что было трудно в русском?"],
+      ["What can I say in Russian now?", "Что я теперь могу сказать по-русски?"],
+      ["What should we practice next?", "Что нам повторить?"]
+    ],
+    "monthOneReflection": [
+      ["What was your favorite lesson?", "Какой урок тебе понравился больше всего?"],
+      ["What was difficult?", "Что было сложно?"],
+      ["Which Russian words do you remember?", "Какие русские слова ты запомнил?"],
+      ["What did you enjoy doing together?", "Что вам понравилось делать вместе?"],
+      ["What do you want to learn next?", "Что ты хочешь выучить дальше?"]
+    ]
+  },
+  "months": {
+    "1": {
+      "milestone": ["Greet, introduce yourself in Russian, talk about feelings, family and favorites.", "Поздоровайся, представься по-русски, расскажи о чувствах, семье и любимых вещах."],
+      "project": ["Invent two fictional guests at a Russian café: greet them, introduce them and compare their favorites.", "Придумайте двух вымышленных гостей кафе: поздоровайтесь с ними, представьте их и сравните их любимые вещи."],
+      "selfCheck": [
+        ["Introduce yourself in Russian: name, where you are from and how you feel.", "Представься по-русски: назови имя, откуда ты и как себя чувствуешь."],
+        ["Tell a family member’s name and one thing they like, in Russian.", "Назови по-русски имя родственника и одну вещь, которая ему нравится."],
+        ["Ask one question about a favorite thing and answer the same question yourself.", "Задай по-русски один вопрос о любимой вещи и сам ответь на него."]
+      ]
+    },
+    "2": {
+      "milestone": ["Describe your day in Russian, talk about food and home, and make plans with times.", "Расскажи по-русски о своём дне, о еде и доме и договорись о планах со временем."],
+      "project": ["Plan an invented Russian-speaking day together: pick a breakfast, a place at home or in town, and a time to meet.", "Спланируйте вместе вымышленный день на русском: выберите завтрак, место дома или в городе и время встречи."],
+      "selfCheck": [
+        ["Describe two parts of your day in Russian, in order, with times.", "Расскажи по-русски о двух делах своего дня по порядку и назови время."],
+        ["Order a meal or a drink in Russian and answer one follow-up question.", "Закажи по-русски еду или напиток и ответь на один уточняющий вопрос."],
+        ["Suggest a place and a time to meet in Russian and agree on them.", "Предложи по-русски место и время встречи и договорись о них."]
+      ]
+    },
+    "3": {
+      "milestone": ["Share feelings and needs in Russian, show appreciation, invite someone and talk about entertainment.", "Расскажи по-русски о чувствах и потребностях, выскажи благодарность, пригласи и поговори о развлечениях."],
+      "project": ["Write a short gratitude journal in Russian, with invented entries, and plan a pretend movie evening invitation.", "Составьте небольшой дневник благодарности на русском с вымышленными записями и придумайте приглашение на воображаемый киновечер."],
+      "selfCheck": [
+        ["Say in Russian how a character feels and why.", "Скажи по-русски, что чувствует персонаж и почему."],
+        ["Thank someone in Russian and say what you appreciate.", "Поблагодари кого-нибудь по-русски и скажи, что ты ценишь."],
+        ["Invite someone to do something in Russian, and accept or politely decline an invitation.", "Пригласи кого-нибудь по-русски и прими приглашение или вежливо откажись."]
+      ]
+    },
+    "4": {
+      "milestone": ["Shop, ask for directions, travel and talk about wellbeing in Russian.", "Покупай, спрашивай дорогу, путешествуй и говори о самочувствии по-русски."],
+      "project": ["Plan an imaginary trip: take turns asking prices, asking directions in Russian and saying how you feel on the way.", "Спланируйте воображаемую поездку: по очереди спрашивайте цены и дорогу по-русски и говорите, как вы себя чувствуете в пути."],
+      "selfCheck": [
+        ["Ask the price in Russian and choose an item in a pretend shop.", "Спроси по-русски цену и выбери товар в воображаемом магазине."],
+        ["Ask for directions in Russian and repeat one instruction back.", "Спроси дорогу по-русски и повтори одно указание."],
+        ["Say in Russian how you feel and what you need, for example water or rest.", "Скажи по-русски, как ты себя чувствуешь и что тебе нужно, например вода или отдых."]
+      ]
+    },
+    "5": {
+      "milestone": ["Tell a short story about the past in Russian, share childhood memories, talk about culture and dreams.", "Расскажи по-русски короткую историю о прошлом, поделись воспоминаниями детства, поговори о культуре и мечтах."],
+      "project": ["Tell a three-part story in Russian about a childhood tradition, real or invented, and compare Russian and Nigerian customs in a respectful, general way.", "Расскажите на русском историю из трёх частей о настоящей или вымышленной традиции детства и вежливо, в общих чертах сравните русские и нигерийские обычаи."],
+      "selfCheck": [
+        ["Tell two things you did yesterday in Russian, using the past tense.", "Расскажи по-русски о двух вещах, которые ты делал вчера, в прошедшем времени."],
+        ["Describe one childhood memory or tradition in Russian in two or three sentences.", "Опиши по-русски одно воспоминание или традицию детства в двух-трёх предложениях."],
+        ["Share one dream or plan for the future in Russian and say why it matters to you.", "Расскажи по-русски об одной мечте или планах на будущее и скажи, почему это важно."]
+      ]
+    },
+    "6": {
+      "milestone": ["Share opinions, talk about work or study and clarify politely, then enjoy a shared day in Russian.", "Выскажи мнение, расскажи о работе или учёбе, вежливо уточни непонятное и проведи общий день по-русски."],
+      "project": ["Plan a shared Russian-speaking day and say one wish for the future each.", "Спланируйте общий день на русском и расскажите по одному желанию на будущее."],
+      "selfCheck": [
+        ["Give an opinion in Russian and one reason for it.", "Выскажи по-русски мнение и назови одну причину."],
+        ["Describe your work or study in Russian in two or three sentences.", "Расскажи по-русски о своей работе или учёбе в двух-трёх предложениях."],
+        ["Ask for clarification in Russian when you do not understand, and disagree politely.", "Попроси по-русски уточнить, если не понял, и вежливо выскажи несогласие."]
+      ]
+    }
+  }
+}

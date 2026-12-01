@@ -1,236 +1,458 @@
-import {courseSequence,guidedPath} from "../../lib/course-sequence";
+import { courseSequence, guidedPath, russianFullSequence } from "../../lib/course-sequence";
 import Link from "next/link";
-import { account } from "../../lib/db/server";
+import { getWorkspace } from "../../lib/workspace";
 import { course } from "../../lib/course";
-import { dailyCard } from "../../lib/discover";
-import { translator, type Mode } from "../../lib/demo";
+import { activityFor, dailyCard } from "../../lib/discover";
+import { Bilingual } from "../bilingual-text";
+import { Icon, IconBadge, type IconName } from "../icons";
+import { DailyArt, LessonArt } from "../art";
+import { translator, toMode } from "../../lib/demo";
 import { QuickPractice } from "./quick-practice";
-import { preferences } from "./actions";
+import { NativeChooser, PartnerInvite, RoleChooser } from "./pairing";
+import { Ideas } from "./insights/ideas";
+import { buildIdeas, type SharedInsights } from "../../lib/care-view";
+import { russianLayer, russianUnitIds } from "../../lib/guided-ru";
+
 export default async function Dashboard() {
-  const { db, user } = await account();
+  const { db, user, state } = await getWorkspace();
   const [profile, journeys, progress, invites] = await Promise.all([
     db
       .from("profiles")
-      .select("display_name,mode,theme,preferred_address,interests,favourite_food,learning_goal,study_schedule,preferred_minutes")
+      .select(
+        "display_name,mode,theme,preferred_address,interests,favourite_food,learning_goal,study_schedule,preferred_minutes"
+      )
       .eq("id", user.id)
       .maybeSingle(),
-    db.from("learning_journeys").select("id,teacher_id,learner_id"),
+    state?.journey
+      ? db
+          .from("learning_journeys")
+          .select("id,teacher_id,learner_id,space_id,source_lang,target_lang")
+          .eq("id", state.journey)
+      : Promise.resolve({ data: [], error: null }),
     db
       .from("lesson_progress")
       .select("journey_id,unit_id,activity_id,completed_at,updated_at")
       .order("updated_at", { ascending: false }),
-    db.from("guided_lessons").select("journey_id,unit_id,social").in("social",["invite","offer","joined"]),
+    db
+      .from("guided_lessons")
+      .select("journey_id,unit_id,social")
+      .in("social", ["invite", "offer", "joined"]),
   ]);
   if (profile.error || journeys.error || progress.error || invites.error)
     throw Error("Could not load workspace");
   const p = profile.data,
-    t = translator((p?.mode || "ru") as Mode),
-    daily = dailyCard();
+    mode = toMode(p?.mode),
+    t = translator(mode),
+    B = (en: string, ru: string) => <Bilingual text={t(en, ru)} mode={mode} />,
+    daily = dailyCard(),
+    name = (p?.preferred_address || p?.display_name || "").trim(),
+    active = journeys.data?.[0] ?? null,
+    paired = Boolean(state?.partner),
+    partnerName = state?.partner?.name ?? null;
+
+  // Ideas for showing care. Skipped quietly on a database without the insights tables.
+  const myInsights = await db.from("insights").select("love_receive,personality").eq("user_id", user.id).maybeSingle();
+  const careReady = !myInsights.error && paired;
+  const sharedInsights = careReady ? ((await db.rpc("partner_insights")).data as SharedInsights) : null;
+  const careFeedback = careReady ? ((await db.from("care_feedback").select("idea_id,status")).data ?? []) : [];
+  const careName = partnerName || t("your partner", "вашего партнёра");
+  const careIdeas = careReady
+    ? buildIdeas({ mode, userId: user.id, shared: sharedInsights, feedback: careFeedback, partnerNative: state?.partner?.native, myNative: state?.native, count: 3 })
+    : [];
+  const tookAny = Boolean(myInsights.data?.love_receive || myInsights.data?.personality);
+
   return (
-    <main>
-      <p className="kicker">
-        Lingora · {t("Private space", "Личное пространство")}
-      </p>
-      <h1>{t("My course", "Мой курс")}</h1>
-      {(p?.preferred_address||p?.display_name) && <p>{p.preferred_address||p.display_name}</p>}
-      {!journeys.data?.length && (
-        <p>
-          {t(
-            "Your journey opens once both invitations have been accepted.",
-            "Курс откроется, когда оба участника примут приглашения."
-          )}
-        </p>
+    <main className="home">
+      {state && !state.native && <NativeChooser mode={mode} />}
+      {state && state.native && !name && (
+        <section className="together-bar" role="status">
+          <Icon name="user" size={22} />
+          <p>{t("Add your name so your partner sees who you are.", "Добавьте имя, чтобы партнёр видел, кто вы.")}</p>
+          <Link className="primary" href="/workspace/profile">{t("Add name", "Добавить имя")}</Link>
+        </section>
       )}
-      {journeys.data?.map((j) => {
+      {state && state.native && !paired && (
+        <>
+          {!active && (
+            <section className="panel">
+              <p className="kicker">Lingora</p>
+              <h1>{B("Welcome to your space", "Добро пожаловать в ваше пространство")}</h1>
+              <ol className="steps-list">
+                <li>{t("Invite your partner below.", "Пригласите партнёра ниже.")}</li>
+                <li>{t("They join with the same email, so only they can.", "Партнёр присоединяется с тем же адресом почты, больше никто не сможет.")}</li>
+                <li>{t("Choose together who teaches and who learns. Swap any time.", "Вместе выберите, кто преподаёт, а кто учится. Меняйтесь в любой момент.")}</li>
+              </ol>
+            </section>
+          )}
+          <PartnerInvite mode={mode} pending={state.pending} />
+        </>
+      )}
+      {state && paired && !state.role && state.journeys.length > 0 && (
+        <RoleChooser mode={mode} partnerName={partnerName} />
+      )}
+      {state && paired && state.journeys.length === 0 && (
+        <section className="panel">
+          <h2>{B("No course for this pair yet", "Для этой пары пока нет курса")}</h2>
+          <p>
+            {t(
+              "Lingora teaches English and Russian to each other, so it needs one English speaker and one Russian speaker. Together cards and Memories still work.",
+              "Lingora учит английскому и русскому друг друга, поэтому нужна пара: говорящий по-английски и говорящий по-русски. Карточки «Вместе» и воспоминания всё равно работают."
+            )}
+          </p>
+        </section>
+      )}
+      {(active ? [active] : []).map((j) => {
         const teacher = j.teacher_id === user.id;
         const rows = progress.data.filter((x) => x.journey_id === j.id),
-          done = new Set(
-            rows.filter((x) => x.completed_at).map((x) => x.unit_id)
-          );
+          done = new Set(rows.filter((x) => x.completed_at).map((x) => x.unit_id));
+        // en→ru journeys teach Russian: same lessons, mirrored, Month 1 available so far.
+        const reversed = j.source_lang === "en";
+        const prefix = reversed ? "en-ru-" : "ru-en-";
+        const sequence = reversed ? russianFullSequence : courseSequence;
+        const lessonList = reversed
+          ? russianUnitIds.map((uid) => {
+              const src = course.lessons.find((l) => l.id === uid.replace("en-ru-", "ru-en-"))!;
+              const layer = russianLayer[uid];
+              return { ...src, id: uid, title: layer.title[0], ru: layer.title[1], goal: layer.goal[0], goalRu: layer.goal[1] };
+            })
+          : course.lessons;
+        const total = lessonList.length;
+        const monthList = course.months;
+        const lessonsDone = [...done].filter((id) => id.startsWith(prefix)).length;
         const resume =
-          rows.find((x) => !x.completed_at)?.unit_id ||
-          courseSequence.find(id=>!done.has(id));
-        const resumeLesson =
-          resume?.startsWith("ru-en-")
-            ? course.lessons.find((l) => l.id === resume)
-            : null;
+          rows.find((x) => !x.completed_at && x.unit_id.startsWith(reversed ? prefix : ""))?.unit_id ||
+          sequence.find((id) => !done.has(id));
+        const resumeLesson = resume?.startsWith(prefix)
+          ? lessonList.find((l) => l.id === resume)
+          : null;
+        const currentMonth = resumeLesson
+          ? resumeLesson.month
+          : resume?.startsWith("review-0")
+            ? Number(resume.slice(-1))
+            : 6;
         const pendingInvite = invites.data.filter(
-          (i) =>
-            i.journey_id === j.id &&
-            i.social === (teacher ? "invite" : "offer")
+          (i) => i.journey_id === j.id && i.social === (teacher ? "invite" : "offer")
         );
         const shared = invites.data.filter(
           (i) => i.journey_id === j.id && i.social === "joined"
         );
         const base = "/workspace/" + j.id + "/";
+        const tiles: [string, IconName, string, string, string, string][] = [
+          [base + "together", "together", "Together", "Вместе", "Cards, games and date missions", "Карточки, игры и свидания", ],
+          [base + "games", "play", "Games", "Игры", "Quick games for any lesson, alone or taking turns", "Быстрые игры по любому уроку, в одиночку или по очереди"],
+          ["/workspace/insights", "heart", "Know each other", "Узнаём друг друга", "Love languages and personality, shared only if you choose", "Языки любви и личность, видны партнёру только по вашему выбору"],
+          [base + "memories", "camera", "Memories", "Воспоминания", "Photos, notes and voice you keep", "Фото, заметки и голос на память", ],
+          ...([[base + "homework", "homework", teacher ? "Assignments" : "Homework", teacher ? "Задания" : "Домашнее задание", teacher ? "Set tasks, read answers, reply" : "Tasks, answers and feedback", teacher ? "Давай задания, читай ответы, отвечай" : "Задания, ответы и комментарии"]] as [string, IconName, string, string, string, string][]),
+          ...(!teacher
+            ? ([[base + "vocabulary", "languages", "My words", "Мои слова", "Review the words you saved", "Повтори сохранённые слова"]] as [string, IconName, string, string, string, string][])
+            : []),
+          ...([[base + "notes", "lock", "Private notes", "Личные заметки", "Only you can read these", "Это видишь только ты"]] as [string, IconName, string, string, string, string][]),
+          ...(!teacher
+            ? ([[base + "backup", "download", "Backup", "Копия прогресса", "Download or restore progress", "Скачать или восстановить прогресс"]] as [string, IconName, string, string, string, string][])
+            : []),
+        ];
+        const hello = name
+          ? teacher
+            ? B("Hello, " + name, "Привет, " + name)
+            : B("Hi, " + name + "!", "Привет, " + name + "!")
+          : teacher
+            ? B("Teacher home", "Для преподавателя")
+            : B("My course", "Мой курс");
         return (
-          <section id={"learn-" + j.id} className="panel" key={j.id}>
-            <small>
-              {teacher
-                ? t("Teaching workspace", "Для преподавателя")
-                : t("Learning journey", "Учебный курс")}{" "}
-              · RU → EN
-            </small>
-            <h2>{t("English conversation", "Разговорный английский")}</h2>
-            {!teacher && resumeLesson && (
-              <div className="hero panel">
-                <p className="kicker">{t("Next guided lesson", "Следующий урок")}</p>
-                <h3>
-                  {resumeLesson.legacyIndex + 1} · {t(resumeLesson.title, resumeLesson.ru)}
-                </h3>
-                <p>{t(resumeLesson.goal, resumeLesson.goalRu)}</p>
-                <p>
-                  {t("Default session", "Обычная длительность")} ·{" "}
-                  {p?.preferred_minutes || 45} {t("min", "мин")} (
-                  {t("30 or 45 at lesson start", "30 или 45 при старте урока")})
-                </p>
-                <Link className="primary" href={guidedPath(j.id, resumeLesson.id)}>
-                  {done.has(resumeLesson.id)
-                    ? t("Study again", "Пройти ещё раз")
-                    : t("Begin lesson", "Начать урок")}{" "}
-                  →
-                </Link>
+          <div className="home" id={"learn-" + j.id} key={j.id}>
+            <div className="greet">
+              <div>
+                <div className="greet-tags">
+                  <p className="kicker">
+                    {reversed ? B("Russian with love", "Русский с любовью") : B("English with love", "Английский с любовью")}
+                  </p>
+                  <p className="role-pill">
+                    <Icon name={teacher ? "teach" : "book"} size={14} />
+                    {teacher ? t("Teaching space", "Пространство преподавателя") : t("Learning space", "Пространство ученика")}
+                    {partnerName ? " · " + partnerName : ""}
+                  </p>
+                </div>
+                <h1>{hello}</h1>
+              </div>
+            </div>
+
+            {(pendingInvite.length > 0 || shared.length > 0) && (
+              <div className="together-bar" role="status">
+                <Icon name="mail" size={22} />
+                {pendingInvite.map((i) => (
+                  <Link className="primary rose" key={i.unit_id} href={guidedPath(j.id, i.unit_id)}>
+                    {teacher
+                      ? t("Join your partner’s lesson", "Присоединиться к уроку партнёра")
+                      : t("Your teacher is waiting", "Преподаватель ждёт")}{" "}
+                    →
+                  </Link>
+                ))}
+                {shared.map((i) => (
+                  <Link className="primary rose" key={i.unit_id} href={guidedPath(j.id, i.unit_id)}>
+                    {t("Open shared lesson", "Открыть совместный урок")} →
+                  </Link>
+                ))}
               </div>
             )}
-            {teacher && (
-              <div className="hero panel">
-                <p className="kicker">{t("Teacher home", "Для преподавателя")}</p>
-                {pendingInvite.map((i) => (
-                  <p key={i.unit_id}>
-                    <Link className="primary" href={guidedPath(j.id, i.unit_id)}>
-                      {t("Join learner’s lesson", "Присоединиться к уроку")} · {i.unit_id}
-                    </Link>
+
+            {!teacher && !j.learner_id && (
+              <p className="prompt">
+                {t(
+                  "Waiting for your teacher space to finish setup.",
+                  "Ожидаем завершения настройки пространства."
+                )}
+              </p>
+            )}
+            {teacher && !j.learner_id && (
+              <p className="prompt">
+                {t(
+                  "Your partner has not joined yet. You can browse the course and prepare materials.",
+                  "Партнёр ещё не присоединился. Можно просматривать курс и готовить материалы."
+                )}
+              </p>
+            )}
+
+            {resumeLesson ? (
+              <section className="next" aria-label={t("Next lesson", "Следующий урок")}>
+                <div>
+                  <div className="next-meta">
+                    <span className="chip">
+                      {t("Lesson", "Урок")} {resumeLesson.legacyIndex + 1}
+                    </span>
+                    <span className="chip">
+                      {t("Month", "Месяц")} {resumeLesson.month}
+                    </span>
+                    <span className="chip">
+                      <Icon name="clock" size={14} /> {p?.preferred_minutes || 45} {t("min", "мин")}
+                    </span>
+                  </div>
+                  <p className="kicker">
+                    {teacher
+                      ? B("Prepare next", "Подготовить следующий")
+                      : done.has(resumeLesson.id)
+                        ? B("Revisit", "Повторить")
+                        : B("Up next", "Дальше")}
                   </p>
-                ))}
-                {!pendingInvite.length && !shared.length && (
-                  <p>
+                  <h2>{B(resumeLesson.title, resumeLesson.ru)}</h2>
+                  <p>{B(resumeLesson.goal, resumeLesson.goalRu)}</p>
+                  <div className="row">
+                    <Link className="primary" href={guidedPath(j.id, resumeLesson.id)}>
+                      {teacher
+                        ? B("Open lesson guide", "Открыть план урока")
+                        : done.has(resumeLesson.id)
+                          ? B("Study again", "Пройти ещё раз")
+                          : rows.some((x) => x.unit_id === resumeLesson.id)
+                            ? B("Continue lesson", "Продолжить урок")
+                            : B("Begin lesson", "Начать урок")}
+                      <Icon name="next" size={18} />
+                    </Link>
+                  </div>
+                </div>
+                <LessonArt />
+              </section>
+            ) : (
+              resume && (
+                <section className="next">
+                  <div>
+                    <p className="kicker">{B("Month review", "Итоги месяца")}</p>
+                    <h2>{B("Time to look back", "Время оглянуться назад")}</h2>
+                    <div className="row">
+                      <Link className="primary" href={base + resume}>
+                        {t("Open monthly review", "Открыть итоги месяца")} →
+                      </Link>
+                    </div>
+                  </div>
+                </section>
+              )
+            )}
+            {!resume && (
+              <p className="prompt">
+                {t("You have completed all six months!", "Все шесть месяцев пройдены!")}
+              </p>
+            )}
+
+            <div className="stats">
+              <div className="stat">
+                <span className="stat-ico" aria-hidden="true"><Icon name="done" size={26} /></span>
+                <div>
+                  <b>{lessonsDone} / {total}</b>
+                  <span className="sub">{B("lessons completed", "уроков пройдено")}</span>
+                </div>
+              </div>
+              <div className="stat">
+                <span className="stat-ico" aria-hidden="true"><Icon name="sprout" size={26} /></span>
+                <div>
+                  <b>
+                    {Math.min(currentMonth, 6)} / 6
+                  </b>
+                  <span className="sub">
+                    {B(course.months[Math.min(currentMonth, 6) - 1][0], course.months[Math.min(currentMonth, 6) - 1][1])}
+                  </span>
+                </div>
+              </div>
+              <div className="stat">
+                <span className="stat-ico" aria-hidden="true"><Icon name="target" size={26} /></span>
+                <div>
+                  <b>{teacher ? total - lessonsDone : p?.preferred_minutes || 45}</b>
+                  <span className="sub">
+                    {teacher
+                      ? B("lessons to go", "уроков впереди")
+                      : B("minutes per session", "минут на занятие")}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <section className="daily" id="together" aria-label={t("Daily connection", "Связь дня")}>
+              <div>
+                <p className="kicker"><Icon name="heart" size={14} /> {B("Today’s question for two", "Вопрос дня для двоих")}</p>
+                <h2 lang="en">{daily.en}</h2>
+                <p lang="ru">{daily.ru}</p>
+              </div>
+              <DailyArt />
+              <div className="actions">
+                <Link
+                  className="primary rose"
+                  href={
+                    base +
+                    "together/play?activity=" +
+                    activityFor(daily.kind) +
+                    "&card=" +
+                    daily.id
+                  }
+                >
+                  {t("Answer together", "Ответить вместе")} →
+                </Link>
+                <Link className="btn" href={base + "together"}>
+                  {t("More cards", "Ещё карточки")}
+                </Link>
+              </div>
+            </section>
+
+            {careReady && (
+              <section className="care-home" aria-labelledby="care-title">
+                <div className="section-lead">
+                  <h2 id="care-title">
+                    <Icon name="heart" size={22} /> {t("Show some love to", "Проявите заботу о")} {careName}
+                  </h2>
+                  <Link href="/workspace/insights">{t("All ideas and your results", "Все идеи и ваши результаты")} →</Link>
+                </div>
+                {!tookAny && (
+                  <div className="together-bar" role="status">
+                    <Icon name="sparkles" size={22} />
+                    <p>{t("Take the 3 minute love language quiz so your partner gets ideas for you too.", "Пройдите опрос о языках любви на 3 минуты, чтобы и партнёр получал идеи для вас.")}</p>
+                    <Link className="primary rose" href="/workspace/insights/love">{t("Start", "Начать")}</Link>
+                  </div>
+                )}
+                {!sharedInsights?.love && !sharedInsights?.personality && (
+                  <p className="hint" style={{ textAlign: "left", margin: 0 }}>
                     {t(
-                      "No pending invitation. Prepare materials for the next lesson.",
-                      "Нет ожидающего приглашения. Подготовь материалы к следующему уроку."
+                      "These ideas are general for now. They become personal once your partner shares their love languages or personality.",
+                      "Пока идеи общие. Они станут личными, когда партнёр поделится языками любви или личностью."
                     )}
                   </p>
                 )}
-                {resumeLesson && (
-                  <Link href={guidedPath(j.id, resumeLesson.id)}>
-                    {t("Prepare next lesson", "Подготовить следующий урок")} ·{" "}
-                    {t(resumeLesson.title, resumeLesson.ru)} →
-                  </Link>
-                )}
-                <Link href={base + "homework"}>
-                  {t("Review assignments and submissions", "Задания и ответы ученицы")} →
-                </Link>
-              </div>
+                <Ideas mode={mode} items={careIdeas} />
+              </section>
             )}
-            <p>
-              {[...done].filter((id) => id.startsWith("ru-en-")).length} / 72{" "}
-              {t("lessons completed", "уроков пройдено")}
-            </p>
-            {shared.map((i) => (
-              <p key={i.unit_id}>
-                <Link className="primary" href={guidedPath(j.id, i.unit_id)}>
-                  {t("Open shared lesson", "Открыть совместный урок")} · {i.unit_id}
+
+            <div className="tiles">
+              {tiles.map(([href, icon, en, ru, subEn, subRu], i) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={"tile" + (i % 3 === 0 ? " rose" : i % 3 === 2 ? " gold" : "")}
+                >
+                  <IconBadge name={icon} tone={i % 3 === 0 ? "rose" : i % 3 === 2 ? "gold" : "green"} />
+                  <strong>{B(en, ru)}</strong>
+                  <span className="sub">{B(subEn, subRu)}</span>
                 </Link>
-              </p>
-            ))}
-            {!teacher && resume ? (
-              <Link href={guidedPath(j.id, resume)}>
-                {t("Continue from last checkpoint", "Продолжить с сохранённого места")} →
-              </Link>
-            ) : teacher && !resume ? (
-              <p>{t("You have completed all six months.", "Все шесть месяцев пройдены.")}</p>
-            ) : null}
-            <div className="row">
-              <Link href={base + "together"}>{t("Together", "Вместе")} →</Link>
-              <Link href={base + "memories"}>
-                {t("Memories", "Воспоминания")} →
-              </Link>
-              <Link href={base + "notes"}>
-                {t("My private notes", "Мои личные заметки")} →
-              </Link>
-              <Link href={base + "homework"}>
-                {t("Assignments and feedback", "Задания и комментарии")} →
-              </Link>
-              {!teacher && (
-                <Link href={base + "backup"}>
-                  {t("Progress backup", "Копия прогресса")} →
-                </Link>
-              )}
-              {!teacher && (
-                <Link href={base + "vocabulary"}>
-                  {t("My vocabulary", "Мой словарь")} →
-                </Link>
-              )}
+              ))}
             </div>
-            {course.months.map(([en, ru], i) => (
-              <details key={en}>
-                <summary>
-                  {i + 1} · {t(en, ru)}
-                </summary>
-                {course.lessons
-                  .filter((l) => l.month === i + 1)
-                  .map((l) => (
-                    <Link className="lessonlink" href={guidedPath(j.id,l.id)} key={l.id}>
-                      <small>{l.legacyIndex + 1}</small>
-                      {t(l.title, l.ru)} {done.has(l.id) ? "✓" : ""}
-                    </Link>
-                  ))}
-                <Link className="lessonlink" href={base + "review-0" + (i + 1)}>
-                  {t("Monthly review", "Итоги месяца")}{" "}
-                  {done.has("review-0" + (i + 1)) ? "✓" : ""}
-                </Link>
-              </details>
-            ))}
-          </section>
+
+            {(
+              <QuickPractice
+                mode={mode}
+                journey={j.id}
+                initial={resumeLesson?.id}
+                lessons={lessonList.map((l) => ({ id: l.id, en: l.title, ru: l.ru }))}
+              />
+            )}
+
+            <section className="map" aria-labelledby={"map-" + j.id}>
+              <div className="section-title">
+                <h2 id={"map-" + j.id}>{B("Course map", "Карта курса")}</h2>
+                <small>
+                  {lessonsDone} / {total}
+                </small>
+              </div>
+              {monthList.map(([en, ru], i) => {
+                const monthLessons = lessonList.filter((l) => l.month === i + 1);
+                const monthDone = monthLessons.filter((l) => done.has(l.id)).length;
+                const state =
+                  monthDone === monthLessons.length
+                    ? "complete"
+                    : i + 1 === currentMonth
+                      ? "current"
+                      : "";
+                return (
+                  <details
+                    key={en}
+                    className={"month " + state}
+                  >
+                    <summary>
+                      <span className="month-no" aria-hidden="true">
+                        {monthDone === monthLessons.length ? <Icon name="check" size={20} /> : i + 1}
+                      </span>
+                      <span className="month-title">
+                        <b>{t(en, ru)}</b>
+                        <small>
+                          {monthDone} / {monthLessons.length} {t("lessons", "уроков")}
+                        </small>
+                      </span>
+                      <span className="month-bar" aria-hidden="true">
+                        <i style={{ width: (monthDone / monthLessons.length) * 100 + "%" }} />
+                      </span>
+                    </summary>
+                    <div className="nodes">
+                      {monthLessons.map((l) => (
+                        <Link
+                          className={
+                            "node" +
+                            (done.has(l.id) ? " done" : l.id === resume ? " current" : "")
+                          }
+                          href={guidedPath(j.id, l.id)}
+                          key={l.id}
+                        >
+                          <span className="n">{done.has(l.id) ? <Icon name="check" size={16} /> : l.legacyIndex + 1}</span>
+                          <span className="txt">{t(l.title, l.ru)}</span>
+                        </Link>
+                      ))}
+                      {(
+                      <Link
+                        className={
+                          "node review" +
+                          (done.has("review-0" + (i + 1))
+                            ? " done"
+                            : resume === "review-0" + (i + 1)
+                              ? " current"
+                              : "")
+                        }
+                        href={base + "review-0" + (i + 1)}
+                      >
+                        <span className="n">{done.has("review-0" + (i + 1)) ? <Icon name="check" size={16} /> : <Icon name="star" size={16} />}</span>
+                        <span className="txt">{t("Monthly review", "Итоги месяца")}</span>
+                      </Link>
+                      )}
+                    </div>
+                  </details>
+                );
+              })}
+            </section>
+          </div>
         );
       })}
-      {journeys.data.length > 0 && (
-        <QuickPractice
-          mode={p?.mode || "ru"}
-          journey={journeys.data[0].id}
-          daily={{ en: daily.en, ru: daily.ru }}
-          lessons={course.lessons.map((l) => ({
-            id: l.id,
-            en: l.title,
-            ru: l.ru,
-          }))}
-        />
-      )}
-      {p && (
-        <details className="panel" id="profile">
-          <summary>
-            {t("Profile and appearance", "Профиль и оформление")}
-          </summary>
-          <form className="settings" action={preferences}>
-            <label>
-              {t("Display name (optional)", "Имя (по желанию)")}
-              <input
-                name="display_name"
-                maxLength={80}
-                defaultValue={p.display_name}
-              />
-            </label>
-            <label>
-              {t("Interface language", "Язык интерфейса")}
-              <select name="mode" defaultValue={p.mode}>
-                <option value="ru">Русский</option>
-                <option value="en">English</option>
-                <option value="both">English / Русский</option>
-              </select>
-            </label>
-            <label>
-              {t("Theme", "Оформление")}
-              <select name="theme" defaultValue={p.theme}>
-                <option value="auto">{t("System", "Системное")}</option>
-                <option value="light">{t("Light", "Светлое")}</option>
-                <option value="dark">{t("Dark", "Тёмное")}</option>
-              </select>
-            </label>
-            {([["preferred_address","How should we address you?","Как к тебе обращаться?",80],["interests","Interests","Интересы",180],["favourite_food","Favourite dish for café practice","Любимое блюдо для практики в кафе",80],["learning_goal","Learning goal","Цель обучения",180],["study_schedule","Study schedule","Расписание занятий",120]] as const).map(([name,en,ru,max])=><label key={name}>{t(en,ru)}<input name={name} maxLength={max} defaultValue={p[name]}/></label>)}
-            <label>{t("Usual lesson length","Обычная длительность урока")}<select defaultValue={p.preferred_minutes} name="preferred_minutes"><option value="45">45 {t("min","мин")}</option><option value="30">30 {t("min","мин")}</option></select></label>
-            <button>{t("Save preferences", "Сохранить настройки")}</button>
-          </form>
-        </details>
-      )}
+
     </main>
   );
 }

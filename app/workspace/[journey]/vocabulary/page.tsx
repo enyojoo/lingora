@@ -1,3 +1,4 @@
+import { toMode } from "../../../../lib/demo";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { course, unitContent } from "../../../../lib/course";
@@ -27,9 +28,10 @@ export default async function Page({
   ]);
   if (profile.error || words.error) throw Error("Could not open vocabulary");
   const catalogue = course.lessons.map((l) => {
-    const u = unitContent(l.id);
+    const id = ctx.reversed ? l.id.replace("ru-en-", "en-ru-") : l.id;
+    const u = unitContent(id, ctx.reversed);
     if (u?.kind !== "lesson") throw Error("Invalid lesson");
-    return { id: l.id, en: l.title, ru: l.ru, words: u.material.words };
+    return { id, en: u.title[0], ru: u.title[1], words: u.material.words };
   });
   const lesson = (await searchParams).lesson;
   return (
@@ -43,7 +45,8 @@ export default async function Page({
           ...Intl.supportedValuesOf("timeZone"),
         ])
       )}
-      mode={profile.data.mode}
+      mode={toMode(profile.data.mode)}
+      target={ctx.reversed ? "ru" : "en"}
       catalogue={catalogue}
       saved={words.data}
       selected={catalogue.find((l) => l.id === lesson)?.id || catalogue[0].id}

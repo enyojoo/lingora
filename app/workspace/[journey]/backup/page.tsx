@@ -1,3 +1,4 @@
+import { toMode } from "../../../../lib/demo";
 import { notFound } from "next/navigation";
 import { journeyContext } from "../../../../lib/db/server";
 import { BackupForm } from "./form";
@@ -19,7 +20,7 @@ export default async function Page({
       journey={journey}
       owner={ctx.user.id}
       existing={rows.data.map((r) => r.unit_id)}
-      mode={profile.data.mode}
+      mode={toMode(profile.data.mode)}
     />
   );
 }

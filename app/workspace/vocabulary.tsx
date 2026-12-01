@@ -1,8 +1,10 @@
 "use client";
+import { Select, lessonOptions } from "../select";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AudioButton, type Triple } from "../activities";
+import { AudioButton, type Triple, type Target } from "../activities";
+import { Icon } from "../icons";
 import { translator, type Mode } from "../../lib/demo";
 import { ratings, type Rating } from "../../lib/study";
 import { changeWord, reviewTimezone } from "./study-actions";
@@ -10,6 +12,7 @@ type Saved = { lesson_id: string; term: string; due_at: string };
 export function Vocabulary({
   journey,
   mode,
+  target = "en",
   catalogue,
   saved,
   selected,
@@ -17,6 +20,7 @@ export function Vocabulary({
   zones,
 }: {
   zones: string[];
+  target?: Target;
   timezone: string;
   journey: string;
   mode: Mode;
@@ -90,7 +94,7 @@ export function Vocabulary({
               <strong>{revealed ? word[2] : word[1]}</strong>
               <small>{t("Flip card", "Перевернуть")}</small>
             </button>
-            <AudioButton phrase={word[1]} t={t} />
+            <AudioButton phrase={word[1]} t={t} language={target} />
             {revealed && (
               <div className="row">
                 {ratings.map((r, i) => (
@@ -137,11 +141,12 @@ export function Vocabulary({
         </summary>
         <label>
           {t("Review time zone", "Часовой пояс повторений")}
-          <select
+          <Select
+            label={t("Review time zone", "Часовой пояс повторений")}
             value={timezone}
             disabled={pending}
-            onChange={(e) => {
-              const zone = e.target.value;
+            options={zones.map((z) => ({ value: z, label: z }))}
+            onChange={(zone) => {
               start(async () => {
                 try {
                   await reviewTimezone(journey, zone);
@@ -152,11 +157,7 @@ export function Vocabulary({
                 }
               });
             }}
-          >
-            {zones.map((z) => (
-              <option key={z}>{z}</option>
-            ))}
-          </select>
+          />
         </label>
         {saved.map((w) => (
           <div className="between" key={w.lesson_id + w.term}>
@@ -182,30 +183,27 @@ export function Vocabulary({
       <section className="panel settings">
         <label>
           {t("Lesson", "Урок")}
-          <select value={unit} onChange={(e) => select(e.target.value)}>
-            {catalogue.map((l) => (
-              <option value={l.id} key={l.id}>
-                {t(l.en, l.ru)}
-              </option>
-            ))}
-          </select>
+          <Select label={t("Lesson", "Урок")} value={unit} onChange={select} options={lessonOptions(catalogue, t)} />
         </label>
         {current.words.map(([, en, ru]) => {
           const exists = saved.some(
             (w) => w.lesson_id === unit && w.term === en
           );
           return (
-            <div key={en} className="between">
-              <span>
-                {en} · {ru}
-              </span>
+            <div key={en} className={"word-row" + (exists ? " saved" : "")}>
+              <div className="word-text">
+                <strong lang={target}>{en}</strong>
+                <span lang={target === "en" ? "ru" : "en"}>{ru}</span>
+              </div>
               <button
+                className="heart-btn"
                 disabled={pending}
+                aria-pressed={exists}
+                aria-label={exists ? t("Remove from my words", "Убрать из моих слов") : t("Save to my words", "Сохранить в мои слова")}
                 onClick={() => change(unit, en, exists ? "remove" : "save")}
               >
-                {exists
-                  ? t("Remove", "Убрать")
-                  : t("Save word", "Сохранить слово")}
+                <Icon name="heart" size={20} className={exists ? "filled" : ""} />
+                <span>{exists ? t("Saved", "Сохранено") : t("Save", "Сохранить")}</span>
               </button>
             </div>
           );

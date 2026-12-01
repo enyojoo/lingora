@@ -11,7 +11,7 @@ export async function changeWord(
   previousDue?: string
 ) {
   const ctx = await journeyContext(journey),
-    unit = unitContent(lesson);
+    unit = unitContent(lesson, ctx?.reversed);
   if (
     !ctx ||
     ctx.teacher ||

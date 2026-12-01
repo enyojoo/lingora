@@ -19,6 +19,7 @@ if (!ref || !token) {
 const dir = join(dirname(fileURLToPath(import.meta.url)), "../supabase/templates");
 const invite = readFileSync(join(dir, "invite.html"), "utf8");
 const recovery = readFileSync(join(dir, "recovery.html"), "utf8");
+const confirmation = readFileSync(join(dir, "confirmation.html"), "utf8");
 
 const res = await fetch(`https://api.supabase.com/v1/projects/${ref}/config/auth`, {
   method: "PATCH",
@@ -29,6 +30,8 @@ const res = await fetch(`https://api.supabase.com/v1/projects/${ref}/config/auth
   body: JSON.stringify({
     mailer_subjects_invite: "Lingora · Приглашение / Invitation",
     mailer_subjects_recovery: "Lingora · Восстановление / Recovery",
+    mailer_subjects_confirmation: "Lingora · Подтвердите почту / Confirm your email",
+    mailer_templates_confirmation_content: confirmation,
     mailer_templates_invite_content: invite,
     mailer_templates_recovery_content: recovery,
   }),

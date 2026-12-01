@@ -18,11 +18,16 @@
     "email:templates:publish": "node scripts/build-email-templates.mjs && node scripts/publish-email-templates.mjs",
     "test:private": "playwright test -c playwright.private.config.ts",
     "invite": "node --env-file-if-exists=.env.local scripts/invite.mjs",
-    "setup:local": "node scripts/local-env.mjs"
+    "setup:local": "node scripts/local-env.mjs",
+    "env:check": "node --env-file-if-exists=.env.local scripts/check-env.mjs",
+    "audio:samples": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs --samples",
+    "audio:plan": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs",
+    "audio:generate": "node --env-file-if-exists=.env.local scripts/generate-audio.mjs --generate --upload"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

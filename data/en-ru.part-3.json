@@ -1,0 +1,749 @@
+{
+ "version": 1,
+ "lessons": {
+  "en-ru-037": {
+   "title": [
+    "Prices and money",
+    "Цены и деньги"
+   ],
+   "goal": [
+    "Ask how much something costs and talk about price in Russian.",
+    "Спросить, сколько что-то стоит, и поговорить о цене по-русски."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ц» is one quick sound, “ts”, as at the end of “cats”. Say it at the start of a word too: «цена» (price) is tse-NA, not “tsy-na”. It is always hard.",
+     "Буква «ц» - один быстрый звук [ц], даже в начале слова: «цена». Он всегда твёрдый."
+    ],
+    "model": [
+     "цена",
+     "price"
+    ],
+    "tr": "tse-NA"
+   },
+   "grammar": {
+    "task": [
+     "«Сколько это стоит?» is the key question for shopping. Learn prices as ready phrases for now: «Это стоит сто рублей». The noun after the number changes shape (один рубль, два рубля, пять рублей); it will come naturally with practice.",
+     "«Сколько это стоит?» - главный вопрос в магазине. Цены пока учим как готовые фразы: «Это стоит сто рублей». Форма слова после числа меняется (рубль, рубля, рублей)."
+    ],
+    "model": [
+     "Сколько это стоит? Это стоит сто рублей.",
+     "How much is this? It costs a hundred rubles."
+    ]
+   }
+  },
+  "en-ru-038": {
+   "title": [
+    "Clothes and sizes",
+    "Одежда и размеры"
+   ],
+   "goal": [
+    "Ask for a size and try something on, politely, in Russian.",
+    "Спросить размер и примерить вещь, вежливо, по-русски."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ш» is always hard, like “sh” in “shop” but with the tongue pulled a little back. In «рубашка» the stress is on «ба»: roo-BASH-ka.",
+     "Буква «ш» всегда твёрдая. В слове «рубашка» ударение на «ба»."
+    ],
+    "model": [
+     "рубашка",
+     "shirt"
+    ],
+    "tr": "roo-BASH-ka"
+   },
+   "grammar": {
+    "task": [
+     "«Можно …?» means “may I / is it possible to …?” and is followed by a plain infinitive: «Можно примерить?» (Can I try it on?). It needs no «я» and is polite on its own, so it is a very useful shop phrase.",
+     "«Можно …?» - «разрешите / возможно ли …?», дальше идёт инфинитив: «Можно примерить?». Местоимение не нужно, фраза и так вежливая."
+    ],
+    "model": [
+     "Можно примерить эту рубашку?",
+     "May I try on this shirt?"
+    ]
+   }
+  },
+  "en-ru-039": {
+   "title": [
+    "Choosing a gift",
+    "Выбираем подарок"
+   ],
+   "goal": [
+    "Say what gift you want to buy and how many flowers you need.",
+    "Сказать, какой подарок хочешь купить и сколько нужно цветов."
+   ],
+   "sound": {
+    "task": [
+     "Voiced and voiceless consonants affect each other. In «сдача» (change) the «с» becomes a voiced «з»: ZDA-cha. Russians do this automatically; you can just copy the sound.",
+     "Звонкие и глухие согласные влияют друг на друга: в слове «сдача» «с» звучит как «з»."
+    ],
+    "model": [
+     "сдача",
+     "change (money back)"
+    ],
+    "tr": "ZDA-cha"
+   },
+   "grammar": {
+    "task": [
+     "After «хочу купить» a feminine noun ending in -а changes to -у: «Я хочу купить розу» (not «роза»). Masculine and neuter things keep their form: «Я хочу купить подарок». This is the accusative, learned here just as a pattern.",
+     "После «хочу купить» женские слова на -а меняют окончание на -у: «розу». Слова мужского и среднего рода обычно не меняются: «подарок»."
+    ],
+    "model": [
+     "Я хочу купить подарок и розу.",
+     "I want to buy a gift and a rose."
+    ]
+   }
+  },
+  "en-ru-040": {
+   "title": [
+    "Directions",
+    "Как пройти"
+   ],
+   "goal": [
+    "Understand and give simple directions: left, right, straight on.",
+    "Понять и дать простые указания: налево, направо, прямо."
+   ],
+   "sound": {
+    "task": [
+     "Before «е» and «и» a consonant is soft. In «налево» the «л» is soft: na-LYE-va. Unstressed «о» at the end sounds like a short «а», just as in «собаки».",
+     "Перед «е» и «и» согласный мягкий: в слове «налево» «л» мягкий. Безударное «о» в конце звучит как «а»."
+    ],
+    "model": [
+     "налево",
+     "to the left"
+    ],
+    "tr": "na-LYE-va"
+   },
+   "grammar": {
+    "task": [
+     "To give directions use the command form. With strangers and groups add «-те»: «Идите прямо». With a friend drop it: «Иди прямо». The same idea gives «Поверните / Поверни налево». Keep «налево» and «направо» as fixed words.",
+     "Для указаний используем повелительное наклонение. С незнакомыми - «-те»: «Идите прямо», с близким - «Иди прямо». «Налево» и «направо» не изменяются."
+    ],
+    "model": [
+     "Идите прямо, потом поверните налево.",
+     "Go straight, then turn left."
+    ]
+   }
+  },
+  "en-ru-041": {
+   "title": [
+    "Getting around",
+    "Городской транспорт"
+   ],
+   "goal": [
+    "Ask which bus or train to take and where to buy a ticket.",
+    "Спросить, какой автобус или поезд нужен и где купить билет."
+   ],
+   "sound": {
+    "task": [
+     "The vowel «е» after another vowel sounds like “ye”. In «поезд» (train) it is po-yezd; the stress is on «по», and the final «д» is said like «т»: PO-yest.",
+     "Буква «е» после гласной звучит как [йэ]: «поезд». Ударение на «по», на конце «д» звучит как «т»."
+    ],
+    "model": [
+     "поезд",
+     "train"
+    ],
+    "tr": "PO-yest"
+   },
+   "grammar": {
+    "task": [
+     "Number words change the noun, but you can start with three shapes: один билет, два билета, пять билетов. For tickets just say «Два билета, пожалуйста» as a ready phrase. «Где можно купить билет?» uses «можно» + infinitive again.",
+     "После чисел слово меняется: один билет, два билета, пять билетов. Пока учим «Два билета, пожалуйста» как готовую фразу."
+    ],
+    "model": [
+     "Два билета, пожалуйста.",
+     "Two tickets, please."
+    ]
+   }
+  },
+  "en-ru-042": {
+   "title": [
+    "Lost in town",
+    "Я заблудился в городе"
+   ],
+   "goal": [
+    "Say you are lost, ask what is near, and ask for help on the map.",
+    "Сказать, что заблудился, спросить, что рядом, и попросить показать на карте."
+   ],
+   "sound": {
+    "task": [
+     "The letter «я» softens the consonant before it and sounds like “ya”. In «рядом» (nearby) the «р» is soft: RYA-dam. Compare the hard «р» in «рад» (glad).",
+     "Буква «я» смягчает предыдущий согласный: в слове «рядом» «р» мягкий. Сравните твёрдый «р» в слове «рад»."
+    ],
+    "model": [
+     "рядом",
+     "nearby"
+    ],
+    "tr": "RYA-dam"
+   },
+   "grammar": {
+    "task": [
+     "Your own gender shows in the past tense: «Я заблудился» (man) and «Я заблудилась» (woman). To ask a stranger politely, use the «вы» form: «Вы можете показать на карте?» The pronoun may even be dropped: «Можете показать?»",
+     "Пол говорящего виден в прошедшем времени: «Я заблудился / заблудилась». Незнакомого просим на «вы»: «Вы можете показать на карте?»"
+    ],
+    "model": [
+     "Извините, я заблудился / заблудилась. Можете показать на карте?",
+     "Excuse me, I am lost. Can you show me on the map?"
+    ]
+   }
+  },
+  "en-ru-043": {
+   "title": [
+    "At the airport",
+    "В аэропорту"
+   ],
+   "goal": [
+    "Find check-in and the gate and show your passport in Russian.",
+    "Найти стойку регистрации и выход на посадку и показать паспорт."
+   ],
+   "sound": {
+    "task": [
+     "The letter «й» is a short “y” as in “boy”. In «рейс» (flight) it closes the vowel: RYEYS. The final «с» is clear and voiceless.",
+     "Буква «й» - короткий звук [й]. В слове «рейс» он «закрывает» гласную."
+    ],
+    "model": [
+     "рейс",
+     "flight"
+    ],
+    "tr": "RYEYS"
+   },
+   "grammar": {
+    "task": [
+     "«Какой» (which / what kind of) changes with the noun: «какой выход», «какая стойка», «какое время». Masculine ends in -ой, feminine in -ая, neuter in -ое, the same pattern as other adjectives. «Вот» means “here is”.",
+     "«Какой» меняется по роду: «какой выход», «какая стойка», «какое время». «Вот» значит «вот, пожалуйста»."
+    ],
+    "model": [
+     "Какой выход у нашего рейса?",
+     "Which gate is our flight at?"
+    ]
+   }
+  },
+  "en-ru-044": {
+   "title": [
+    "At the hotel",
+    "В отеле"
+   ],
+   "goal": [
+    "Say you have a booking, ask about breakfast and ask for the key.",
+    "Сказать, что есть бронь, спросить про завтрак и попросить ключ."
+   ],
+   "sound": {
+    "task": [
+     "The soft sign «ь» is silent but it softens the consonant before it. In «бронь» (booking) the final «н» is soft, like the “ny” in “canyon”: BRON'. Say the tongue tip lightly up.",
+     "Мягкий знак «ь» не читается, но смягчает согласный: в слове «бронь» «н» мягкий."
+    ],
+    "model": [
+     "бронь",
+     "booking, reservation"
+    ],
+    "tr": "BRON'"
+   },
+   "grammar": {
+    "task": [
+     "«Нам» means “to us”: «Можно нам ключ?» (May we have the key?). «Мне» (to me) and «нам» are the short forms you need most. Use «Можно мне …?» when asking for yourself.",
+     "«Нам» - «для нас»: «Можно нам ключ?». «Мне» и «нам» - самые нужные формы. «Можно мне …?» - просьба для себя."
+    ],
+    "model": [
+     "Можно нам ключ от номера?",
+     "May we have the key to the room?"
+    ]
+   }
+  },
+  "en-ru-045": {
+   "title": [
+    "Our trip itinerary",
+    "План нашей поездки"
+   ],
+   "goal": [
+    "Suggest places to visit and say what you want to see.",
+    "Предложить, что посетить, и сказать, что хочется увидеть."
+   ],
+   "sound": {
+    "task": [
+     "The ending «-ей» is a diphthong, like “ay” in “day” but tighter. In «музей» (museum) the stress is on the last syllable: mu-ZEY. The «з» before «е» is soft.",
+     "Окончание «-ей» - один слог. В слове «музей» ударение на последнем слоге."
+    ],
+    "model": [
+     "музей",
+     "museum"
+    ],
+    "tr": "mu-ZEY"
+   },
+   "grammar": {
+    "task": [
+     "Plural nouns usually take -ы or -и: «музей → музеи», «фотография → фотографии», «пляж → пляжи». After «г, к, х, ж, ш, ч, щ» use -и, not -ы. Keep this as a pattern: «Мы можем сделать фотографии».",
+     "Множественное число чаще на -ы или -и: «музеи», «фотографии», «пляжи». После «г, к, х, ж, ш, ч, щ» пишем -и."
+    ],
+    "model": [
+     "Мы можем сделать фотографии.",
+     "We can take photos."
+    ]
+   }
+  },
+  "en-ru-046": {
+   "title": [
+    "How I feel physically",
+    "Как я себя чувствую"
+   ],
+   "goal": [
+    "Say where it hurts and that you feel unwell.",
+    "Сказать, что болит, и что плохо себя чувствуешь."
+   ],
+   "sound": {
+    "task": [
+     "«Л» before «и» is soft: «болит» (it hurts) is ba-LEET. The first «о» is unstressed and sounds like «а».",
+     "«Л» перед «и» мягкий: «болит». Первое «о» безударное и звучит как «а»."
+    ],
+    "model": [
+     "болит",
+     "it hurts"
+    ],
+    "tr": "ba-LEET"
+   },
+   "grammar": {
+    "task": [
+     "Russians say what hurts with «У меня болит …» (literally “at me hurts”). The verb agrees with the thing that hurts: «болит голова», but «болят ноги» (plural). This is a fixed way of speaking, so no pronoun is needed.",
+     "«У меня болит …» - так говорят о боли. Глагол согласуется со словом: «болит голова», «болят ноги»."
+    ],
+    "model": [
+     "У меня болит голова.",
+     "I have a headache."
+    ]
+   }
+  },
+  "en-ru-047": {
+   "title": [
+    "Asking for help",
+    "Прошу о помощи"
+   ],
+   "goal": [
+    "Say you need a doctor or pharmacy and ask for urgent help.",
+    "Сказать, что нужен врач или аптека, и попросить срочную помощь."
+   ],
+   "sound": {
+    "task": [
+     "The letter «щ» is a long, soft “shch”, like “sh” held and made softer. In «помощь» (help) it ends the word: PO-mashch. Never pronounce it as «ш».",
+     "Буква «щ» - долгий мягкий звук. В слове «помощь» он на конце."
+    ],
+    "model": [
+     "помощь",
+     "help"
+    ],
+    "tr": "PO-mashch"
+   },
+   "grammar": {
+    "task": [
+     "«Нужен, нужна, нужно» means “needed” and agrees with what you need: «Мне нужен врач» (masc.), «Мне нужна помощь» (fem.), «Мне нужно лекарство» (neuter). The person who needs it is in «мне».",
+     "«Нужен, нужна, нужно» согласуется с тем, что нужно: «Мне нужен врач», «Мне нужна помощь», «Мне нужно лекарство»."
+    ],
+    "model": [
+     "Мне нужна помощь.",
+     "I need help."
+    ]
+   }
+  },
+  "en-ru-048": {
+   "title": [
+    "Taking care",
+    "Забота друг о друге"
+   ],
+   "goal": [
+    "Suggest rest, offer water and wish someone to feel better.",
+    "Предложить отдых, воду и пожелать, чтобы стало лучше."
+   ],
+   "sound": {
+    "task": [
+     "Consonants join sounds across a boundary: in «отдых» (rest) the «т» turns into a voiced «д»: OD-dykh. Your ear will hear a long «д». Say it slowly at first.",
+     "Согласные влияют друг на друга: в слове «отдых» «т» звучит как «д»."
+    ],
+    "model": [
+     "отдых",
+     "rest"
+    ],
+    "tr": "OD-dykh"
+   },
+   "grammar": {
+    "task": [
+     "For gentle advice say «Тебе стоит + infinitive»: «Тебе стоит отдохнуть» (You should rest). «Тебе лучше отдохнуть» means “it is better for you to rest”. «Тебе» is the person you are talking to.",
+     "Для мягкого совета: «Тебе стоит отдохнуть» или «Тебе лучше отдохнуть». «Тебе» - тот, кому даём совет."
+    ],
+    "model": [
+     "Тебе стоит отдохнуть.",
+     "You should rest."
+    ]
+   }
+  },
+  "en-ru-049": {
+   "title": [
+    "Yesterday's routine",
+    "Что было вчера"
+   ],
+   "goal": [
+    "Tell what you did yesterday using the past tense.",
+    "Рассказать, что делал вчера, в прошедшем времени."
+   ],
+   "sound": {
+    "task": [
+     "The unstressed «е» sounds like a short «и»: in «вчера» (yesterday) the first syllable is “fchi”, and the stress is on the last: fchi-RA. The «в» turns into «ф» before «ч».",
+     "Безударное «е» звучит почти как «и»: «вчера». Перед «ч» «в» звучит как «ф»."
+    ],
+    "model": [
+     "вчера",
+     "yesterday"
+    ],
+    "tr": "fchi-RA"
+   },
+   "grammar": {
+    "task": [
+     "For the past tense, drop «-ть» and add «-л»: «работать → работал». The ending agrees with the subject: «Я работал / работала», «мы работали». It has no “I / you / he” forms like the present.",
+     "В прошедшем времени отбрасываем «-ть» и добавляем «-л»: «Я работал / работала», «мы работали». Окончание зависит от рода подлежащего."
+    ],
+    "model": [
+     "Вчера я работал / работала.",
+     "Yesterday I worked."
+    ]
+   }
+  },
+  "en-ru-050": {
+   "title": [
+    "Irregular verbs",
+    "Особые глаголы"
+   ],
+   "goal": [
+    "Say where you went, what you ate and saw yesterday.",
+    "Сказать, куда ходил, что ел и что видел вчера."
+   ],
+   "sound": {
+    "task": [
+     "At the start of a word «е» sounds like “ye”: «ела» (she ate) is YE-la. The same happens in «ехать» (to go by vehicle). After a consonant, «е» only softens it.",
+     "В начале слова «е» звучит как [йэ]: «ела». После согласного «е» только смягчает его."
+    ],
+    "model": [
+     "ела",
+     "she ate"
+    ],
+    "tr": "YE-la"
+   },
+   "grammar": {
+    "task": [
+     "Most verbs follow «-л / -ла / -ли», but some change: «идти» has «шёл / шла / шли». «Есть» has «ел / ела». Use «ходил / ходила» for going somewhere and coming back: «Я ходил / ходила в парк».",
+     "Большинство глаголов: «-л / -ла / -ли». Но «идти» - «шёл / шла / шли», «есть» - «ел / ела». «Ходил / ходила» - «сходил туда и вернулся»."
+    ],
+    "model": [
+     "Я ходил / ходила в парк. Я ел / ела пиццу.",
+     "I went to the park. I ate pizza."
+    ]
+   }
+  },
+  "en-ru-051": {
+   "title": [
+    "A little story",
+    "Небольшой рассказ"
+   ],
+   "goal": [
+    "Tell a short story in order: first, then, after that, finally.",
+    "Рассказать короткую историю по порядку: сначала, затем, после этого, наконец."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ч» is always soft, like “ch” in “church” but a little lighter. In «сначала» (at first) the stress is on «ча»: sna-CHA-la. The first «а» is short.",
+     "Буква «ч» всегда мягкая. В слове «сначала» ударение на «ча»."
+    ],
+    "model": [
+     "сначала",
+     "at first"
+    ],
+    "tr": "sna-CHA-la"
+   },
+   "grammar": {
+    "task": [
+     "Sequence words keep a story in order and never change shape: «сначала», «затем», «после этого», «наконец». The verb stays in the past: «Сначала я позавтракал, затем пошёл на работу». For «didn't» use «не» + past: «Я не выходил».",
+     "Слова последовательности не изменяются: «сначала», «затем», «после этого», «наконец». Глагол остаётся в прошедшем времени. Отрицание: «не» + глагол."
+    ],
+    "model": [
+     "Сначала я позавтракал / позавтракала, затем пошёл / пошла на работу.",
+     "First I had breakfast, then I went to work."
+    ]
+   }
+  },
+  "en-ru-052": {
+   "title": [
+    "When I was little",
+    "Когда я был маленьким"
+   ],
+   "goal": [
+    "Say where you grew up and what you loved as a child.",
+    "Сказать, где вырос и что любил в детстве."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ё» is always stressed and sounds like “yo”. In «ребёнок» (child) the stress is on «бё»: ri-BYO-nak. The last «о» is unstressed and sounds like «а».",
+     "Буква «ё» всегда под ударением. В слове «ребёнок» ударение на «бё»."
+    ],
+    "model": [
+     "ребёнок",
+     "child"
+    ],
+    "tr": "ri-BYO-nak"
+   },
+   "grammar": {
+    "task": [
+     "After «в» («in») the place takes a new ending: «Я вырос в России». Notice that the masculine past of «вырасти» has no «-л»: «он вырос», but «она выросла». Say «в детстве» for “in childhood”.",
+     "«Я вырос / выросла в …»: после «в» место меняет окончание. У мужского рода прошедшее без «-л»: «он вырос», но «она выросла». «В детстве» - устойчивое выражение."
+    ],
+    "model": [
+     "Я вырос / выросла в России. В детстве я любил / любила музыку.",
+     "I grew up in Russia. As a child I loved music."
+    ]
+   }
+  },
+  "en-ru-053": {
+   "title": [
+    "My favorite memory",
+    "Моё любимое воспоминание"
+   ],
+   "goal": [
+    "Describe a happy day you remember and who was there.",
+    "Описать счастливый день, который помнишь, и кто там был."
+   ],
+   "sound": {
+    "task": [
+     "Unstressed endings are short. In «рождения» (of birth) the last syllables are quick: razh-DYE-nee-ya. «День рождения» means “birthday”. The «жд» is said smoothly, with no pause.",
+     "Безударные окончания короткие: в слове «рождения» последние слоги быстрые. «День рождения» - день рождения."
+    ],
+    "model": [
+     "рождения",
+     "birth, of birth"
+    ],
+    "tr": "razh-DYE-nee-ya"
+   },
+   "grammar": {
+    "task": [
+     "«Быть» in the past is «был, была, было, были» and agrees with the thing you describe: «Это был счастливый день», «Это была радость». It is the past form of the missing present «is». «Было» also means “there was”.",
+     "«Быть» в прошедшем: «был, была, было, были». Согласуется со словом: «Это был счастливый день», «Это была радость»."
+    ],
+    "model": [
+     "Это был счастливый день.",
+     "It was a happy day."
+    ]
+   }
+  },
+  "en-ru-054": {
+   "title": [
+    "Our first moments",
+    "Наши первые минуты"
+   ],
+   "goal": [
+    "Tell how you met, what you talked about and how you felt.",
+    "Рассказать, как познакомились, о чём говорили и что чувствовали."
+   ],
+   "sound": {
+    "task": [
+     "In «смеялись» (laughed) the unstressed «е» sounds like «и»: smee-YA-lees'. The ending «-сь» is soft because of the «ь». It is the same ending as in «познакомились».",
+     "В слове «смеялись» безударное «е» звучит как «и». Окончание «-сь» мягкое."
+    ],
+    "model": [
+     "смеялись",
+     "(they) laughed"
+    ],
+    "tr": "smee-YA-lees'"
+   },
+   "grammar": {
+    "task": [
+     "In the plural the past ends in «-ли»: «Мы познакомились», «Мы разговаривали». Verbs ending in «-ся» show the action returns to us. After a vowel it is «-сь». Use invented names to practise: «Алекс и Мария познакомились в парке».",
+     "Во множественном числе: «-ли». У возвратных глаголов «-ся» после согласных, «-сь» после гласных: «познакомились»."
+    ],
+    "model": [
+     "Мы познакомились и долго разговаривали.",
+     "We met and talked for a long time."
+    ]
+   }
+  },
+  "en-ru-055": {
+   "title": [
+    "Our traditions",
+    "Наши традиции"
+   ],
+   "goal": [
+    "Talk about how you celebrate with family and welcome guests.",
+    "Рассказать, как празднуете с семьёй и принимаете гостей."
+   ],
+   "sound": {
+    "task": [
+     "Some letters are written but not said. In «праздник» (holiday) the «д» is silent: PRAZ-nik. Hold the «з» a little. This rule is common in «солнце», «сердце».",
+     "Некоторые буквы пишутся, но не читаются: в слове «праздник» «д» не слышно."
+    ],
+    "model": [
+     "праздник",
+     "holiday, celebration"
+    ],
+    "tr": "PRAZ-nik"
+   },
+   "grammar": {
+    "task": [
+     "«С» means “with”: «с семьёй» (with family), «с друзьями» (with friends). The word after it changes its ending, so learn the pair as a unit. Every culture has its own customs, so ask with curiosity: «Какие у тебя традиции?»",
+     "«С» - «вместе с»: «с семьёй», «с друзьями». Слово после «с» меняется, поэтому учим сочетание целиком. Про традиции спрашиваем с интересом: «Какие у тебя традиции?»"
+    ],
+    "model": [
+     "Мы празднуем с семьёй.",
+     "We celebrate with family."
+    ]
+   }
+  },
+  "en-ru-056": {
+   "title": [
+    "Food and culture",
+    "Еда и культура"
+   ],
+   "goal": [
+    "Describe a dish, say it is spicy or sweet and ask how it is made.",
+    "Описать блюдо, сказать, острое оно или сладкое, и спросить, как его готовят."
+   ],
+   "sound": {
+    "task": [
+     "Voiced consonants become voiceless next to voiceless ones. In «сладкий» (sweet) the «д» sounds like «т»: SLAT-kee. The ending «-кий» sounds like “kee”.",
+     "Звонкий согласный перед глухим оглушается: в слове «сладкий» «д» звучит как «т»."
+    ],
+    "model": [
+     "сладкий",
+     "sweet"
+    ],
+    "tr": "SLAT-kee"
+   },
+   "grammar": {
+    "task": [
+     "For «How is it made?» Russians say «Как его готовят?», literally “How do they cook it?”. The «они» form works like the passive “it is cooked”. Adjectives agree with the dish: «острое блюдо» (neuter), «сладкий торт» (masculine).",
+     "«Как его готовят?» - форма «они» вместо страдательного залога. Прилагательные согласуются с блюдом: «острое блюдо», «сладкий торт»."
+    ],
+    "model": [
+     "Как его готовят? Это острое блюдо.",
+     "How is it made? It is a spicy dish."
+    ]
+   }
+  },
+  "en-ru-057": {
+   "title": [
+    "Similar but different",
+    "Похожие и разные"
+   ],
+   "goal": [
+    "Talk respectfully about what is alike and different in your cultures.",
+    "Уважительно поговорить о том, что похоже и чем отличаются ваши культуры."
+   ],
+   "sound": {
+    "task": [
+     "After «ж, ш, ц» the letter «и» is read like «ы»: «похожий» (similar) is pa-KHO-zhyy. These consonants are always hard, so «жи» and «ши» are spelt with «и» but sound like “zhy / shy”.",
+     "После «ж, ш, ц» буква «и» читается как «ы»: «похожий». Эти согласные всегда твёрдые."
+    ],
+    "model": [
+     "похожий",
+     "similar"
+    ],
+    "tr": "pa-KHO-zhyy"
+   },
+   "grammar": {
+    "task": [
+     "Adjectives in the plural end in «-ые» or «-ие»: «разные традиции», «похожие блюда». «Оба» means “both”: «Мы оба любим музыку». Say what is shared before what differs: «Мы разные, но нам интересно».",
+     "Прилагательные во множественном числе: «-ые» или «-ие»: «разные традиции», «похожие блюда». «Оба» - «оба»: «Мы оба любим музыку»."
+    ],
+    "model": [
+     "Наши традиции разные, но мы оба любим музыку.",
+     "Our traditions are different, but we both love music."
+    ]
+   }
+  },
+  "en-ru-058": {
+   "title": [
+    "Tomorrow and next week",
+    "Завтра и на следующей неделе"
+   ],
+   "goal": [
+    "Talk about plans for tomorrow and next week.",
+    "Рассказать о планах на завтра и на следующую неделю."
+   ],
+   "sound": {
+    "task": [
+     "Before a voiceless consonant «в» sounds like «ф». In «завтра» (tomorrow) the «в» is «ф»: ZAF-tra. Try «завтра» fast: the stress is on the first syllable.",
+     "Перед глухим согласным «в» звучит как «ф»: «завтра». Ударение на первом слоге."
+    ],
+    "model": [
+     "завтра",
+     "tomorrow"
+    ],
+    "tr": "ZAF-tra"
+   },
+   "grammar": {
+    "task": [
+     "For the future you can say «буду + infinitive»: «Завтра я буду учиться». «Я собираюсь + infinitive» means “I am planning to”. «На следующей неделе» is a fixed time phrase for “next week”.",
+     "Для будущего: «буду + инфинитив»: «Завтра я буду учиться». «Я собираюсь …» - «я планирую …». «На следующей неделе» - устойчивое выражение."
+    ],
+    "model": [
+     "Завтра я буду учиться. На следующей неделе мы собираемся навестить друга.",
+     "Tomorrow I will study. Next week we plan to visit a friend."
+    ]
+   }
+  },
+  "en-ru-059": {
+   "title": [
+    "Dreams and goals",
+    "Мечты и цели"
+   ],
+   "goal": [
+    "Share a dream or goal and ask the other person about theirs.",
+    "Рассказать о мечте или цели и спросить о них у партнёра."
+   ],
+   "sound": {
+    "task": [
+     "Not every «чт» sounds like «шт». In «мечта» (dream) the letters stay «ч» + «т»: mich-TA. The «что» → «што» rule works only for a few words like «что» and «чтобы».",
+     "Не каждое «чт» читается как «шт». В слове «мечта» остаётся «ч» + «т». «Что» → «што» - исключение."
+    ],
+    "model": [
+     "мечта",
+     "dream"
+    ],
+    "tr": "mich-TA"
+   },
+   "grammar": {
+    "task": [
+     "A dash can replace «is» between two nouns: «Моя мечта - путешествовать», «Моя цель - выучить русский язык». After «мечта» or «цель» the verb stays as a plain infinitive. «Надеюсь + infinitive» expresses hope.",
+     "Тире заменяет «есть»: «Моя мечта - путешествовать». После «мечта» и «цель» стоит инфинитив. «Надеюсь + инфинитив» - выражение надежды."
+    ],
+    "model": [
+     "Моя мечта - путешествовать. Я надеюсь выучить русский.",
+     "My dream is to travel. I hope to learn Russian."
+    ]
+   }
+  },
+  "en-ru-060": {
+   "title": [
+    "Our next adventure",
+    "Наше следующее приключение"
+   ],
+   "goal": [
+    "Use the whole month to plan something new together.",
+    "Использовать всё за месяц, чтобы вместе спланировать что-то новое."
+   ],
+   "sound": {
+    "task": [
+     "The letter «ю» sounds like “yu” and softens the consonant before it. In «приключение» (adventure) the stress is on «че»: pree-klyoo-CHYE-nee-ye. The «ч» is always soft.",
+     "Буква «ю» смягчает согласный перед ней. В слове «приключение» ударение на «че»."
+    ],
+    "model": [
+     "приключение",
+     "adventure"
+    ],
+    "tr": "pree-klyoo-CHYE-nee-ye"
+   },
+   "grammar": {
+    "task": [
+     "Recycle the month: «будем» for the future, «вместе» for “together”, «хотел бы» for a gentle wish. «Я хотел бы путешествовать с тобой» is warm and polite. Plan, wish, invite: «Давай поедем?»",
+     "Повторяем месяц: «будем» - будущее, «вместе» - вместе, «хотел бы» - мягкое желание: «Я хотел бы путешествовать с тобой». Планируем, желаем, приглашаем."
+    ],
+    "model": [
+     "Может быть, мы будем путешествовать вместе. Я хотел бы поехать с тобой.",
+     "Maybe we will travel together. I would like to go with you."
+    ]
+   }
+  }
+ }
+}

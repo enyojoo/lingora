@@ -1,9 +1,11 @@
-export type Mode = "ru" | "en" | "both";
+export type Mode = "ru" | "en";
+/** Interface language. Older profiles may still hold "both"; they are shown in English. */
+export const toMode = (value: unknown): Mode => (value === "ru" ? "ru" : "en");
 export type Translate = (en: string, ru: string) => string;
 export const translator =
   (mode: Mode): Translate =>
   (en, ru) =>
-    mode === "both" ? en + " / " + ru : mode === "en" ? en : ru;
+    mode === "en" ? en : ru;
 export const stages = [
   ["Warm-up", "Разминка"],
   ["Word cards", "Словарные карточки"],
@@ -29,7 +31,7 @@ export function readDemo(raw: string) {
         : 0,
     completed: data?.completed === true,
     started: data?.started === true,
-    mode: (["ru", "en", "both"].includes(data?.mode)
+    mode: (["ru", "en"].includes(data?.mode)
       ? data.mode
       : "ru") as Mode,
     theme: (["light", "dark", "auto"].includes(data?.theme)

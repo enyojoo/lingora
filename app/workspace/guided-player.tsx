@@ -9,6 +9,8 @@ import { followingUnit, guidedPath } from "../../lib/course-sequence";
 import { lessonSteps } from "../../lib/activities";
 import { translator, stages, type Mode, type Translate } from "../../lib/demo";
 import { lessonMove, lessonSnapshot } from "./guided-actions";
+import { Icon, type IconName } from "../icons";
+import { translit } from "../../lib/translit";
 
 function Task({
   round,
@@ -25,6 +27,8 @@ function Task({
   sameDevice: boolean;
   onDone: () => void;
 }) {
+  const lang = round.lang ?? "en";
+  const native = lang === "en" ? "ru" : "en";
   const [reveal, setReveal] = useState(false);
   const [choice, select] = useState<number | null>(null);
   const [tokens, setTokens] = useState<number[]>([]);
@@ -73,23 +77,37 @@ function Task({
       )}
       {round.audio && (
         <>
-          <AudioButton t={t} phrase={round.audio} />
+          <AudioButton t={t} phrase={round.audio} language={lang} />
           <details>
             <summary>{t("Transcript", "Текст записи")}</summary>
-            <p lang="en">{round.audio}</p>
+            <p lang={lang}>{round.audio}</p>
+            {lang === "ru" && (
+              <p className="translit">
+                {t("Reads like", "Читается как")}: {translit(round.audio)}
+              </p>
+            )}
           </details>
         </>
       )}
       {round.model && (
         <>
-          <p lang="ru">{round.model[1]}</p>
-          <button aria-expanded={reveal} onClick={() => setReveal(!reveal)}>
-            {t("English model", "Образец на английском")}
+          <p lang={native}>{round.model[1]}</p>
+          <button className="ghost" aria-expanded={reveal} onClick={() => setReveal(!reveal)}>
+            {lang === "ru"
+              ? t("Russian model", "Образец на русском")
+              : t("English model", "Образец на английском")}
           </button>
           {reveal && (
             <>
-              <p lang="en">{round.model[0]}</p>
-              <AudioButton t={t} phrase={round.model[0]} />
+              <p lang={lang} className={lang === "ru" ? "target-ru" : undefined}>
+                {round.model[0]}
+              </p>
+              {round.translit && (
+                <p className="translit">
+                  {t("Reads like", "Читается как")}: {round.translit}
+                </p>
+              )}
+              <AudioButton t={t} phrase={round.model[0]} language={lang} />
             </>
           )}
         </>
@@ -101,9 +119,13 @@ function Task({
       ) : (
         <>
           {round.choices && (
-            <div className="row">
+            <div className="choice-grid">
               {round.choices.map((answer, i) => (
                 <button
+                  className={
+                    "choice" +
+                    (choice === i ? (i === round.correct ? " right" : " wrong") : "")
+                  }
                   disabled={!active}
                   key={answer}
                   aria-pressed={choice === i}
@@ -116,11 +138,12 @@ function Task({
           )}
           {round.order && (
             <>
-              <div className="row">
+              <div className="choice-grid">
                 {wordOrder
                   .map((_, i) => wordOrder.length - 1 - i)
                   .map((i) => (
                     <button
+                      className="choice"
                       disabled={!active || tokens.includes(i)}
                       key={i}
                       onClick={() => setTokens([...tokens, i])}
@@ -129,7 +152,7 @@ function Task({
                     </button>
                   ))}
               </div>
-              <p aria-live="polite">{assembled}</p>
+              <p className="assembled" aria-live="polite">{assembled}</p>
               <button
                 disabled={!active || !tokens.length}
                 onClick={() => setTokens([])}
@@ -140,7 +163,8 @@ function Task({
           )}
           {(choice !== null ||
             (wordOrder.length > 0 && tokens.length === wordOrder.length)) && (
-            <p role="status">
+            <p className={"feedback " + (correct ? "good" : "try")} role="status">
+              <Icon name={correct ? "sparkles" : "idea"} size={18} />
               {correct
                 ? t("That fits.", "Верно.")
                 : t(
@@ -318,7 +342,8 @@ export function GuidedLesson({
 
   return (
     <>
-      <section className="panel">
+      <section className="together-bar" aria-label={t("Study together", "Заниматься вместе")}>
+        <Icon name="together" size={22} />
         {social === "alone" && (
           <button disabled={busy} onClick={() => move("invite")}>
             {teacher
@@ -393,16 +418,17 @@ export function GuidedLesson({
         </p>
       )}
       {teacher && !joined && (
-        <button onClick={() => inspect(preview === null ? 0 : null)}>
+        <button className="ghost" onClick={() => inspect(preview === null ? 0 : null)}>
           {preview === null
             ? t("Rehearse lesson privately", "Просмотреть ход урока")
             : t("Close rehearsal", "Закрыть просмотр")}
         </button>
       )}
       {!isPreview && (!s?.started || s.finished) ? (
-        <section className="panel">
+        <section className="stage-card finish">
           {s?.finished && (
             <>
+              <span className="big" aria-hidden="true"><Icon name="party" size={56} /></span>
               <h2>{t("Lesson complete", "Урок завершён")}</h2>
               <p>
                 {t("Practised", "Пройдено")} ·{" "}
@@ -419,15 +445,22 @@ export function GuidedLesson({
           )}
           {!teacher ? (
             <>
+              {!s?.finished && (
+                <span className="big" aria-hidden="true"><Icon name="book" size={56} /></span>
+              )}
               <p>{t("Choose your session length", "Выбери длительность занятия")}</p>
-              <div className="row">
+              <div className="length-pick">
                 {([30, 45] as const).map((n) => (
                   <button
                     key={n}
                     aria-pressed={minutes === n}
                     onClick={() => duration(n)}
                   >
-                    {n} {t("min", "мин")}
+                    {n}
+                    <small>
+                      {n === 30 ? t("quick", "коротко") : t("full", "полностью")} ·{" "}
+                      {t("min", "мин")}
+                    </small>
                   </button>
                 ))}
               </div>
@@ -452,17 +485,34 @@ export function GuidedLesson({
         </section>
       ) : (
         (!teacher || joined || isPreview) && (
-          <section className="panel">
-            <small>
-              {t("Round", "Раунд")} {(preview ?? index) + 1} / {route.length} ·{" "}
-              {s?.minutes ?? minutes} {t("min", "мин")}
-            </small>
-            <progress value={(preview ?? index) + 1} max={route.length} />
-            <h2>
-              {t(
-                ...(stages[lessonSteps.indexOf(round.stage)] as [string, string])
-              )}
-            </h2>
+          <section className="stage-card">
+            <div
+              className="stepper"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={route.length}
+              aria-valuenow={(preview ?? index) + 1}
+              aria-label={t("Lesson progress", "Прогресс урока")}
+            >
+              {route.map((r, i) => (
+                <i
+                  key={r.id}
+                  className={
+                    i < (preview ?? index) ? "done" : i === (preview ?? index) ? "now" : ""
+                  }
+                />
+              ))}
+            </div>
+            <div className="between">
+              <span className="stage-chip">
+                <Icon name={(["sun", "layers", "headphones", "puzzle", "drama", "together", "moon"] as IconName[])[lessonSteps.indexOf(round.stage)]} size={16} />{" "}
+                {t(...(stages[lessonSteps.indexOf(round.stage)] as [string, string]))}
+              </span>
+              <small>
+                {(preview ?? index) + 1} / {route.length} · {s?.minutes ?? minutes}{" "}
+                {t("min", "мин")}
+              </small>
+            </div>
             {(teacher || same || joined) && round.partner && (
               <p className="line">
                 {t("Partner’s turn", "Роль партнёра")} · {t(...round.partner)}
@@ -504,11 +554,11 @@ export function GuidedLesson({
               }
             />
             {isPreview ? (
-              <button onClick={() => inspect((preview! + 1) % route.length)}>
+              <button className="ghost" onClick={() => inspect((preview! + 1) % route.length)}>
                 {t("Preview next round", "Следующий раунд")}
               </button>
             ) : (
-              <button disabled={!allowed} onClick={() => move("skipped")}>
+              <button className="ghost" disabled={!allowed} onClick={() => move("skipped")}>
                 {t("Skip this round", "Пропустить раунд")}
               </button>
             )}

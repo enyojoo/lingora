@@ -130,7 +130,7 @@ test("invites, sync, role isolation, private reflection, all course routes and r
     await guide
       .getByText("Teaching guide and answers", { exact: true })
       .click();
-    await expect(guide.getByText("My ___ is … — name")).toBeVisible();
+    await expect(guide.getByText("My ___ is … - name")).toBeVisible();
     const direct = createClient(env.API_URL, env.PUBLISHABLE_KEY, quiet);
     await direct.auth.signInWithPassword({ email: teacher, password });
     expect(

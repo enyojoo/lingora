@@ -207,7 +207,7 @@ export const extraWords = [
     "next step",
     "следующий шаг",
     "My next step is a short course.",
-    "Мой следующий шаг — короткий курс.",
+    "Мой следующий шаг - короткий курс.",
   ],
   [
     "in other words",
@@ -249,11 +249,11 @@ export const extraWords = [
 export const weekGrammar = [
   [
     "Keep the subject I in I am. I’m means I am.",
-    "В I am сохраняй подлежащее I. I’m — краткая форма I am.",
+    "В I am сохраняй подлежащее I. I’m - краткая форма I am.",
   ],
   [
     "Use be for age and from for origin.",
-    "Для возраста нужен глагол be, а для происхождения — from.",
+    "Для возраста нужен глагол be, а для происхождения - from.",
   ],
   [
     "Use my and your before a noun. Let’s introduces a suggestion.",
@@ -261,7 +261,7 @@ export const weekGrammar = [
   ],
   [
     "Use like for preferences and don’t like for dislikes.",
-    "Для предпочтений используй like, а для отрицания — don’t like.",
+    "Для предпочтений используй like, а для отрицания - don’t like.",
   ],
   [
     "Place usually before the main verb.",
@@ -269,15 +269,15 @@ export const weekGrammar = [
   ],
   [
     "Use some with food and I’d like for a polite order.",
-    "Для количества продуктов используй some, для вежливого заказа — I’d like.",
+    "Для количества продуктов используй some, для вежливого заказа - I’d like.",
   ],
   [
     "There is introduces one thing. There are introduces several.",
-    "There is вводит один предмет, there are — несколько.",
+    "There is вводит один предмет, there are - несколько.",
   ],
   [
     "Use at for clock times and on for days.",
-    "Перед временем ставь at, перед днями недели — on.",
+    "Перед временем ставь at, перед днями недели - on.",
   ],
   [
     "After feel, use an adjective to describe a state.",
@@ -317,15 +317,15 @@ export const weekGrammar = [
   ],
   [
     "Use was for I or one person and were for several people.",
-    "Говоря о прошлом, используй was с I и единственным числом, were — с множественным.",
+    "Говоря о прошлом, используй was с I и единственным числом, were - с множественным.",
   ],
   [
     "Use both for similarities and but to introduce a difference.",
-    "Для сходства используй both, а для отличия — but.",
+    "Для сходства используй both, а для отличия - but.",
   ],
   [
     "Going to expresses a plan. Maybe with will suggests a possibility.",
-    "Going to выражает план, а maybe вместе с will — возможность.",
+    "Going to выражает план, а maybe вместе с will - возможность.",
   ],
   [
     "Compare with -er or more. Give a reason with because.",
@@ -380,9 +380,9 @@ export const starterRu: Record<string, string> = {
   "Let’s watch a movie.": "Давай посмотрим фильм.",
   "Let’s sing together.": "Давай споём вместе.",
   "Let’s dance.": "Давай потанцуем.",
-  "My favorite food is …": "Моя любимая еда — …",
-  "My favorite color is …": "Мой любимый цвет — …",
-  "My favorite song is …": "Моя любимая песня — …",
+  "My favorite food is …": "Моя любимая еда - …",
+  "My favorite color is …": "Мой любимый цвет - …",
+  "My favorite song is …": "Моя любимая песня - …",
   "I prefer …": "Я предпочитаю …",
   "I like …": "Мне нравится …",
   "I prefer to …": "Я предпочитаю …",

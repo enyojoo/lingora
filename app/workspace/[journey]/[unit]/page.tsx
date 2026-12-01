@@ -1,21 +1,27 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { course, unitContent } from "../../../../lib/course";
+import { russianAnswers } from "../../../../lib/ru-course";
+import { russianLayer } from "../../../../lib/guided-ru";
 import { journeyContext } from "../../../../lib/db/server";
-import { translator, type Mode } from "../../../../lib/demo";
+import { translator, toMode } from "../../../../lib/demo";
 import { lessonSteps, reviewSteps } from "../../../../lib/activities";
+import { Icon } from "../../../icons";
 import { Player } from "../../player";
 export default async function Page({
-  params,
   searchParams,
+  params,
 }: {
   searchParams: Promise<{ activity?: string }>;
   params: Promise<{ journey: string; unit: string }>;
 }) {
   const { journey, unit } = await params;
   const ctx = await journeyContext(journey);
-  const content = unitContent(unit);
-  if (!content || !ctx) notFound();
+  if (!ctx) notFound();
+  const content = unitContent(unit, ctx.reversed);
+  // Lessons belong to one direction; monthly reviews exist in both.
+  if (!content || (!unit.startsWith("review-") && unit.startsWith("en-ru-") !== ctx.reversed))
+    notFound();
   const { db, user, teacher } = ctx;
   const [profile, saved, note] = await Promise.all([
     db.from("profiles").select("mode").eq("id", user.id).single(),
@@ -35,7 +41,7 @@ export default async function Page({
   ]);
   if (profile.error || saved.error || note.error)
     throw Error("Could not open lesson");
-  const mode = profile.data.mode as Mode,
+  const mode = toMode(profile.data.mode),
     t = translator(mode);
   const requested = (await searchParams).activity;
   const entry =
@@ -44,10 +50,12 @@ export default async function Page({
     lessonSteps.some((s) => s === requested)
       ? requested
       : null;
-  const guide = teacher ? course.lessons.find((l) => l.id === unit) : null;
+  const guide = teacher && !ctx.reversed ? course.lessons.find((l) => l.id === unit) : null;
+  const layer = teacher && ctx.reversed ? russianLayer[unit] : null;
+  const answers = layer ? russianAnswers(unit) : [];
   return (
     <main className="reader">
-      <Link href="/workspace">← {t("Course map", "Карта курса")}</Link>
+      <Link className="back" href="/workspace"><Icon name="back" size={18} /> {t("Course map", "Карта курса")}</Link>
       <p className="kicker">
         {teacher
           ? t(
@@ -58,7 +66,11 @@ export default async function Page({
       </p>
       <h1>{t(...content.title)}</h1>
       <p>{t(content.goal[0], content.goal[1])}</p>
-      {content.kind==="lesson"&&<Link href={"/workspace/"+journey+"/"+unit+"/guided"}>{t("Guided lesson","Пошаговый урок")} →</Link>}
+      {content.kind === "lesson" && (
+        <Link className="btn primary" href={"/workspace/" + journey + "/" + unit + "/guided"}>
+          {t("Guided lesson", "Пошаговый урок")} →
+        </Link>
+      )}
       {guide && (
         <details className="panel">
           <summary>
@@ -70,7 +82,23 @@ export default async function Page({
           <ul>
             {guide.exercise.map(([question, answer]) => (
               <li key={question}>
-                {question} — {answer}
+                {question} · {answer}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {layer && content.kind === "lesson" && (
+        <details className="panel">
+          <summary>
+            {t("Teaching guide and answers", "Руководство и ответы")}
+          </summary>
+          <p lang="ru">{layer.sound.task[1]}</p>
+          <p lang="ru">{layer.grammar.task[1]}</p>
+          <ul>
+            {content.questions.map(([question], i) => (
+              <li key={question}>
+                {question} · {answers[i]}
               </li>
             ))}
           </ul>
@@ -84,6 +112,7 @@ export default async function Page({
         content={content}
         teacher={teacher}
         mode={mode}
+        reversed={ctx.reversed}
         initial={
           (saved.data && {
             ...saved.data,

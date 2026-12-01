@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "lessons": {
+  "en-ru-061": {
+   "title": ["Simple opinions", "Простые мнения"],
+   "goal": ["Say what you think about something in Russian and ask what your partner thinks.", "Сказать по-русски, что ты думаешь о чём-то, и спросить мнение собеседника."],
+   "sound": {
+    "task": ["In «интересно» only the stressed syllable «рес» is clear. The first «е» is weak and sounds like a short “ee”, so the word is een-tee-RYES-na.", "В слове «интересно» ясно слышен только ударный слог «рес»; первое «е» слабое, почти «и»: [инт'и́р'эсна]."],
+    "model": ["Это интересно!", "That’s interesting!"],
+    "tr": "EH-ta een-tee-RYES-na"
+   },
+   "grammar": {
+    "task": ["To give an opinion say «Я думаю, что …» or just «Думаю, …». In Russian there is always a comma before «что», and «я» can be dropped because the verb ending already shows who is speaking.", "Чтобы высказать мнение, говорят «Я думаю, что …» или просто «Думаю, …». Перед «что» всегда ставится запятая, а «я» можно опустить: окончание глагола уже показывает, кто говорит."],
+    "model": ["Я думаю, что это полезно.", "I think that this is useful."]
+   },
+   "game": ["Choose a song, film or activity and give your opinion in Russian.", "Выберите песню, фильм или занятие и выскажите мнение по-русски."]
+  },
+  "en-ru-062": {
+   "title": ["Comparing choices", "Сравниваем варианты"],
+   "goal": ["Compare two things and say which one is better, easier or cheaper in Russian.", "Сравнить две вещи и сказать по-русски, какая лучше, легче или дешевле."],
+   "sound": {
+    "task": ["In «легче» the letter «г» is not pronounced “g” but like a breathy «х»: LYEKH-chee. Russians say «г» this way in only a few words, and «легче» is one of them.", "В слове «легче» буква «г» читается как «х»: [л'э́хч'и]. Таких слов немного, и «легче» - одно из них."],
+    "model": ["Сегодня легче.", "Today it’s easier."],
+    "tr": "see-VOD-nya LYEKH-chee"
+   },
+   "grammar": {
+    "task": ["Make a comparison with the ending «-ее»: «интересный» becomes «интереснее». A few common ones are irregular and worth learning as they are: «лучше» (better), «дешевле» (cheaper). Use «чем» for “than”.", "Сравнение часто образуется с помощью «-ее»: «интереснее». Некоторые частые формы особые: «лучше», «дешевле». Для «than» используется «чем»."],
+    "model": ["Этот вариант дешевле, чем тот.", "This option is cheaper than that one."]
+   },
+   "game": ["Compare two imaginary holiday plans and explain your choice in Russian.", "Сравните два воображаемых плана отпуска и объясните выбор по-русски."]
+  },
+  "en-ru-063": {
+   "title": ["Agreeing and disagreeing", "Согласие и несогласие"],
+   "goal": ["Agree or politely disagree with your partner in Russian without any pressure.", "Согласиться или мягко не согласиться с собеседником по-русски, без давления."],
+   "sound": {
+    "task": ["The letter «ч» is always soft, so the sound before it is clipped: «иначе» is ee-NA-chye, with the stress on «на». Keep the «ч» crisp like “ch” in “cheese”, but a little softer.", "Буква «ч» всегда мягкая. В слове «иначе» ударение падает на «на»: [ин'а́ч'и]."],
+    "model": ["Я думаю иначе.", "I think differently."],
+    "tr": "ya DOO-ma-yu ee-NA-chye"
+   },
+   "grammar": {
+    "task": ["«Но» means “but” and always has a comma before it. Soften a disagreement by first agreeing: «Хорошая идея, но …». Say «Я с тобой согласен / согласна» to agree.", "«Но» значит «but»; перед ним всегда запятая. Чтобы смягчить несогласие, сначала согласитесь: «Хорошая идея, но …». Согласие: «Я с тобой согласен / согласна»."],
+    "model": ["Хорошая идея, но я думаю иначе.", "It’s a good idea, but I think differently."]
+   },
+   "game": ["Discuss a low-stakes choice like city or beach in Russian and respect different answers.", "Обсудите простой выбор, например город или пляж, по-русски, уважая разные ответы."]
+  },
+  "en-ru-064": {
+   "title": ["My studies", "Моя учёба"],
+   "goal": ["Tell your partner what you study and what you are preparing for in Russian.", "Рассказать по-русски, что ты изучаешь и к чему готовишься."],
+   "sound": {
+    "task": ["In «экзамен» the «кз» is said as «гз» because the voiced «з» makes the «к» voiced too: eg-ZA-myen. The stress is on «за».", "В слове «экзамен» «к» перед звонким «з» звучит как «г»: [иГза́м'ин]. Ударение на «за»."],
+    "model": ["Завтра у меня экзамен.", "I have an exam tomorrow."],
+    "tr": "ZAF-tra oo mee-NYA eg-ZA-myen"
+   },
+   "grammar": {
+    "task": ["The word after «к» (“toward”) takes a special ending. «Я готовлюсь к экзамену»: «экзамен» becomes «экзамену» (-у). You do not need the whole table: learn «к экзамену», «к встрече», «к уроку» as ready phrases.", "Слово после «к» ставится в дательном падеже: «экзамен» → «к экзамену». Таблицу учить не нужно: запомните готовые фразы «к экзамену», «к встрече», «к уроку»."],
+    "model": ["Я готовлюсь к экзамену.", "I’m preparing for the exam."]
+   }
+  },
+  "en-ru-065": {
+   "title": ["What I do", "Чем я занимаюсь"],
+   "goal": ["Say what you do for work and talk about your team in Russian.", "Сказать по-русски, кем ты работаешь, и рассказать о своей команде."],
+   "sound": {
+    "task": ["In «встреча» the «в» sits before a voiceless «с» and turns into «ф»: FSTRYE-cha. Russians write «в» but say «ф» here, and the «ч» stays soft.", "В слове «встреча» «в» перед глухим «с» читается как «ф»: [фстр'э́ч'а]."],
+    "model": ["У меня встреча.", "I have a meeting."],
+    "tr": "oo mee-NYA FSTRYE-cha"
+   },
+   "grammar": {
+    "task": ["To say what you work as, use the ending «-ом / -ем» after «работаю»: «Я работаю инженером». The job word changes its ending. «В команде» (-е) is a separate pattern, after «в».", "Профессия после «работаю» ставится в творительном падеже: «Я работаю инженером». «В команде» - другой случай (предложный падеж после «в»)."],
+    "model": ["Алекс работает инженером в команде.", "Alex works as an engineer in a team."]
+   },
+   "game": ["Pretend to interview each other about work or a hobby in Russian.", "Возьмите друг у друга интервью о работе или увлечении по-русски."]
+  },
+  "en-ru-066": {
+   "title": ["My next step", "Мой следующий шаг"],
+   "goal": ["Name one thing you want to improve and say what you are proud of in Russian.", "Назвать по-русски, что ты хочешь улучшить, и сказать, чем ты гордишься."],
+   "sound": {
+    "task": ["The soft sign «ь» in «улучшить» makes the last «т» soft and the stress lands on the last syllable: oo-looch-SHEET. Russian infinitives often end in «-ть», so this little “soft t” is a handy sound to get used to.", "Мягкий знак в конце «улучшить» смягчает «т»; ударение на последнем слоге: [улу́чш'ит']. Много инфинитивов оканчивается на «-ть»."],
+    "model": ["Я хочу улучшить свой русский.", "I want to improve my Russian."],
+    "tr": "ya kha-CHOO oo-looch-SHEET svoy ROOS-kee"
+   },
+   "grammar": {
+    "task": ["«Больше» (“more”) is followed by a word in a special form with no «of»: «больше практики», «больше времени». You can use «Мне нужно больше практики» for “I need more practice”.", "После «больше» слово стоит в родительном падеже: «больше практики», «больше времени». Фраза «Мне нужно больше практики» очень полезна."],
+    "model": ["Мне нужно больше практики.", "I need more practice."]
+   },
+   "game": ["Make a tiny achievable goal and celebrate one thing you have learned in Russian.", "Поставьте маленькую достижимую цель и отметьте один успех в русском."]
+  },
+  "en-ru-067": {
+   "title": ["Clarifying meaning", "Уточняем смысл"],
+   "goal": ["Ask what a word or sentence means and ask for an example in Russian.", "Спросить по-русски, что значит слово или фраза, и попросить привести пример."],
+   "sound": {
+    "task": ["A preposition joins the next word into one sound group: «в виду» is said as one word, with a long «в» sound: vvee-DOO. The stress is on «ду», and you hear almost no pause between the words.", "Предлог сливается со следующим словом: «в виду» произносится как одно слово, [ввиду́], с долгим «в»."],
+    "model": ["Что ты имеешь в виду?", "What do you mean?"],
+    "tr": "shto ty ee-MYE-yesh vvee-DOO"
+   },
+   "grammar": {
+    "task": ["«Можешь» plus an infinitive is a friendly request. «Можешь повторить?» means “Could you repeat?”. With strangers or to be formal use «Можете» or «Повторите, пожалуйста».", "«Можешь» + инфинитив - это дружеская просьба: «Можешь повторить?». С незнакомыми и вежливо: «Можете повторить?» или «Повторите, пожалуйста»."],
+    "model": ["Можешь привести пример?", "Can you give an example?"]
+   },
+   "game": ["Describe an object without naming it in Russian and ask clarifying questions.", "Опишите предмет, не называя его, по-русски и задавайте уточняющие вопросы."]
+  },
+  "en-ru-068": {
+   "title": ["When we misunderstand", "Когда мы не поняли друг друга"],
+   "goal": ["Say sorry, explain what happened and calm things down in Russian.", "Извиниться, объяснить, что произошло, и успокоить ситуацию по-русски."],
+   "sound": {
+    "task": ["A double consonant in Russian is held a little longer. In «расстроена» the «сс» is one long “s”, so say ras-STRO-ye-na with a short pause on the sound. A soft, sympathetic tone matters more than perfect length.", "Двойная согласная произносится дольше: в «расстроена» долгий звук [с:]: [раст:ро́ина]."],
+    "model": ["Она расстроена.", "She is upset."],
+    "tr": "a-NA ras-STRO-ye-na"
+   },
+   "grammar": {
+    "task": ["The past tense ends in «-л» for «он», «-ла» for «она» and «-ли» for «мы / они». A man says «я не понял», a woman «я не поняла». «Не» comes right before the verb.", "В прошедшем времени окончание зависит от субъекта: он «понял», она «поняла», мы «поняли». «Не» стоит перед глаголом."],
+    "model": ["Извини, я тебя не понял / поняла.", "Sorry, I didn’t understand you."]
+   },
+   "game": ["Role-play a fictional mix-up about a meeting time in Russian, then resolve it.", "Разыграйте вымышленное недопонимание о времени встречи по-русски и разрешите его."]
+  },
+  "en-ru-069": {
+   "title": ["Finding a solution", "Ищем решение"],
+   "goal": ["Suggest a solution and check that your partner is happy with it in Russian.", "Предложить по-русски решение и спросить, подходит ли оно собеседнику."],
+   "sound": {
+    "task": ["The letter «ш» is always hard, so «е» after it sounds like “eh”: «решение» is ree-SHE-nee-ye. Do not say “shye”, and keep the stress on «ше».", "«Ш» всегда твёрдая, поэтому «е» после неё звучит как «э»: «решение» - [р'иш'э́н'ийэ]. Ударение на «ше»."],
+    "model": ["Это хорошее решение.", "That’s a good solution."],
+    "tr": "EH-ta kha-RO-shee-ye ree-SHE-nee-ye"
+   },
+   "grammar": {
+    "task": ["To suggest something say «Предлагаю» plus an infinitive: «Предлагаю попробовать». The verb ending shows that “I” suggest, so you need no «я». A softer version is «Давай попробуем», which you already know.", "Чтобы предложить, скажите «Предлагаю» + инфинитив: «Предлагаю попробовать». «Я» не нужно: окончание глагола уже его содержит. Мягче: «Давай попробуем»."],
+    "model": ["Предлагаю попробовать по-другому.", "I suggest trying it another way."]
+   },
+   "game": ["Solve a fictional problem together in Russian, such as a cancelled movie night.", "Решите вместе по-русски вымышленную проблему, например отменённый киновечер."]
+  },
+  "en-ru-070": {
+   "title": ["Morning to evening", "С утра до вечера"],
+   "goal": ["Describe a whole day in Russian, using sequence words like «сначала» and «потом».", "Рассказать по-русски о целом дне, используя слова «сначала» и «потом»."],
+   "sound": {
+    "task": ["The «зж» in «позже» sounds like one long «ж»: POZH-zhe. It is a double sound again, so give it a slight hold. «Ж» is always hard, so the final «е» sounds like “eh”.", "Сочетание «зж» в слове «позже» читается как долгое [ж:]: [по́ж:э]. «Ж» твёрдая, поэтому «е» звучит как «э»."],
+    "model": ["Позже я буду готов / готова.", "Later I’ll be ready."],
+    "tr": "POZH-zhe ya BOO-doo ga-TOF / ga-TO-va"
+   },
+   "grammar": {
+    "task": ["Tell your day in order with «сначала» (first), «потом» (then) and «позже» (later). The present tense carries the plan: «Сначала я завтракаю, потом работаю, а позже ужинаю».", "Расскажите день по порядку: «сначала», «потом», «позже». Глаголы можно использовать в настоящем времени: «Сначала я завтракаю, потом работаю, а позже ужинаю»."],
+    "model": ["Сначала я завтракаю, потом работаю, а позже ужинаю.", "First I have breakfast, then I work, and later I have dinner."]
+   },
+   "game": ["Try short Russian-only moments at breakfast and later in the day.", "Попробуйте короткие разговоры только по-русски за завтраком и позже."]
+  },
+  "en-ru-071": {
+   "title": ["Our conversation marathon", "Наш марафон разговоров"],
+   "goal": ["Keep a longer conversation going in Russian with questions, answers and short stories.", "Поддерживать по-русски более длинный разговор: вопросы, ответы и короткие истории."],
+   "sound": {
+    "task": ["In a yes/no question the voice rises on the key word, not at the end: «Тебе понравилось?» goes up on «нра». Questions with «что» or «как» start high and fall.", "В вопросе без вопросительного слова интонация поднимается на ключевом слове: «Тебе понравилось?». В вопросах с «что» и «как» голос падает."],
+    "model": ["Тебе понравилось?", "Did you like it?"],
+    "tr": "tee-BYE pa-NRA-vee-las"
+   },
+   "grammar": {
+    "task": ["To ask about a topic use «о» plus a special ending. «Расскажи мне о своём дне» means “Tell me about your day”; «день» changes to «дне». Learn it as a handy phrase for starting a story.", "Тема после «о» ставится в предложном падеже: «о своём дне», «о фильме». Выучите «Расскажи мне о …» как готовую фразу."],
+    "model": ["Расскажи мне о своём дне.", "Tell me about your day."]
+   },
+   "game": ["Draw prompts from earlier months and talk for two minutes per familiar topic in Russian, using hints.", "Вытягивайте карточки прошлых месяцев и говорите по-русски по две минуты на знакомую тему с подсказками."]
+  },
+  "en-ru-072": {
+   "title": ["Celebrate our journey", "Празднуем наш путь"],
+   "goal": ["Celebrate your progress in Russian and say what you want to learn next.", "Отметить свой прогресс по-русски и сказать, чему ты хочешь научиться дальше."],
+   "sound": {
+    "task": ["In loanwords like «прогресс» the «е» is hard, like “eh”, not “ye”, and the «сс» is held a little longer: pra-GRES. Notice how much your ear has already learned over these months, and enjoy it.", "В заимствованных словах, как «прогресс», «е» твёрдое [э], а «сс» долгое: [прагрэ́с:]."],
+    "model": ["Я горжусь своим прогрессом.", "I’m proud of my progress."],
+    "tr": "ya gar-ZHOOS sva-EEM pra-GRES-sam"
+   },
+   "grammar": {
+    "task": ["«Гордиться» (to be proud of) uses the ending «-ом / -ой», the same pattern as in «работаю инженером»: «горжусь прогрессом», «горжусь тобой». It is a lovely sentence to say to each other today.", "После «гордиться» слово стоит в творительном падеже, как в «работаю инженером»: «горжусь прогрессом», «горжусь тобой». Отличная фраза для праздника."],
+    "model": ["Я горжусь тобой! Давай продолжим вместе.", "I’m proud of you! Let’s continue together."]
+   },
+   "game": ["Have a celebration date, revisit your first introduction in Russian and choose your next learning goal.", "Устройте праздничное свидание, повторите первое представление по-русски и выберите следующую цель."]
+  }
+ }
+}

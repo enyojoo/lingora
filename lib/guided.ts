@@ -19,6 +19,10 @@ export type Round = {
   order?: string[];
   menuCaption?: Pair;
   soloCue?: Pair;
+  /** Language being learned in this round. Defaults to English. */
+  lang?: "en" | "ru";
+  /** Letter-by-letter reading aid for Cyrillic models. */
+  translit?: string;
 };
 export type LessonState = {
   revision: number;

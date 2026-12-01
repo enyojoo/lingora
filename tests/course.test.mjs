@@ -40,7 +40,7 @@ test("session recovery validates activity, settings and completion", () => {
     readDemo('{"stage":99,"mode":"invalid","completed":"yes"}')
   );
   assert.equal(readDemo('{"stage":2,"completed":true}').stage, 2);
-  assert.equal(translator("both")("Hello", "Привет"), "Hello / Привет");
+  assert.equal(translator("en")("Hello", "Привет"), "Hello");
 });
 
 test("all learner activities have bilingual practice material and stable source mappings", async () => {
