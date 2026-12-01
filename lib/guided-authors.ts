@@ -1,15 +1,8 @@
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
+// A normal JSON import, like every other data file: the bundler packs it into the build. Reading it from
+// disk at startup worked locally but the file was missing from the Vercel function, so the lesson page returned 500.
+import raw from "../data/guided-authors.v1.json" with { type: "json" };
 import type { Pair, Round } from "./guided.ts";
-
-const raw = JSON.parse(
-  readFileSync(
-    join(dirname(fileURLToPath(import.meta.url)), "../data/guided-authors.v1.json"),
-    "utf8"
-  )
-);
 
 const en = z.string().regex(/[A-Za-z]/);
 const ru = z.string().regex(/[А-Яа-яЁё]/);
