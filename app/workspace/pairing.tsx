@@ -1,15 +1,17 @@
 "use client";
-import { useState, useTransition } from "react";
+import { startTransition, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { translator, type Mode } from "../../lib/demo";
 import { Icon } from "../icons";
 import { cancelInvite, chooseRole, invitePartner, removePartner, setNativeLanguage } from "./actions";
+import { Swap } from "../swap-label";
+import { useInstant } from "./instant";
 
 export function NativeChooser({ mode }: { mode: Mode }) {
   const t = translator(mode);
   const router = useRouter();
-  const [pending, start] = useTransition();
   const [failed, setFailed] = useState(false);
+  const [picked, setPicked] = useState<"en" | "ru" | null>(null);
   return (
     <section className="panel">
       <h2>{t("Which language do you speak first?", "На каком языке вы говорите с детства?")}</h2>
@@ -23,25 +25,26 @@ export function NativeChooser({ mode }: { mode: Mode }) {
         {(["en", "ru"] as const).map((lang) => (
           <button
             key={lang}
-            className="primary"
-            disabled={pending}
-            onClick={() =>
-              start(async () => {
-                setFailed(false);
-                try {
-                  await setNativeLanguage(lang);
-                  router.refresh();
-                } catch {
-                  setFailed(true);
-                }
-              })
-            }
+            className={picked === lang ? "primary" : picked ? "" : "primary"}
+            aria-pressed={picked === lang}
+            onClick={async () => {
+              if (picked === lang) return;
+              // Marked at once; saved in the background.
+              setFailed(false);
+              setPicked(lang);
+              try {
+                await setNativeLanguage(lang);
+                startTransition(() => router.refresh());
+              } catch {
+                setPicked(null);
+                setFailed(true);
+              }
+            }}
           >
-            {pending ? t("Saving…", "Сохраняем…") : lang === "en" ? "English" : "Русский"}
+            {lang === "en" ? "English" : "Русский"}
           </button>
         ))}
       </div>
-      {pending && <p role="status">{t("Saving…", "Сохраняем…")}</p>}
       {failed && <p role="alert">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>}
     </section>
   );
@@ -161,7 +164,7 @@ export function PartnerInvite({
                 }
               }}
             >
-              {copied ? t("Copied", "Скопировано") : t("Copy", "Копировать")}
+              <Swap on={copied} idle={t("Copy", "Копировать")} active={t("Copied", "Скопировано")} />
             </button>
           </div>
         </div>
@@ -182,22 +185,25 @@ export function RoleChooser({
 }) {
   const t = translator(mode);
   const router = useRouter();
-  const [busy, start] = useTransition();
   const [failed, setFailed] = useState(false);
-  const pick = (role: "teach" | "learn") =>
-    start(async () => {
-      setFailed(false);
-      try {
-        await chooseRole(role);
-        router.refresh();
-      } catch {
-        setFailed(true);
-      }
-    });
+  const shown = useInstant(current ?? null);
+  const pick = async (role: "teach" | "learn") => {
+    if (shown.value === role) return;
+    setFailed(false);
+    shown.choose(role);
+    try {
+      await chooseRole(role);
+    } catch {
+      shown.revert();
+      setFailed(true);
+      return;
+    }
+    startTransition(() => router.refresh());
+  };
   return (
     <section className="panel" aria-labelledby="choose-role">
       <p className="kicker">{partnerName || t("Your partner", "Ваш партнёр")} · {t("paired", "в паре")}</p>
-      <h2 id="choose-role">{current ? t("Your role right now", "Ваша роль сейчас") : t("Who teaches right now?", "Кто сейчас преподаёт?")}</h2>
+      <h2 id="choose-role">{shown.value ? t("Your role right now", "Ваша роль сейчас") : t("Who teaches right now?", "Кто сейчас преподаёт?")}</h2>
       <p>
         {t(
           "One of you teaches, the other learns. Pick your role and your partner automatically gets the other one. You can swap any time from the profile menu, and each direction keeps its own progress.",
@@ -205,12 +211,12 @@ export function RoleChooser({
         )}
       </p>
       <div className="choose-role">
-        <button className="role-card" aria-pressed={current === "teach"} disabled={busy} onClick={() => pick("teach")}>
+        <button className="role-card" aria-pressed={shown.value === "teach"} onClick={() => void pick("teach")}>
           <Icon name="teach" size={28} />
           <strong>{t("I’ll teach", "Я преподаю")}</strong>
           <span>{t("Guide lessons, set tasks, give feedback.", "Веду уроки, даю задания, комментирую.")}</span>
         </button>
-        <button className="role-card" aria-pressed={current === "learn"} disabled={busy} onClick={() => pick("learn")}>
+        <button className="role-card" aria-pressed={shown.value === "learn"} onClick={() => void pick("learn")}>
           <Icon name="book" size={28} />
           <strong>{t("I’ll learn", "Я учусь")}</strong>
           <span>{t("Follow the course, practise, save my progress.", "Прохожу курс, практикуюсь, сохраняю прогресс.")}</span>
@@ -291,7 +297,7 @@ export function RemovePartner({
                   }
                 })
               }
-            >
+             aria-busy={busy}>
               {t("Yes, remove partner", "Да, удалить партнёра")}
             </button>
             <button disabled={busy} onClick={() => { setOpen(false); setTyped(""); }}>

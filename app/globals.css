@@ -798,23 +798,72 @@ audio {
   padding: 10px;
   border-radius: 16px;
 }
-.tile-grid {
+.match-board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin: 1rem 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--rows, 4), 1fr);
+  gap: 10px 12px;
+  margin: 1rem 0 0.4rem;
 }
-.tile-grid button {
-  min-height: 4.2rem;
-  overflow-wrap: anywhere;
-  font-size: 1.05rem;
+.match-head {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.tile-grid button:disabled {
-  opacity: 0.85;
+.match-board button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  padding: 8px 12px;
+  overflow-wrap: break-word;
+  hyphens: none;
+  text-wrap: balance;
+  line-height: 1.2;
+  font-size: clamp(1rem, 4.3vw, 1.2rem);
+  box-shadow: 0 3px 0 var(--line);
 }
-@media (max-width: 540px) {
-  .tile-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.match-board button svg {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+}
+.match-board button.on {
+  border-color: var(--green);
+  background: var(--sage);
+  color: var(--green-deep);
+}
+.match-board button.wrong {
+  border-color: var(--rose);
+  background: var(--pink);
+  color: var(--rose-deep);
+  animation: match-shake 0.4s ease;
+}
+.match-board button.done {
+  border-color: var(--green);
+  background: var(--sage);
+  color: var(--green-deep);
+  opacity: 0.75;
+  box-shadow: none;
+}
+.match-status {
+  margin: 0.6rem 0;
+}
+@keyframes match-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .match-board button.wrong {
+    animation: none;
   }
 }
 .passturn {
@@ -2884,6 +2933,9 @@ label.check {
   background: #37b36b;
   border: 2px solid var(--surface);
 }
+.online-dot.off {
+  background: #9aa5a0;
+}
 .online-dot.inline {
   position: static;
   display: inline-block;
@@ -3078,7 +3130,9 @@ label.check {
   display: grid;
   gap: 10px;
   justify-items: start;
-  min-height: 56px;
+  /* room for the answer feedback and the Next button, so nothing below moves when they appear */
+  min-height: 140px;
+  align-content: start;
 }
 .quiz-foot .feedback {
   margin: 0;
@@ -4114,4 +4168,299 @@ video {
   color: inherit;
   font-size: 20px;
   line-height: 1;
+}
+
+/* Password field */
+.password-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.password-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.password-label label {
+  display: block;
+  margin: 0;
+  font-weight: 700;
+}
+.password-forgot {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.password-box {
+  position: relative;
+}
+.settings .password-box input {
+  padding-right: 54px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.password-toggle:hover:not(:disabled) {
+  color: var(--green-deep);
+  background: var(--sage);
+}
+.password-toggle[aria-pressed="true"] {
+  color: var(--green-deep);
+}
+.password-caps {
+  color: var(--gold-ink);
+  background: var(--gold-soft);
+  align-self: start;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.password-hint {
+  display: grid;
+  gap: 6px;
+}
+.password-hint small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.password-hint small.ok {
+  color: var(--green-deep);
+}
+.password-meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.password-meter i {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background 0.2s ease;
+}
+.password-meter[data-level="1"] i:nth-child(1) {
+  background: var(--rose);
+}
+.password-meter[data-level="2"] i:nth-child(-n + 2) {
+  background: var(--gold);
+}
+.password-meter[data-level="3"] i {
+  background: var(--green);
+}
+.auth-error {
+  display: flex;
+  width: 100%;
+  margin: 14px 0 0;
+}
+
+/* Buttons whose label changes with state keep one size and one position */
+.swap {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+}
+.swap > span {
+  grid-area: 1 / 1;
+}
+.swap > .swap-off {
+  visibility: hidden;
+}
+
+/* Status lines under a button keep their line, so showing a message never moves what follows */
+p[role="status"] {
+  min-height: 1.5em;
+}
+
+/* ───────────── Native-app feel on phones and tablets ───────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+}
+/* No double-tap delay or accidental zoom on controls, and no text-selection or callout flashes when pressing them */
+button,
+a,
+summary,
+select,
+label,
+.tabbar,
+.select-trigger,
+[role="button"],
+[role="radio"] {
+  touch-action: manipulation;
+}
+button,
+.btn,
+.tabbar a,
+header a.brand,
+summary,
+.select-trigger,
+.pill,
+.chip {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Fields never trigger the iOS focus zoom: 16px or larger, always */
+input,
+select,
+textarea,
+.select-trigger {
+  font-size: max(16px, 1em);
+}
+/* Installed to the home screen: no pull-to-refresh or rubber-band over the app chrome */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+/* Respect the notch, status bar, home indicator and rounded corners */
+header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-inline: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+@media (max-width: 780px) {
+  main {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  .tabbar {
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .tabbar a {
+    min-height: 56px;
+  }
+}
+/* Pressed feedback you can feel: controls dip slightly under the finger */
+@media (hover: none) {
+  button:active:not(:disabled),
+  .btn:active,
+  .tabbar a:active,
+  summary:active,
+  .select-trigger:active {
+    transform: scale(0.97);
+    transition: transform 0.06s ease;
+  }
+  /* Touch has no hover: do not leave hover colours stuck after a tap */
+  .tabbar a:hover:not([aria-current="page"]) {
+    background: transparent;
+  }
+  a:hover {
+    text-decoration: none;
+  }
+}
+/* Mobile type scale: calmer headings and larger, easier-to-tap controls */
+@media (max-width: 520px) {
+  h1 {
+    font-size: clamp(27px, 7.4vw, 34px);
+    margin-top: 4px;
+  }
+  h2 {
+    font-size: clamp(22px, 5.8vw, 26px);
+  }
+  h3 {
+    font-size: clamp(18px, 4.8vw, 21px);
+  }
+  .intro,
+  .hero-intro {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  small,
+  .hint {
+    font-size: 13.5px;
+  }
+  .panel {
+    padding: 18px 16px;
+  }
+  .password-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Small links get a full-size touch area without changing how they look */
+.brand {
+  min-height: 44px;
+}
+.password-forgot {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  padding-inline: 4px;
+}
+.book small {
+  font-size: 12px;
+}
+@media (pointer: coarse) {
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ───────────── Button progress spinner ─────────────
+ * Any button marked aria-busy="true" shows a spinner in place of its label and icon. The label stays in
+ * the layout (just invisible), so the button never changes size or position while it works. */
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+button[aria-busy="true"] {
+  --spin: var(--ink);
+  position: relative;
+  color: transparent !important;
+  cursor: progress;
+}
+button[aria-busy="true"]:disabled {
+  opacity: 1;
+}
+button.primary[aria-busy="true"],
+button[aria-busy="true"].primary {
+  --spin: var(--btn-ink);
+}
+button[aria-busy="true"] * {
+  color: transparent !important;
+}
+button[aria-busy="true"] svg {
+  opacity: 0;
+}
+button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--spin) 28%, transparent);
+  border-top-color: var(--spin);
+  animation: btn-spin 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  button[aria-busy="true"]::after {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
 }

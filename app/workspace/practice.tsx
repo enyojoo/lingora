@@ -104,7 +104,7 @@ function Blanks({
         />
       </label>
       <div className="row">
-        <button disabled={busy}>{t("Check", "Проверить")}</button>
+        <button disabled={busy} aria-busy={busy}>{t("Check", "Проверить")}</button>
         <button
           type="button"
           disabled={busy}

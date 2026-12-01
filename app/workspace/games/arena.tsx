@@ -6,6 +6,7 @@ import { Icon } from "../../icons";
 import { Select } from "../../select";
 import { speak, stopSpeaking } from "../../../lib/speech";
 import type { Pair, Triple } from "../../activities";
+import { Swap } from "../../swap-label";
 
 type Lang = "en" | "ru";
 type GameId = "dash" | "find" | "listen" | "build" | "scramble";
@@ -183,7 +184,7 @@ function Quiz({
           streak > 1 && <span className="chip gold">{streak} {t("in a row", "подряд")}</span>
         )}
         <span className="grow" />
-        <button type="button" className="pill" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? t("Sound on", "Звук включён") : t("Sound off", "Звук выключен")}</button>
+        <button type="button" className="pill" aria-pressed={sound} onClick={() => setSound(!sound)}><Swap on={sound} idle={t("Sound off", "Звук выключен")} active={t("Sound on", "Звук включён")} /></button>
         {game === "listen" && <button type="button" className="pill" aria-pressed={slow} onClick={() => setSlow(!slow)}>{t("Slow", "Медленно")}</button>}
       </div>
       <div className="quiz-prompt" lang={q!.promptLang}>
@@ -220,7 +221,7 @@ function Quiz({
               <Icon name={right ? "sparkles" : "idea"} size={18} /> {right ? t("Yes!", "Верно!") : t("Not quite:", "Почти:")} {q!.reveal}
             </p>
             <button ref={nextRef} className="primary" onClick={next}>
-              {i + 1 === qs.length ? t("See results", "Результат") : t("Next", "Дальше")} <Icon name="next" size={18} />
+              <Swap on={i + 1 === qs.length} idle={t("Next", "Дальше")} active={t("See results", "Результат")} /> <Icon name="next" size={18} />
             </button>
           </>
         )}
@@ -329,7 +330,7 @@ function TileGame({
             </>
           ) : (
             <button className="primary" onClick={() => { setN(n + 1); load(n + 1, order); }}>
-              {n + 1 === order.length ? t("See results", "Результат") : t("Next", "Дальше")} <Icon name="next" size={18} />
+              <Swap on={n + 1 === order.length} idle={t("Next", "Дальше")} active={t("See results", "Результат")} /> <Icon name="next" size={18} />
             </button>
           )}
         </div>

@@ -1,6 +1,6 @@
 "use client";
 import { Select, lessonOptions } from "../select";
-import { useEffect, useState, useTransition } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AudioButton, type Triple, type Target } from "../activities";
@@ -8,6 +8,8 @@ import { Icon } from "../icons";
 import { translator, type Mode } from "../../lib/demo";
 import { ratings, type Rating } from "../../lib/study";
 import { changeWord, reviewTimezone } from "./study-actions";
+import { Swap } from "../swap-label";
+import { useInstant } from "./instant";
 type Saved = { lesson_id: string; term: string; due_at: string };
 export function Vocabulary({
   journey,
@@ -31,9 +33,12 @@ export function Vocabulary({
   const t = translator(mode),
     router = useRouter();
   const [unit, select] = useState(selected),
-    [pending, start] = useTransition(),
     [error, report] = useState(false),
+    // Choices shown at once while they save: word kept/removed, cards just rated.
+    [kept, keep] = useState<Record<string, boolean>>({}),
+    [rated, rate] = useState<string[]>([]),
     [revealed, reveal] = useState(false);
+  const zoneChoice = useInstant(timezone);
   const [now, clock] = useState<number>(0);
   useEffect(() => {
     const tick = () => clock(Date.now());
@@ -45,30 +50,37 @@ export function Vocabulary({
     };
   }, []);
   const current = catalogue.find((l) => l.id === unit)!;
-  const due = saved.filter((w) => Date.parse(w.due_at) <= now);
+  const keyOf = (lesson: string, term: string) => lesson + "|" + term;
+  const isSaved = (lesson: string, term: string) => keyOf(lesson, term) in kept ? kept[keyOf(lesson, term)] : saved.some((w) => w.lesson_id === lesson && w.term === term);
+  const visible = saved.filter((w) => isSaved(w.lesson_id, w.term));
+  const due = visible.filter((w) => Date.parse(w.due_at) <= now && !rated.includes(keyOf(w.lesson_id, w.term) + "|" + w.due_at));
   const card = due[0],
     word =
       card &&
       catalogue
         .find((l) => l.id === card.lesson_id)
         ?.words.find((w) => w[1] === card.term);
-  function change(
+  async function change(
     id: string,
     term: string,
     action: "save" | "remove" | Rating,
     revision?: string
   ) {
-    start(async () => {
-      report(false);
-      try {
-        await changeWord(journey, id, term, action, revision);
-        reveal(false);
-        clock(Date.now());
-        router.refresh();
-      } catch {
-        report(true);
-      }
-    });
+    report(false);
+    const key = keyOf(id, term);
+    const isRating = action !== "save" && action !== "remove";
+    // Shown at once: the heart flips, the removed word leaves, the rated card moves on.
+    if (isRating) rate((r) => [...r, key + "|" + revision]);
+    else keep((k) => ({ ...k, [key]: action === "save" }));
+    reveal(false);
+    try {
+      await changeWord(journey, id, term, action, revision);
+      startTransition(() => router.refresh());
+    } catch {
+      if (isRating) rate((r) => r.filter((x) => x !== key + "|" + revision));
+      else keep((k) => Object.fromEntries(Object.entries(k).filter(([name]) => name !== key)));
+      report(true);
+    }
   }
   return (
     <main className="reader">
@@ -99,10 +111,9 @@ export function Vocabulary({
               <div className="row">
                 {ratings.map((r, i) => (
                   <button
-                    disabled={pending}
                     key={r}
                     onClick={() =>
-                      change(card.lesson_id, card.term, r, card.due_at)
+                      void change(card.lesson_id, card.term, r, card.due_at)
                     }
                   >
                     {t(
@@ -137,43 +148,41 @@ export function Vocabulary({
       </section>
       <details className="panel">
         <summary>
-          {t("Saved words", "Сохранённые слова")} · {saved.length}
+          {t("Saved words", "Сохранённые слова")} · {visible.length}
         </summary>
         <label>
           {t("Review time zone", "Часовой пояс повторений")}
           <Select
             label={t("Review time zone", "Часовой пояс повторений")}
-            value={timezone}
-            disabled={pending}
+            value={zoneChoice.value}
             options={zones.map((z) => ({ value: z, label: z }))}
-            onChange={(zone) => {
-              start(async () => {
-                try {
-                  await reviewTimezone(journey, zone);
-                  report(false);
-                  router.refresh();
-                } catch {
-                  report(true);
-                }
-              });
+            onChange={async (zone) => {
+              zoneChoice.choose(zone);
+              try {
+                await reviewTimezone(journey, zone);
+                report(false);
+                startTransition(() => router.refresh());
+              } catch {
+                zoneChoice.revert();
+                report(true);
+              }
             }}
           />
         </label>
-        {saved.map((w) => (
+        {visible.map((w) => (
           <div className="between" key={w.lesson_id + w.term}>
             <span>
               {w.term} ·{" "}
               <time dateTime={w.due_at}>
                 {new Date(w.due_at).toLocaleString(
                   mode === "en" ? "en-GB" : "ru-RU",
-                  { timeZone: timezone }
+                  { timeZone: zoneChoice.value }
                 )}{" "}
-                {timezone}
+                {zoneChoice.value}
               </time>
             </span>
             <button
-              disabled={pending}
-              onClick={() => change(w.lesson_id, w.term, "remove")}
+              onClick={() => void change(w.lesson_id, w.term, "remove")}
             >
               {t("Remove", "Убрать")}
             </button>
@@ -186,9 +195,7 @@ export function Vocabulary({
           <Select label={t("Lesson", "Урок")} value={unit} onChange={select} options={lessonOptions(catalogue, t)} />
         </label>
         {current.words.map(([, en, ru]) => {
-          const exists = saved.some(
-            (w) => w.lesson_id === unit && w.term === en
-          );
+          const exists = isSaved(unit, en);
           return (
             <div key={en} className={"word-row" + (exists ? " saved" : "")}>
               <div className="word-text">
@@ -197,13 +204,12 @@ export function Vocabulary({
               </div>
               <button
                 className="heart-btn"
-                disabled={pending}
                 aria-pressed={exists}
                 aria-label={exists ? t("Remove from my words", "Убрать из моих слов") : t("Save to my words", "Сохранить в мои слова")}
-                onClick={() => change(unit, en, exists ? "remove" : "save")}
+                onClick={() => void change(unit, en, exists ? "remove" : "save")}
               >
                 <Icon name="heart" size={20} className={exists ? "filled" : ""} />
-                <span>{exists ? t("Saved", "Сохранено") : t("Save", "Сохранить")}</span>
+                <span><Swap on={exists} idle={t("Save", "Сохранить")} active={t("Saved", "Сохранено")} /></span>
               </button>
             </div>
           );

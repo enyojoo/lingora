@@ -468,7 +468,7 @@ export function GuidedLesson({
                 className="primary"
                 disabled={busy}
                 onClick={() => move("begin")}
-              >
+               aria-busy={busy}>
                 {s?.finished
                   ? t("Study again", "Пройти ещё раз")
                   : t("Begin lesson", "Начать урок")}

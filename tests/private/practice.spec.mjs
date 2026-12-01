@@ -122,38 +122,23 @@ test("assignment, voice consent and withdrawal, feedback, review, games and role
       reader.getByText("Новая ситуация", { exact: true })
     ).toBeVisible();
     await reader.goto(base + "ru-en-024?activity=words");
-    await reader.getByRole("button", { name: "Начать игру" }).click();
-    const board = reader.locator(".tile-grid button");
+    const board = reader.locator(".match-board button");
     await expect(board).toHaveCount(8);
-    await board.nth(0).click();
-    await board.nth(1).click();
-    await expect(
-      reader.getByText(/Пара найдена|Значения разные/)
-    ).toBeVisible();
-    await reader.getByRole("button", { name: "Начать заново" }).click();
-    // Learn the shuffled board using only revealed tiles, then finish every pair.
-    const positions = new Map();
-    for (let i = 0; i < 8; i += 2) {
-      await board.nth(i).click();
-      positions.set((await board.nth(i).innerText()).trim(), i);
-      await board.nth(i + 1).click();
-      positions.set(
-        (await board.nth(i + 1).innerText()).replace("✓", "").trim(),
-        i + 1
-      );
-      const retry = reader.getByRole("button", { name: "Выбрать другую пару" });
-      if (await retry.count()) await retry.click();
-    }
     const source = JSON.parse(
       fs.readFileSync("data/ru-en.v1.json")
     ).lessons.find((l) => l.id === "ru-en-024");
+    const pairs = [];
     for (const [, en, ru] of source.words) {
-      const first = board.nth(positions.get(en)),
-        second = board.nth(positions.get(ru));
-      if (await first.isEnabled()) {
-        await first.click();
-        await second.click();
-      }
+      if (pairs.length < 4 && !pairs.some(([e, r]) => e === en || r === ru)) pairs.push([en, ru]);
+    }
+    // A wrong pair is refused with a message and nothing locks.
+    await reader.getByRole("button", { name: pairs[0][0], exact: true }).click();
+    await reader.getByRole("button", { name: pairs[1][1], exact: true }).click();
+    await expect(reader.getByText("Не пара. Попробуйте ещё раз.")).toBeVisible();
+    await expect(reader.getByText("Не пара. Попробуйте ещё раз.")).toBeHidden();
+    for (const [en, ru] of pairs) {
+      await reader.getByRole("button", { name: en, exact: true }).click();
+      await reader.getByRole("button", { name: ru, exact: true }).click();
     }
     await expect(reader.getByText("Все пары найдены!")).toBeVisible();
     await reader

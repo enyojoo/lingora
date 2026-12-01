@@ -80,12 +80,15 @@ export default async function PartnerPage() {
                 {partner.online ? (
                   <span className="chip online"><i className="online-dot inline" /> {t("Online now", "Сейчас в сети")}</span>
                 ) : (
-                  (partner.lastSeen || partner.lastSignIn) && (
-                    <span className="chip">
-                      {partner.lastSeen ? t("Last seen", "Был(а) в сети") : t("Last signed in", "Последний вход")}{" "}
-                      {ago((partner.lastSeen || partner.lastSignIn) as string, mode)}
-                    </span>
-                  )
+                  // Always a grey dot when they are not online, with when they were last around if known.
+                  <span className="chip">
+                    <i className="online-dot inline off" />{" "}
+                    {partner.lastSeen || partner.lastSignIn
+                      ? (partner.lastSeen ? t("Last seen", "Был(а) в сети") : t("Last signed in", "Последний вход")) +
+                        " " +
+                        ago((partner.lastSeen || partner.lastSignIn) as string, mode)
+                      : t("Offline", "Не в сети")}
+                  </span>
                 )}
                 <span className="chip">{t("First language", "Родной язык")}: {partner.native === "ru" ? "Русский" : partner.native === "en" ? "English" : t("not set", "не указан")}</span>
                 {state?.role && (

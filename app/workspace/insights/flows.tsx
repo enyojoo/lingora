@@ -168,11 +168,11 @@ export function LoveFlow({
         <p className="hint" style={{ textAlign: "left" }}>
           {t("Only you see this until you choose to share it.", "Это видите только вы, пока не решите поделиться.")}
         </p>
-        {error && <p role="alert" className="feedback try">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>}
         <div className="row">
-          <button className="primary" disabled={pending}><Icon name="check" size={18} /> {t("Save", "Сохранить")}</button>
+          <button className="primary" disabled={pending} aria-busy={pending}><Icon name="check" size={18} /> {t("Save", "Сохранить")}</button>
           <button type="button" onClick={() => router.push("/workspace/insights")}>{t("Cancel", "Отмена")}</button>
         </div>
+        {error && <p role="alert" className="feedback try">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>}
       </section>
       <LoveList mode={mode} order={receive} />
     </form>

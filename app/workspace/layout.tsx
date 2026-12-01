@@ -94,6 +94,7 @@ export default async function Layout({
       paired: t("Paired", "В паре"),
       know: t("Know each other", "Узнаём друг друга"),
       online: t("online", "в сети"),
+      offline: t("offline", "не в сети"),
       waiting: t("Invited, waiting for", "Приглашён(а), ждём"),
       invited: t("Invitation sent to", "Приглашение отправлено"),
       iTeach: t("I teach", "Я преподаю"),

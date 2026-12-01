@@ -21,6 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: "Lingora", template: "%s | Lingora" },
     description: m.description,
     applicationName: "Lingora",
+    // Added to the iPhone home screen it opens full screen like an app.
+    appleWebApp: { capable: true, title: "Lingora", statusBarStyle: "default" },
+    formatDetection: { telephone: false, email: false, address: false },
+    icons: { icon: "/icon.svg", apple: "/lingora-192.png" },
     openGraph: {
       type: "website",
       siteName: "Lingora",
@@ -38,6 +42,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The on-screen keyboard shrinks the page instead of covering the field being typed in.
+  interactiveWidget: "resizes-content",
+  // Colours the browser bar and Android task switcher to match the app.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf5e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#14211c" },
+  ],
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

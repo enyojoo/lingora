@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { translator, type Mode } from "../../lib/demo";
@@ -15,6 +15,7 @@ import { Bilingual } from "../bilingual-text";
 import { Icon, IconBadge, type IconName } from "../icons";
 import { DailyArt } from "../art";
 import { openSession, togglePrompt } from "./together-actions";
+import { Swap } from "../swap-label";
 
 export function TogetherHub({
   journey,
@@ -196,14 +197,19 @@ export function TogetherHub({
               aria-pressed={savedIds.includes(card.id)}
               onClick={async () => {
                 const id = card.id;
-                await togglePrompt(journey, id);
-                setSaved((current) =>
-                  current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-                );
-                router.refresh();
+                const flip = (current: string[]) =>
+                  current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+                // The heart flips at once; saved in the background, and undone only if that fails.
+                setSaved(flip);
+                try {
+                  await togglePrompt(journey, id);
+                  startTransition(() => router.refresh());
+                } catch {
+                  setSaved(flip);
+                }
               }}
             >
-              <Icon name="heart" size={18} className={savedIds.includes(card.id) ? "filled" : ""} /> {savedIds.includes(card.id) ? t("Saved", "Сохранено") : t("Save", "Сохранить")}
+              <Icon name="heart" size={18} className={savedIds.includes(card.id) ? "filled" : ""} /> <Swap on={savedIds.includes(card.id)} idle={t("Save", "Сохранить")} active={t("Saved", "Сохранено")} />
             </button>
           )}
         </div>

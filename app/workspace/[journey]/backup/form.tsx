@@ -110,7 +110,7 @@ export function BackupForm({
                 </li>
               ))}
             </ul>
-            <button disabled={!missing.length || busy} onClick={apply}>
+            <button disabled={!missing.length || busy} aria-busy={busy} onClick={apply}>
               {t(
                 "Restore missing checkpoints",
                 "Восстановить недостающие записи"

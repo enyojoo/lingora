@@ -4,35 +4,46 @@ import { redirect } from "next/navigation";
 import { database } from "../../lib/db/server";
 import { parseStoredMode, UI_MODE_COOKIE } from "../../lib/locale";
 import { safeNext, ticketPattern } from "../../lib/next-path";
+import { emptyAuth, type AuthState } from "./auth-state";
 const site = () => process.env.LINGORA_SITE_URL || "http://127.0.0.1:3000";
 const string = (form: FormData, key: string) => String(form.get(key) ?? "");
-export async function signIn(form: FormData) {
+const limited = (error: { status?: number; code?: string }) =>
+  error.status === 429 || /rate_limit/.test(error.code ?? "");
+
+export async function signIn(prev: AuthState, form: FormData): Promise<AuthState> {
   const db = await database();
-  const { error } = await db.auth.signInWithPassword({
-    email: string(form, "email"),
-    password: string(form, "password"),
-  });
+  const email = string(form, "email").trim();
+  const { error } = await db.auth.signInWithPassword({ email, password: string(form, "password") });
   const next = safeNext(string(form, "next"));
-  redirect(error ? "/account?notice=denied&next=" + encodeURIComponent(next) : next);
+  if (!error) redirect(next);
+  return { ...emptyAuth, n: prev.n + 1, email, error: limited(error) ? "limited" : error.status && error.status >= 500 ? "failed" : "denied" };
 }
-export async function signUp(form: FormData) {
+export async function signUp(prev: AuthState, form: FormData): Promise<AuthState> {
   const db = await database();
   const next = safeNext(string(form, "next"));
   const native = string(form, "native");
   const here = "/account/new?next=" + encodeURIComponent(next);
   const password = string(form, "password");
   const name = string(form, "name").trim().slice(0, 80);
-  if (!name || !["en", "ru"].includes(native) || password.length < 10 || !string(form, "consent"))
-    redirect(here + "&notice=invalid");
+  const email = string(form, "email").trim();
+  const fail = (error: NonNullable<AuthState["error"]>): AuthState => ({ n: prev.n + 1, error, email, name, native });
+  if (!name) return fail("name");
+  if (!["en", "ru"].includes(native)) return fail("native");
+  if (password.length < 10) return fail("short");
+  if (!string(form, "consent")) return fail("consent");
   const { data, error } = await db.auth.signUp({
-    email: string(form, "email").trim(),
+    email,
     password,
     options: {
       data: { native_lang: native, display_name: name },
       emailRedirectTo: site() + "/auth/confirm?type=signup&next=" + encodeURIComponent(next),
     },
   });
-  if (error) redirect(here + "&notice=" + (/signup/i.test(error.message) ? "closed" : "failed"));
+  if (error) {
+    if (limited(error)) return fail("limited");
+    if (error.code === "weak_password") return fail("weak");
+    return fail(/signup/i.test(error.message) ? "closed" : "failed");
+  }
   // With email confirmation off the new account is already signed in.
   redirect(data.session ? next : here + "&notice=check");
 }

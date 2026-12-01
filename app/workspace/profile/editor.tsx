@@ -5,6 +5,7 @@ import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
 import { preferences } from "../actions";
+import { Swap } from "../../swap-label";
 import {
   OTHER,
   foods,
@@ -282,12 +283,9 @@ export function ProfileEditor({
           <Choice name="study_schedule" label={t("Study rhythm", "Ритм занятий")} options={schedules} value={values.study_schedule} mode={mode} max={120} />
           <Choice name="favourite_food" label={t("Favourite dish for café practice", "Любимое блюдо для практики в кафе")} options={foods} value={values.favourite_food} mode={mode} max={80} />
           <Chips mode={mode} value={values.interests} />
-          {status === "error" && (
-            <p role="alert" className="feedback try">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>
-          )}
           <div className="row">
-            <button className="primary" disabled={pending}>
-              <Icon name="check" size={18} /> {pending ? t("Saving…", "Сохраняем…") : t("Save", "Сохранить")}
+            <button className="primary" disabled={pending} aria-busy={pending}>
+              <Icon name="check" size={18} /> <Swap on={pending} idle={t("Save", "Сохранить")} active={t("Saving…", "Сохраняем…")} />
             </button>
             <button
               type="button"
@@ -297,6 +295,9 @@ export function ProfileEditor({
               {t("Cancel", "Отмена")}
             </button>
           </div>
+          {status === "error" && (
+            <p role="alert" className="feedback try">{t("Could not save. Try again.", "Не удалось сохранить. Попробуйте ещё раз.")}</p>
+          )}
         </form>
       )}
     </section>

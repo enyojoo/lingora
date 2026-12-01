@@ -143,7 +143,7 @@ function Task({
                   onChange={(e) => setFeedback(e.target.value)}
                 />
               </label>
-              <button className="primary" disabled={busy}>
+              <button className="primary" disabled={busy} aria-busy={busy}>
                 {t("Save feedback", "Сохранить комментарий")}
               </button>
             </form>
@@ -255,7 +255,7 @@ function Task({
           <button
             className="primary"
             disabled={busy || (!answer.trim() && !clip) || (!!clip && !consent)}
-          >
+           aria-busy={busy}>
             {t("Submit answer", "Отправить ответ")}
           </button>
         </form>
@@ -327,7 +327,7 @@ export function Homework({
             {t("Instructions for the learner", "Задание для ученика")}
             <textarea required maxLength={2000} name="prompt" />
           </label>
-          <button disabled={busy} className="primary">
+          <button disabled={busy} className="primary" aria-busy={busy}>
             {t("Assign activity", "Назначить упражнение")}
           </button>
           <p role="status">{message}</p>

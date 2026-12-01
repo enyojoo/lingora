@@ -33,11 +33,16 @@ export default async function Forgot({
             )}
           </p>
         )}
+        {notice === "sent" && (
+          <p>
+            <Link href="/account/forgot">{t("Use a different email", "Указать другую почту")}</Link>
+          </p>
+        )}
         {configured() && notice !== "sent" && (
           <form className="panel settings" action={recover}>
             <label>
               {t("Email", "Электронная почта")}
-              <input type="email" name="email" required autoComplete="username" />
+              <input type="email" name="email" required autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} inputMode="email" enterKeyHint="send" />
             </label>
             <BusySubmit pending={t("Sending…", "Отправляем…")}>{t("Send reset link", "Отправить ссылку")}</BusySubmit>
           </form>

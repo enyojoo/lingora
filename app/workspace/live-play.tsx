@@ -81,7 +81,7 @@ function AnswerForm({
         <span lang="en">{card.starterEn}</span>
         <span lang="ru">{card.starterRu}</span>
       </p>
-      <button className="primary" disabled={busy}>
+      <button className="primary" disabled={busy} aria-busy={busy}>
         {t("Lock my answer", "Сохранить мой ответ")}
       </button>
     </form>
@@ -242,7 +242,7 @@ export function LivePlay({
                   t("Could not reveal yet.", "Пока нельзя открыть ответы.")
                 )
               }
-            >
+             aria-busy={busy}>
               {t("Reveal answers", "Открыть ответы")}
             </button>
           )}
@@ -256,7 +256,7 @@ export function LivePlay({
                   t("Could not open the next card.", "Не удалось открыть следующую карточку.")
                 )
               }
-            >
+             aria-busy={busy}>
               {t("Next card", "Следующая карточка")}
             </button>
           )}

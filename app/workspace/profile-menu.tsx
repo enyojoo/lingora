@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -7,12 +7,14 @@ import { Icon } from "../icons";
 import { Avatar } from "./avatar";
 import { chooseRole, setWorkspaceLanguage } from "./actions";
 import { signOut } from "../account/actions";
+import { Swap } from "../swap-label";
+import { useInstant } from "./instant";
 
 function SignOutButton({ label, pending }: { label: string; pending: string }) {
   const status = useFormStatus();
   return (
     <button type="submit" className="menu-item" disabled={status.pending} aria-busy={status.pending}>
-      <Icon name="signout" size={18} /> {status.pending ? pending : label}
+      <Icon name="signout" size={18} /> <Swap on={status.pending} idle={label} active={pending} />
     </button>
   );
 }
@@ -43,14 +45,15 @@ export function ProfileMenu({
   canSwap: boolean;
   labels: {
     account: string; language: string; settings: string; signOut: string;
-    partner: string; yourPartner: string; invite: string; invited: string; manage: string; none: string; paired: string; waiting: string; online: string; know: string;
+    partner: string; yourPartner: string; invite: string; invited: string; manage: string; none: string; paired: string; waiting: string; online: string; offline: string; know: string;
     iTeach: string; iLearn: string; role: string; teaching: string; learning: string;
     noRole: string; failed: string;
   };
 }) {
   const [open, setOpen] = useState(false);
-  const [pending, start] = useTransition();
   const [failed, setFailed] = useState(false);
+  const shownRole = useInstant(role);
+  const shownMode = useInstant(mode);
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
   useEffect(() => {
@@ -78,10 +81,10 @@ export function ProfileMenu({
         onClick={() => setOpen((v) => !v)}
       >
         <Avatar src={photo} initial={initial} />
-        {partner?.online && <span className="online-dot" aria-label={labels.online} />}
+        {partner && <span className={"online-dot" + (partner.online ? "" : " off")} role="img" aria-label={partner.online ? labels.online : labels.offline} />}
       </button>
       {open && (
-        <div className="menu-panel" role="group" aria-label={labels.account} aria-busy={pending}>
+        <div className="menu-panel" role="group" aria-label={labels.account}>
           <div className="menu-head">
             <Avatar src={photo} initial={initial} />
             <strong>{name}</strong>
@@ -94,13 +97,12 @@ export function ProfileMenu({
             <Link className="partner-card" href="/workspace/partner" onClick={() => setOpen(false)}>
               <span className="avatar-wrap">
                 <Avatar src={partner.photo} initial={(partner.name || labels.yourPartner).charAt(0).toUpperCase()} size={34} />
-                {partner.online && <span className="online-dot" />}
+                <span className={"online-dot" + (partner.online ? "" : " off")} role="img" aria-label={partner.online ? labels.online : labels.offline} />
               </span>
               <span>
                 <b>{partner.name || labels.yourPartner}</b>
                 <small>
                   {labels.paired}
-                  {partner.online ? " · " + labels.online : ""}
                   {partner.language ? " · " + partner.language : ""}
                   {partnerRole ? " · " + partnerRole : ""}
                 </small>
@@ -132,27 +134,29 @@ export function ProfileMenu({
                   <button
                     key={r}
                     type="button"
-                    aria-pressed={role === r}
-                    disabled={pending}
-                    onClick={() =>
-                      start(async () => {
-                        setFailed(false);
-                        try {
-                          await chooseRole(r);
-                          setOpen(false);
-                          router.push("/workspace");
-                          router.refresh();
-                        } catch {
-                          setFailed(true);
-                        }
-                      })
-                    }
+                    aria-pressed={shownRole.value === r}
+                    onClick={async () => {
+                      if (shownRole.value === r) return;
+                      // Shown and applied at once; saved in the background.
+                      setFailed(false);
+                      shownRole.choose(r);
+                      setOpen(false);
+                      try {
+                        await chooseRole(r);
+                        router.push("/workspace");
+                        startTransition(() => router.refresh());
+                      } catch {
+                        shownRole.revert();
+                        setFailed(true);
+                        setOpen(true);
+                      }
+                    }}
                   >
                     {r === "teach" ? labels.iTeach : labels.iLearn}
                   </button>
                 ))}
               </div>
-              {!role && <small className="menu-note">{labels.noRole}</small>}
+              {!shownRole.value && <small className="menu-note">{labels.noRole}</small>}
               {failed && <small role="alert" className="menu-note">{labels.failed}</small>}
             </>
           )}
@@ -168,14 +172,17 @@ export function ProfileMenu({
               <button
                 key={l.id}
                 type="button"
-                aria-pressed={mode === l.id}
-                disabled={pending}
-                onClick={() =>
-                  start(async () => {
+                aria-pressed={shownMode.value === l.id}
+                onClick={async () => {
+                  if (shownMode.value === l.id) return;
+                  shownMode.choose(l.id);
+                  try {
                     await setWorkspaceLanguage(l.id);
-                    router.refresh();
-                  })
-                }
+                    startTransition(() => router.refresh());
+                  } catch {
+                    shownMode.revert();
+                  }
+                }}
               >
                 {l.label}
               </button>
@@ -184,11 +191,6 @@ export function ProfileMenu({
           <Link className="menu-item" href="/workspace/profile" onClick={() => setOpen(false)}>
             <Icon name="settings" size={18} /> {labels.settings}
           </Link>
-          {pending && (
-            <p className="menu-note" role="status">
-              {mode === "ru" ? "Секунду…" : "One moment…"}
-            </p>
-          )}
           <form action={signOut}>
             <SignOutButton label={labels.signOut} pending={mode === "ru" ? "Выходим…" : "Signing out…"} />
           </form>

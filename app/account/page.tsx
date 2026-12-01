@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { configured } from "../../lib/db/server";
-import { signIn } from "./actions";
+import { SignInForm } from "./forms";
 import { PublicHeader, signedIn } from "../public-header";
 import { resolveInterfaceMode } from "../../lib/locale-server";
 import { Bilingual } from "../bilingual-text";
@@ -8,7 +8,6 @@ import { accountCopy } from "../../lib/public-copy";
 import { safeNext } from "../../lib/next-path";
 import { translator } from "../../lib/demo";
 import Link from "next/link";
-import { BusySubmit } from "../busy-submit";
 
 export default async function Account({
   searchParams,
@@ -34,31 +33,7 @@ export default async function Account({
       {status && <p role="status">{status}</p>}
       {configured() ? (
         <>
-          <form className="panel settings" action={signIn}>
-            <input type="hidden" name="next" value={next} />
-            <label>
-              {copy.email}
-              <input
-                type="email"
-                name="email"
-                required
-                autoComplete="username"
-              />
-            </label>
-            <label>
-              {copy.password}
-              <input
-                type="password"
-                name="password"
-                required
-                autoComplete="current-password"
-              />
-            </label>
-            <BusySubmit pending={translator(mode)("Signing in…", "Входим…")}>{copy.submit}</BusySubmit>
-          </form>
-          <p>
-            <Link href="/account/forgot">{copy.forgot}</Link>
-          </p>
+          <SignInForm mode={mode} next={next} />
         </>
       ) : (
         <p>{copy.configure}</p>

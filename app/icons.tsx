@@ -1,6 +1,6 @@
 import {
   ArrowLeft, ArrowRight, BookOpen, Camera, Check, CircleCheck, CircleHelp, Clock,
-  Download, Drama, Eye, Flower2, Gamepad2, Gift, Headphones, Heart, HeartHandshake,
+  Download, Drama, Eye, EyeOff, Flower2, Gamepad2, Gift, Headphones, Heart, HeartHandshake,
   Hourglass, Inbox, Languages, Layers, Lightbulb, Lock, LogOut, Mail, Map as MapIcon,
   MessageCircle, Moon, NotebookPen, NotebookText, PartyPopper, Pencil, Plus, Puzzle,
   Scale, Search, Send, Settings, Shuffle, SkipForward, Sparkles, Sprout, Star, Sun,
@@ -10,7 +10,7 @@ import {
 export const icons = {
   back: ArrowLeft, next: ArrowRight, book: BookOpen, camera: Camera, check: Check,
   done: CircleCheck, help: CircleHelp, clock: Clock, download: Download, drama: Drama,
-  eye: Eye, flower: Flower2, play: Gamepad2, gift: Gift, headphones: Headphones,
+  eye: Eye, eyeoff: EyeOff, flower: Flower2, play: Gamepad2, gift: Gift, headphones: Headphones,
   heart: Heart, together: HeartHandshake, hourglass: Hourglass, inbox: Inbox,
   languages: Languages, layers: Layers, idea: Lightbulb, lock: Lock, signout: LogOut,
   mail: Mail, map: MapIcon, chat: MessageCircle, moon: Moon, homework: NotebookPen,

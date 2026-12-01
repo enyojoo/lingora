@@ -3,6 +3,8 @@ import { PublicHeader } from "../../public-header";
 import { resolveInterfaceMode } from "../../../lib/locale-server";
 import { confirmCopy } from "../../../lib/public-copy";
 import { translator } from "../../../lib/demo";
+import { PasswordField } from "../../password-field";
+import { BusySubmit } from "../../busy-submit";
 
 export default async function Confirm({
   searchParams,
@@ -43,22 +45,13 @@ export default async function Confirm({
         {signup ? (
           <>
             <p>{t("Confirm your email address to finish creating your account.", "Подтвердите адрес почты, чтобы завершить создание аккаунта.")}</p>
-            <button className="primary">{t("Confirm email", "Подтвердить почту")}</button>
+            <BusySubmit pending={t("Confirming…", "Подтверждаем…")}>{t("Confirm email", "Подтвердить почту")}</BusySubmit>
           </>
         ) : (
         <>
-        <label>
-          {copy.password}
-          <input
-            required
-            name="password"
-            type="password"
-            minLength={10}
-            autoComplete="new-password"
-          />
-        </label>
+        <PasswordField label={copy.password} mode={mode} autoComplete="new-password" newPassword />
         <p>{copy.hint}</p>
-        <button className="primary">{copy.submit}</button>
+        <BusySubmit pending={t("Saving…", "Сохраняем…")}>{copy.submit}</BusySubmit>
         </>
         )}
       </form>

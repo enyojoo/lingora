@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
@@ -18,6 +18,7 @@ import {
   type SpeechPrefs,
 } from "../../../lib/speech";
 import { studioVoices, voiceSamples as samples } from "../../../lib/voices";
+import { Swap } from "../../swap-label";
 
 const noop = () => () => {};
 
@@ -30,6 +31,8 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   const [studio, setStudio] = useState<boolean>(studioConfigured);
   const [busy, setBusy] = useState<Lang | null>(null);
   const [problem, setProblem] = useState<Lang | null>(null);
+  // Which test is the current one, so an older sample ending late never resets the button of a newer one.
+  const run = useRef(0);
   useEffect(() => {
     let live = true;
     void loadVoices().then((v) => live && setVoices(v));
@@ -45,17 +48,20 @@ export function AudioSettings({ mode }: { mode: Mode }) {
   }
   async function test(lang: Lang, restart = false) {
     setProblem(null);
+    // The same button starts and stops: pressing it while its sample plays stops it.
     if (busy === lang && !restart) {
+      run.current++;
       stopSpeaking();
       return setBusy(null);
     }
+    const mine = ++run.current;
     setBusy(lang);
     try {
       await speak(samples[lang], lang);
     } catch {
-      setProblem(lang);
+      if (run.current === mine) setProblem(lang);
     }
-    setBusy(null);
+    if (run.current === mine) setBusy(null);
   }
   if (!client)
     return (
@@ -95,7 +101,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
                   options={studioVoices[lang].map((v) => ({ value: v.id, label: v.name + " · " + t(v.note[0], v.note[1]) }))}
                 />
                 <button type="button" onClick={() => void test(lang)} aria-pressed={busy === lang}>
-                  <Icon name="headphones" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Listen", "Послушать")}
+                  <Icon name="headphones" size={18} /> <Swap on={busy === lang} idle={t("Listen", "Послушать")} active={t("Stop", "Стоп")} />
                 </button>
               </div>
               {problem === lang && <small role="alert" className="feedback try">{t("Could not play the sample.", "Не удалось воспроизвести пример.")}</small>}
@@ -139,7 +145,7 @@ export function AudioSettings({ mode }: { mode: Mode }) {
                         ]}
                       />
                       <button type="button" onClick={() => void test(lang)} aria-pressed={busy === lang}>
-                        <Icon name="play" size={18} /> {busy === lang ? t("Stop", "Стоп") : t("Test", "Послушать")}
+                        <Icon name="play" size={18} /> <Swap on={busy === lang} idle={t("Test", "Послушать")} active={t("Stop", "Стоп")} />
                       </button>
                     </div>
                   )}

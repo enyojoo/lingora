@@ -1,10 +1,11 @@
 "use client";
-import { useState, useTransition } from "react";
+import { startTransition, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
 import { AudioButton } from "../../activities";
 import { deleteInsights, markIdea, setSharing } from "./actions";
+import { useInstant } from "../instant";
 
 export type { IdeaView } from "../../../lib/care-view";
 import type { IdeaView } from "../../../lib/care-view";
@@ -12,23 +13,26 @@ import type { IdeaView } from "../../../lib/care-view";
 export function Ideas({ mode, items }: { mode: Mode; items: IdeaView[] }) {
   const t = translator(mode);
   const router = useRouter();
-  const [pending, start] = useTransition();
+  // What the person just chose, shown at once; the server catches up behind it.
+  const [chosen, setChosen] = useState<Record<string, "done" | "skip" | "clear">>({});
   const effort = { quick: t("2 minutes", "2 минуты"), medium: t("20 minutes", "20 минут"), big: t("An evening", "Целый вечер") };
-  const set = (id: string, status: "done" | "skip" | "clear") =>
-    start(async () => {
-      try {
-        await markIdea(id, status);
-      } finally {
-        router.refresh();
-      }
-    });
+  const set = async (id: string, status: "done" | "skip" | "clear") => {
+    setChosen((c) => ({ ...c, [id]: status }));
+    try {
+      await markIdea(id, status);
+    } catch {
+      setChosen((c) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== id)));
+    }
+    startTransition(() => router.refresh());
+  };
+  const statusOf = (it: IdeaView) => (chosen[it.id] === "done" ? "done" : chosen[it.id] === "clear" ? undefined : it.status);
   return (
     <div className="care-grid">
-      {items.map((it) => (
-        <article key={it.id} className={"care-card" + (it.status === "done" ? " done" : "")}>
+      {items.filter((it) => chosen[it.id] !== "skip").map((it) => (
+        <article key={it.id} className={"care-card" + (statusOf(it) === "done" ? " done" : "")}>
           <div className="between">
             <span className="chip gold"><Icon name="clock" size={14} /> {effort[it.effort]}</span>
-            {it.status === "done" && <span className="chip"><Icon name="check" size={14} /> {t("Done", "Сделано")}</span>}
+            {statusOf(it) === "done" && <span className="chip"><Icon name="check" size={14} /> {t("Done", "Сделано")}</span>}
           </div>
           <p><strong>{it.text}</strong></p>
           <p className="hint" style={{ textAlign: "left" }}>{it.why}</p>
@@ -41,14 +45,14 @@ export function Ideas({ mode, items }: { mode: Mode; items: IdeaView[] }) {
             </div>
           )}
           <div className="row">
-            {it.status !== "done" ? (
-              <button className="primary" disabled={pending} onClick={() => set(it.id, "done")}>
+            {statusOf(it) !== "done" ? (
+              <button className="primary" onClick={() => void set(it.id, "done")}>
                 <Icon name="check" size={18} /> {t("I did this", "Готово")}
               </button>
             ) : (
-              <button disabled={pending} onClick={() => set(it.id, "clear")}>{t("Undo", "Отменить")}</button>
+              <button onClick={() => void set(it.id, "clear")}>{t("Undo", "Отменить")}</button>
             )}
-            <button className="ghost" disabled={pending} onClick={() => set(it.id, "skip")}>
+            <button className="ghost" onClick={() => void set(it.id, "skip")}>
               {t("Not for us, show another", "Не про нас, покажите другую")}
             </button>
           </div>
@@ -76,8 +80,9 @@ export function ShareToggle({
 }) {
   const t = translator(mode);
   const router = useRouter();
-  const [pending, start] = useTransition();
-  const on = kind === "love" ? love : personality;
+  const actual = kind === "love" ? love : personality;
+  const shown = useInstant(actual);
+  const on = shown.value;
   return (
     <div className="share-inline">
       <span>
@@ -88,17 +93,18 @@ export function ShareToggle({
         role="switch"
         aria-checked={on}
         className={"switch" + (on ? " on" : "")}
-        disabled={pending || !ready}
+        disabled={!ready}
         aria-label={kind === "love" ? t("Share my love languages", "Поделиться языками любви") : t("Share my personality profile", "Поделиться профилем личности")}
-        onClick={() =>
-          start(async () => {
-            try {
-              await setSharing(kind === "love" ? !on : love, kind === "personality" ? !on : personality);
-            } finally {
-              router.refresh();
-            }
-          })
-        }
+        onClick={async () => {
+          const next = !on;
+          shown.choose(next);
+          try {
+            await setSharing(kind === "love" ? next : love, kind === "personality" ? next : personality);
+          } catch {
+            shown.revert();
+          }
+          startTransition(() => router.refresh());
+        }}
       >
         <i />
       </button>

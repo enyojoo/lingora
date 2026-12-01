@@ -1,8 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { memoryTiles, matches, type Tile } from "../../lib/study";
+import { speak } from "../../lib/speech";
 import { AudioButton, type Triple, type Pair, type Target } from "../activities";
+import { Icon } from "../icons";
 import type { Translate } from "../../lib/demo";
+
+const noop = () => () => {};
+
+/**
+ * Match the pairs: English words on one side, their Russian translations on the other, in mixed order.
+ * Tap a word, then its translation. A right pair locks; a wrong one flashes and lets go by itself.
+ * Each tapped word is read aloud, so it also trains listening.
+ */
 export function MemoryMatch({
   words,
   t,
@@ -12,98 +22,117 @@ export function MemoryMatch({
   t: Translate;
   target?: Target;
 }) {
-  const [tiles, setTiles] = useState<Tile[]>([]),
-    [picked, pick] = useState<number[]>([]),
-    [solved, solve] = useState<number[]>([]);
-  const [message, announce] = useState("");
+  // The shuffle is random, so nothing is drawn until the page is on the client.
+  const client = useSyncExternalStore(noop, () => true, () => false);
+  const [tiles, setTiles] = useState<Tile[]>(() => memoryTiles(words)),
+    [selected, select] = useState<number | null>(null),
+    [solved, solve] = useState<number[]>([]),
+    [wrong, setWrong] = useState<number[]>([]),
+    [message, announce] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
+
+  const total = tiles.length / 2;
+  const finished = total > 0 && solved.length === total;
+  const sides = [
+    { side: "en" as const, name: "English", lang: "en" as const },
+    { side: "ru" as const, name: "Русский", lang: "ru" as const },
+  ];
+  // Show the language being learned first.
+  if (target === "ru") sides.reverse();
+
+  // One cell per tile, laid out pair by pair: row 0 holds the first tile of each side, and so on.
+  const bySide = Object.fromEntries(sides.map(({ side }) => [side, [] as number[]]));
+  tiles.forEach((tile, n) => bySide[tile.side].push(n));
+  const cells = Array.from({ length: total }, (_, row) => sides.map(({ side }) => ({ side, row, i: bySide[side][row] }))).flat();
+
   function restart() {
+    if (timer.current) clearTimeout(timer.current);
     setTiles(memoryTiles(words));
-    pick([]);
+    select(null);
     solve([]);
+    setWrong([]);
     announce("");
   }
   function turn(i: number) {
-    if (
-      picked.includes(i) ||
-      picked.length === 2 ||
-      solved.includes(tiles[i].pair)
-    )
-      return;
-    if (!picked.length) {
-      pick([i]);
+    const tile = tiles[i];
+    if (wrong.length || solved.includes(tile.pair)) return;
+    // Hearing the word is part of learning it; a device with no voice simply stays quiet.
+    void speak(tile.text, tile.side).catch(() => {});
+    if (selected === null || selected === i) {
+      select(selected === i ? null : i);
       announce("");
       return;
     }
-    if (matches(tiles[picked[0]], tiles[i])) {
-      solve([...solved, tiles[i].pair]);
-      pick([]);
-      announce(t("Pair found.", "Пара найдена."));
-    } else {
-      pick([...picked, i]);
-      announce(
-        t(
-          "Different meanings. Try another pair.",
-          "Значения разные. Попробуй другую пару."
-        )
-      );
+    const first = tiles[selected];
+    // Same column: just move the selection.
+    if (first.side === tile.side) {
+      select(i);
+      return;
     }
+    if (matches(first, tile)) {
+      solve([...solved, tile.pair]);
+      select(null);
+      announce(solved.length + 1 === total ? t("All pairs matched!", "Все пары найдены!") : t("Pair found.", "Пара найдена."));
+      return;
+    }
+    setWrong([selected, i]);
+    announce(t("Not a pair. Try again.", "Не пара. Попробуйте ещё раз."));
+    timer.current = setTimeout(() => {
+      setWrong([]);
+      select(null);
+      announce("");
+    }, 800);
   }
+
   return (
     <section>
-      <h3>{t("Memory match", "Найди пару")}</h3>
+      <h3>{t("Match the pairs", "Найди пару")}</h3>
       <p>
         {target === "ru"
           ? t(
-              "Turn over two tiles. Match each Russian word with its English translation.",
-              "Открой две карточки. Найди английский перевод каждого русского слова."
+              "Tap a Russian word, then its English translation. Each word is read aloud.",
+              "Нажмите русское слово, затем его английский перевод. Каждое слово озвучивается."
             )
           : t(
-              "Turn over two tiles. Match each English word with its Russian translation.",
-              "Открой две карточки. Найди русский перевод каждого английского слова."
+              "Tap an English word, then its Russian translation. Each word is read aloud.",
+              "Нажмите английское слово, затем его русский перевод. Каждое слово озвучивается."
             )}
       </p>
-      <button onClick={restart}>
-        {tiles.length
-          ? t("Restart game", "Начать заново")
-          : t("Start matching", "Начать игру")}
-      </button>
-      <div className="tile-grid">
-        {tiles.map((tile, i) => {
-          const done = solved.includes(tile.pair),
-            open = done || picked.includes(i);
-          return (
-            <button
-              key={i}
-              aria-label={
-                i +
-                1 +
-                " · " +
-                (open ? tile.text : t("Hidden tile", "Закрытая карточка"))
-              }
-              disabled={done || picked.length === 2 || picked.includes(i)}
-              onClick={() => turn(i)}
-            >
-              {open ? tile.text : "◆ " + (i + 1)}
-              {done ? " ✓" : ""}
-            </button>
-          );
-        })}
-      </div>
-      <p role="status">
-        {tiles.length > 0 && solved.length * 2 === tiles.length
-          ? t("All pairs matched!", "Все пары найдены!")
-          : message}
-      </p>
-      {picked.length === 2 && (
-        <button
-          onClick={() => {
-            pick([]);
-            announce("");
-          }}
-        >
-          {t("Try another pair", "Выбрать другую пару")}
-        </button>
+      {client && (
+        // One grid, one row per pair, so every box is the same height whatever the word.
+        <div className="match-board" style={{ ["--rows" as string]: total }}>
+          {sides.map(({ side, name }) => (
+            <small key={side} className="match-head" lang={side}>{name}</small>
+          ))}
+          {cells.map(({ side, i, row }) => {
+            const tile = tiles[i];
+            const done = solved.includes(tile.pair);
+            const cls = done ? "done" : wrong.includes(i) ? "wrong" : selected === i ? "on" : "";
+            return (
+              <button
+                key={side + row}
+                type="button"
+                lang={side}
+                className={cls}
+                aria-pressed={selected === i}
+                disabled={done}
+                onClick={() => turn(i)}
+              >
+                <span>{tile.text}</span>
+                {done && <Icon name="check" size={18} />}
+              </button>
+            );
+          })}
+        </div>
       )}
+      <p role="status" className="match-status">
+        {finished ? t("All pairs matched!", "Все пары найдены!") : message}
+        {!finished && !message && client ? t(`${solved.length} of ${total} pairs`, `Пар: ${solved.length} из ${total}`) : ""}
+      </p>
+      <button type="button" onClick={restart}>
+        {finished ? t("Play again", "Играть снова") : t("Shuffle", "Перемешать")}
+      </button>
     </section>
   );
 }

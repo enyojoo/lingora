@@ -81,7 +81,7 @@ export function PhotoEditor({ mode, photo, initial }: { mode: Mode; photo: strin
                     }
                   })
                 }
-              >
+               aria-busy={pending}>
                 <Icon name="check" size={18} /> {t("Save photo", "Сохранить фото")}
               </button>
               <button disabled={pending} onClick={() => setPreview(null)}>

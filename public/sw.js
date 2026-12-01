@@ -3,11 +3,10 @@
  * - App code, fonts and images are saved the first time they load.
  * - Sign-in, invitation and auth pages are never saved. The saved pages are erased when you reach sign-in.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = "lingora-pages-" + VERSION;
 const ASSETS = "lingora-assets-" + VERSION;
 const OFFLINE = "/offline";
-const SLOW_MS = 5000;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -47,26 +46,18 @@ self.addEventListener("fetch", (event) => {
 
 async function page(event, request, url) {
   const key = url.pathname + url.search;
-  const cache = await caches.open(PAGES);
-  const saved = await cache.match(key);
-
-  const network = fetch(request).then(async (response) => {
-    if (response.ok && !response.redirected && savable(url)) await cache.put(key, response.clone());
-    return response;
-  });
-
   try {
-    if (saved) {
-      // With a saved copy to fall back on, do not make someone wait on a bad connection.
-      const slow = new Promise((resolve) => setTimeout(() => resolve(null), SLOW_MS));
-      const first = await Promise.race([network, slow]);
-      if (first) return first;
-      event.waitUntil(network.catch(() => {}));
-      return saved;
+    // Always the live page first, streamed straight to the screen: nothing waits on saving a copy.
+    const response = await fetch(request);
+    if (response.ok && !response.redirected && savable(url)) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(PAGES).then((cache) => cache.put(key, copy)).catch(() => {}));
     }
-    return await network;
+    return response;
   } catch {
-    return saved || (await caches.match(OFFLINE)) || Response.error();
+    // Only when the network itself failed: the saved copy of this page, else the offline page.
+    const cache = await caches.open(PAGES);
+    return (await cache.match(key)) || (await caches.match(OFFLINE)) || Response.error();
   }
 }
 

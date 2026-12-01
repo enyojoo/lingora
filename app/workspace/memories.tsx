@@ -6,6 +6,7 @@ import { Recorder } from "./recorder";
 import { Icon } from "../icons";
 import { EmptyArt } from "../art";
 import { removeMemory, saveMemory, shareMemory, updateMemory } from "./together-actions";
+import { BusySubmit } from "../busy-submit";
 
 export type MemoryItem = {
   id: string;
@@ -89,9 +90,9 @@ export function Memories({
           <input type="checkbox" name="share" value="yes" />{" "}
           {t("Share with my partner", "Поделиться с партнёром")}
         </label>
-        <button className="primary" disabled={!!clip && !consent}>
+        <BusySubmit disabled={!!clip && !consent} pending={t("Saving…", "Сохраняем…")}>
           {t("Save memory", "Сохранить воспоминание")}
-        </button>
+        </BusySubmit>
       </form>
       </details>
       <div className="memory-grid">
