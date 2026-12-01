@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sortEntries, filterEntries, groupByMonth, monthLabel, dayLabel, dayBadge, onThisDay, galleryLayout, chosenDay, photosOf, voiceOf, visualsOf, videoTypeOf } from "../lib/memories.ts";
+import { sortEntries, filterEntries, groupByMonth, monthLabel, dayLabel, dayBadge, onThisDay, galleryLayout, chosenDay, photosOf, voiceOf, visualsOf, videoTypeOf, refusalText } from "../lib/memories.ts";
 import { fitWithin } from "../lib/image-resize.ts";
 
 const e = (id, day, over = {}) => ({ id, owner_id: "me", title: id, body: "", shared: false, happened_on: day, created_at: day + "T10:00:00Z", files: [], ...over });
@@ -86,4 +86,14 @@ test("a video's type comes from the file, or from its ending when the phone leav
   assert.equal(videoTypeOf({ name: "clip.mkv", type: "video/x-matroska" }), null);
   assert.equal(videoTypeOf({ name: "photo.jpg", type: "image/jpeg" }), null);
   assert.equal(videoTypeOf({ name: "doc.pdf", type: "" }), null);
+});
+
+test("every reason a file was refused has plain words in both languages, and unknown ones fall back to a retry hint", () => {
+  for (const code of ["limit", "unsupported", "too_large", "update", "unavailable", "unreadable", "failed", "anything-else"]) {
+    const [en, ru] = refusalText(code);
+    assert.ok(en.length > 10 && ru.length > 10, code);
+    assert.ok(!/[–—]/.test(en + ru), "no dashes: " + code);
+  }
+  assert.equal(refusalText("limit")[0], "A memory holds up to 12 photos and videos.");
+  assert.match(refusalText("nonsense")[0], /Try again/);
 });

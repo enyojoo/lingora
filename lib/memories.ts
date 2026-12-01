@@ -127,3 +127,23 @@ export function videoTypeOf(file: { name: string; type: string }): (typeof VIDEO
   const ext = file.name.toLowerCase().split(".").pop();
   return ext === "mp4" || ext === "m4v" ? "video/mp4" : ext === "mov" ? "video/quicktime" : ext === "webm" ? "video/webm" : null;
 }
+
+/** Why a file could not be added, in plain words (English, Russian). */
+export function refusalText(code: string): [string, string] {
+  switch (code) {
+    case "limit":
+      return ["A memory holds up to 12 photos and videos.", "В одном воспоминании до 12 фото и видео."];
+    case "unsupported":
+      return ["That file type is not supported.", "Этот тип файла не поддерживается."];
+    case "too_large":
+      return ["That file is too large.", "Файл слишком большой."];
+    case "update":
+      return ["The app's database needs its latest update first.", "Базе данных приложения нужно последнее обновление."];
+    case "unavailable":
+      return ["This memory could not be found. Reload the page and try again.", "Воспоминание не найдено. Обновите страницу и попробуйте снова."];
+    case "unreadable":
+      return ["This photo could not be read on your phone. Try another one.", "Не удалось прочитать это фото на телефоне. Попробуйте другое."];
+    default:
+      return ["The server could not store the file. Try again in a moment.", "Сервер не смог сохранить файл. Попробуйте ещё раз чуть позже."];
+  }
+}

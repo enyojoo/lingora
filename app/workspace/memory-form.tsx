@@ -4,7 +4,7 @@ import { Icon } from "../icons";
 import { Recorder } from "./recorder";
 import { translator, type Mode } from "../../lib/demo";
 import { createBrowserClient } from "@supabase/ssr";
-import { MAX_PHOTOS, MAX_VIDEOS, VIDEO_LIMIT, videoTypeOf, visualsOf, voiceOf, type MemoryEntry } from "../../lib/memories";
+import { MAX_PHOTOS, MAX_VIDEOS, VIDEO_LIMIT, refusalText, videoTypeOf, visualsOf, voiceOf, type MemoryEntry } from "../../lib/memories";
 import { videoSize } from "../../lib/video-meta";
 import { prepareImage } from "../../lib/image-resize";
 import { addMemoryPhoto, addMemoryVideo, addMemoryVoice, createMemory, prepareMemoryVideo, removeMemoryFile, updateMemoryDetails } from "./memory-actions";
@@ -97,15 +97,45 @@ export function MemoryForm({
   }
 
   /** Photos are shrunk and sent through the app; videos go straight to storage with a one-time ticket. */
-  async function sendVideo(id: string, file: File) {
+  /** Each of these returns null when the file was added, or the reason it was not. */
+  async function sendVideo(id: string, file: File): Promise<string | null> {
     const type = videoTypeOf(file);
-    if (!type) throw Error("unsupported");
+    if (!type) return "unsupported";
     const ticket = await prepareMemoryVideo(journey, id, type, file.size);
+    if ("error" in ticket) return ticket.error;
     const client = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
     const sent = await client.storage.from("together-media").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType: type });
-    if (sent.error) throw Error("upload failed");
+    if (sent.error) return "failed";
     const size = await videoSize(file);
-    await addMemoryVideo(journey, id, ticket.path, size?.width ?? 0, size?.height ?? 0);
+    const added = await addMemoryVideo(journey, id, ticket.path, size?.width ?? 0, size?.height ?? 0);
+    return "error" in added ? added.error : null;
+  }
+  async function sendPhoto(id: string, file: File): Promise<string | null> {
+    let ready;
+    try {
+      ready = await prepareImage(file);
+    } catch {
+      return "unreadable";
+    }
+    const data = new FormData();
+    data.set("photo", new File([ready.blob], "photo.jpg", { type: "image/jpeg" }));
+    data.set("width", String(ready.width));
+    data.set("height", String(ready.height));
+    const added = await addMemoryPhoto(journey, id, data);
+    return "error" in added ? added.error : null;
+  }
+  /** One file, tried again once if the connection or server hiccuped (anything not clearly a refusal). */
+  async function sendOne(id: string, pick: Pick): Promise<string | null> {
+    const run = () => (pick.video ? sendVideo(id, pick.file) : sendPhoto(id, pick.file));
+    for (let attempt = 0; ; attempt++) {
+      let reason: string | null;
+      try {
+        reason = await run();
+      } catch {
+        reason = "failed";
+      }
+      if (reason !== "failed" || attempt >= 1) return reason;
+    }
   }
 
   async function save(event: React.FormEvent) {
@@ -128,42 +158,35 @@ export function MemoryForm({
       if (!id) throw Error("no memory");
       for (const file of removed) await removeMemoryFile(journey, id, file);
       setRemoved([]);
-      let failed = 0;
+      const reasons: string[] = [];
       const total = picks.length;
       let n = 0;
       for (const pick of picks) {
         n += 1;
-        setProgress(t(`Adding ${n} of ${total}…`, `Добавляем ${n} из ${total}…`));
-        try {
-          if (pick.video) {
-            setProgress(t(`Uploading video ${n} of ${total}. This can take a minute…`, `Загружаем видео ${n} из ${total}. Это может занять минуту…`));
-            await sendVideo(id, pick.file);
-          } else {
-            const ready = await prepareImage(pick.file);
-            const data = new FormData();
-            data.set("photo", new File([ready.blob], "photo.jpg", { type: "image/jpeg" }));
-            data.set("width", String(ready.width));
-            data.set("height", String(ready.height));
-            await addMemoryPhoto(journey, id, data);
-          }
-          setPicks((p) => p.filter((x) => x.key !== pick.key));
-        } catch {
-          failed += 1;
-        }
+        setProgress(
+          pick.video
+            ? t(`Uploading video ${n} of ${total}. This can take a minute…`, `Загружаем видео ${n} из ${total}. Это может занять минуту…`)
+            : t(`Adding ${n} of ${total}…`, `Добавляем ${n} из ${total}…`)
+        );
+        const reason = await sendOne(id, pick);
+        if (reason) reasons.push(reason);
+        else setPicks((p) => p.filter((x) => x.key !== pick.key));
       }
       if (clip && consent) {
         setProgress(t("Adding the recording…", "Добавляем запись…"));
         const data = new FormData();
         data.set("voice", clip);
         data.set("consent", "yes");
-        await addMemoryVoice(journey, id, data);
-        setClip(null);
+        const voiced = await addMemoryVoice(journey, id, data);
+        if ("error" in voiced) reasons.push(voiced.error);
+        else setClip(null);
       } else if (removeVoice && voice) await removeMemoryFile(journey, id, voice.id);
-      if (failed > 0) {
+      if (reasons.length > 0) {
+        const why = refusalText(reasons[0]);
         setError(
           t(
-            `The memory is saved, but ${failed} file${failed === 1 ? "" : "s"} could not be added. They are still here: try again, or remove them.`,
-            `Воспоминание сохранено, но файлов не добавлено: ${failed}. Они остались здесь: попробуйте снова или уберите их.`
+            `The memory is saved, but ${reasons.length} file${reasons.length === 1 ? "" : "s"} could not be added. ${why[0]} They are still here: try again, or remove them.`,
+            `Воспоминание сохранено, но файлов не добавлено: ${reasons.length}. ${why[1]} Они остались здесь: попробуйте снова или уберите их.`
           )
         );
         return;
