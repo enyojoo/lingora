@@ -1,5 +1,5 @@
 -- Restore missing checkpoints only. A concurrent normal save takes the same per-unit lock.
-create function public.restore_progress(journey uuid, checkpoints jsonb)
+create or replace function public.restore_progress(journey uuid, checkpoints jsonb)
 returns integer language plpgsql security definer set search_path='' as $$
 declare checkpoint record; inserted integer; total integer := 0;
 begin

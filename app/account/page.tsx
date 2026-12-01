@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { configured } from "../../lib/db/server";
 import { recover, signIn } from "./actions";
-import { LanguagePicker } from "../language-picker";
+import { PublicHeader } from "../public-header";
 import { resolveInterfaceMode } from "../../lib/locale-server";
 import { accountCopy } from "../../lib/public-copy";
 
@@ -18,12 +17,10 @@ export default async function Account({
       ? copy.notices[notice as keyof typeof copy.notices]
       : null;
   return (
-    <main className="reader landing">
-      <Link className="brand" href="/">
-        Lingora
-      </Link>
+    <>
+      <PublicHeader />
+      <main className="reader">
       <h1>{copy.title}</h1>
-      <LanguagePicker current={mode} />
       {status && <p role="status">{status}</p>}
       {configured() ? (
         <>
@@ -63,5 +60,6 @@ export default async function Account({
         <p>{copy.configure}</p>
       )}
     </main>
+    </>
   );
 }

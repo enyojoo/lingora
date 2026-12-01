@@ -1,6 +1,6 @@
 -- Answers stay in together_locks until both partners lock and one calls reveal.
 -- A skip or stop deletes those rows. Memories stay private until the owner shares them.
-create table public.together_sessions (
+create table if not exists public.together_sessions (
   id uuid primary key default gen_random_uuid(),
   journey_id uuid not null references public.learning_journeys on delete cascade,
   host_id uuid not null,
@@ -14,9 +14,9 @@ create table public.together_sessions (
   updated_at timestamptz not null default now()
 );
 
-create index together_open on public.together_sessions(journey_id, updated_at desc);
+create index if not exists together_open on public.together_sessions(journey_id, updated_at desc);
 
-create table public.together_locks (
+create table if not exists public.together_locks (
   session_id uuid not null references public.together_sessions on delete cascade,
   user_id uuid not null,
   position int not null check (position >= 0),
@@ -26,14 +26,14 @@ create table public.together_locks (
   primary key (session_id, user_id, position)
 );
 
-create table public.saved_prompts (
+create table if not exists public.saved_prompts (
   journey_id uuid not null references public.learning_journeys on delete cascade,
   owner_id uuid not null default auth.uid() references auth.users on delete cascade,
   card_id text not null check (card_id ~ '^disc-[0-9]{3}$'),
   primary key (journey_id, owner_id, card_id)
 );
 
-create table public.memories (
+create table if not exists public.memories (
   id uuid primary key default gen_random_uuid(),
   space_id uuid not null references public.learning_spaces on delete cascade,
   journey_id uuid not null references public.learning_journeys on delete cascade,
@@ -48,7 +48,7 @@ create table public.memories (
   check ((media_path is null) = (media_kind is null))
 );
 
-create index memories_journey on public.memories(journey_id, updated_at desc);
+create index if not exists memories_journey on public.memories(journey_id, updated_at desc);
 
 alter table public.together_sessions enable row level security;
 
@@ -70,7 +70,7 @@ grant insert (journey_id, title, body) on public.memories to authenticated;
 
 grant update (title, body, shared, media_path, media_kind) on public.memories to authenticated;
 
-create function public.prepare_memory() returns trigger
+create or replace function public.prepare_memory() returns trigger
 language plpgsql set search_path='' as $$
 declare space uuid;
 begin
@@ -100,32 +100,39 @@ begin
   return new;
 end $$;
 
+drop trigger if exists prepare_memory on public.memories;
 create trigger prepare_memory before insert or update on public.memories
   for each row execute function public.prepare_memory();
 
+drop policy if exists session_member on public.together_sessions;
 create policy session_member on public.together_sessions for select to authenticated using (
   exists (select from public.learning_journeys j where j.id = journey_id and auth.uid() in (j.learner_id, j.teacher_id))
 );
 
+drop policy if exists own_prompts on public.saved_prompts;
 create policy own_prompts on public.saved_prompts for all to authenticated using (
   owner_id = auth.uid() and exists (select from public.learning_journeys j where j.id = journey_id and auth.uid() in (j.learner_id, j.teacher_id))
 ) with check (
   owner_id = auth.uid() and exists (select from public.learning_journeys j where j.id = journey_id and auth.uid() in (j.learner_id, j.teacher_id))
 );
 
+drop policy if exists read_memories on public.memories;
 create policy read_memories on public.memories for select to authenticated using (
   exists (select from public.learning_journeys j where j.id = journey_id and auth.uid() in (j.learner_id, j.teacher_id) and (owner_id = auth.uid() or shared))
 );
 
+drop policy if exists insert_memory on public.memories;
 create policy insert_memory on public.memories for insert to authenticated with check (
   owner_id = auth.uid() and not shared and media_path is null
 );
 
+drop policy if exists update_memory on public.memories;
 create policy update_memory on public.memories for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid());
 
+drop policy if exists delete_memory on public.memories;
 create policy delete_memory on public.memories for delete to authenticated using (owner_id = auth.uid());
 
-create function public.member_session(session uuid)
+create or replace function public.member_session(session uuid)
 returns public.together_sessions
 language plpgsql security definer set search_path='' as $$
 declare s public.together_sessions;
@@ -139,7 +146,7 @@ begin
   return s;
 end $$;
 
-create function public.together_view(session uuid)
+create or replace function public.together_view(session uuid)
 returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -172,7 +179,7 @@ begin
   );
 end $$;
 
-create function public.open_together(journey uuid, activity text, cards text[])
+create or replace function public.open_together(journey uuid, activity text, cards text[])
 returns uuid
 language plpgsql security definer set search_path='' as $$
 declare
@@ -202,7 +209,7 @@ begin
   return created;
 end $$;
 
-create function public.lock_together(session uuid, expected int, answer text, guess text)
+create or replace function public.lock_together(session uuid, expected int, answer text, guess text)
 returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -234,7 +241,7 @@ begin
   return jsonb_build_object('ok', true, 'view', public.together_view(session));
 end $$;
 
-create function public.reveal_together(session uuid, expected int)
+create or replace function public.reveal_together(session uuid, expected int)
 returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare s public.together_sessions;
@@ -252,7 +259,7 @@ begin
   return jsonb_build_object('ok', true, 'view', public.together_view(session));
 end $$;
 
-create function public.move_together(session uuid, expected int, skip boolean)
+create or replace function public.move_together(session uuid, expected int, skip boolean)
 returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
@@ -278,7 +285,7 @@ begin
   return jsonb_build_object('ok', true, 'view', public.together_view(session));
 end $$;
 
-create function public.finish_together(session uuid, expected int)
+create or replace function public.finish_together(session uuid, expected int)
 returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare s public.together_sessions;
@@ -318,8 +325,14 @@ grant execute on function
 to authenticated;
 
 insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
-  values ('together-media', 'together-media', false, 4194304, array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4']);
+  values ('together-media', 'together-media', false, 4194304, array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4'])
+  on conflict (id) do update set
+    name = excluded.name,
+    public = excluded.public,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists memory_media_read on storage.objects;
 create policy memory_media_read on storage.objects for select to authenticated using (
   bucket_id = 'together-media' and exists (
     select from public.memories m
@@ -330,6 +343,7 @@ create policy memory_media_read on storage.objects for select to authenticated u
   )
 );
 
+drop policy if exists memory_media_upload on storage.objects;
 create policy memory_media_upload on storage.objects for insert to authenticated with check (
   bucket_id = 'together-media' and exists (
     select from public.memories m
@@ -339,6 +353,7 @@ create policy memory_media_upload on storage.objects for insert to authenticated
   )
 );
 
+drop policy if exists memory_media_delete on storage.objects;
 create policy memory_media_delete on storage.objects for delete to authenticated using (
   bucket_id = 'together-media' and exists (
     select from public.memories m

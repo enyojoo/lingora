@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { confirm } from "../../account/actions";
-import { LanguagePicker } from "../../language-picker";
+import { PublicHeader } from "../../public-header";
 import { resolveInterfaceMode } from "../../../lib/locale-server";
 import { confirmCopy } from "../../../lib/public-copy";
 import { translator } from "../../../lib/demo";
@@ -20,14 +19,12 @@ export default async function Confirm({
   const kind = params.type === "invite" ? "invite" : "recovery";
   const copy = confirmCopy(mode, kind);
   return (
-    <main className="reader landing">
-      <Link className="brand" href="/">
-        Lingora
-      </Link>
+    <>
+      <PublicHeader />
+      <main className="reader">
       <p className="kicker">
         {t("Lingora · Private space", "Lingora · Личное пространство")}
       </p>
-      <LanguagePicker current={mode} />
       <h1>
         {copy.title}
         <br />
@@ -51,5 +48,6 @@ export default async function Confirm({
         <button className="primary">{copy.submit}</button>
       </form>
     </main>
+    </>
   );
 }

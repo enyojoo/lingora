@@ -1,5 +1,5 @@
 -- Give each recording its own object address so an old playback link cannot serve a new answer.
-create function public.voice_key_matches(object_name text, journey uuid, learner uuid, assignment uuid)
+create or replace function public.voice_key_matches(object_name text, journey uuid, learner uuid, assignment uuid)
 returns boolean language sql immutable strict set search_path='' as $$
  select object_name ~ ('^'||journey::text||'/'||learner::text||'/'||assignment::text||'/[a-f0-9]{64}$')
 $$;

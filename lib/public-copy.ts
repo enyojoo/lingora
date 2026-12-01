@@ -4,14 +4,11 @@ import { translator } from "./demo";
 export function landingCopy(mode: Mode) {
   const t = translator(mode);
   return {
-    kicker: t("Lingora", "Лингора"),
-    title: t(
-      "Learn a language.\nDiscover each other.",
-      "Учите язык.\nУзнавайте друг друга."
-    ),
+    titleLine1: t("Learn a language.", "Учите язык."),
+    titleLine2: t("Discover each other.", "Узнавайте друг друга."),
     subtitle: t(
-      "A private course for two.",
-      "Личный курс для двоих."
+      "Different languages. One connection.",
+      "Разные языки. Одна связь."
     ),
     signIn: t("Sign in", "Войти"),
   };

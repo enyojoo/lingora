@@ -1,7 +1,11 @@
 -- A withdrawn response can be replaced on the same assignment. Feedback belongs to the response the teacher read.
-alter table public.submissions add column response_id uuid not null default gen_random_uuid() unique;
+alter table public.submissions add column if not exists response_id uuid;
+update public.submissions set response_id = gen_random_uuid() where response_id is null;
+alter table public.submissions alter column response_id set default gen_random_uuid();
+alter table public.submissions alter column response_id set not null;
+create unique index if not exists submissions_response_id_key on public.submissions(response_id);
 revoke insert,update(body) on public.teacher_feedback from authenticated;
-create function public.review_submission(task_id uuid, response uuid, comment_body text) returns void
+create or replace function public.review_submission(task_id uuid, response uuid, comment_body text) returns void
 language plpgsql security definer set search_path='' as $$
 begin
  perform 1 from public.submissions s join public.assignments a on a.id=s.assignment_id

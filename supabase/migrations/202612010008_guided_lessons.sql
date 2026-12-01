@@ -1,4 +1,4 @@
-create table public.guided_lessons (
+create table if not exists public.guided_lessons (
  journey_id uuid references public.learning_journeys on delete cascade,
  unit_id text not null check(unit_id ~ '^ru-en-(00[1-9]|0[1-6][0-9]|07[0-2])$'),
  version integer not null default 1 check(version=1),
@@ -15,11 +15,15 @@ create table public.guided_lessons (
 alter table public.guided_lessons enable row level security;
 revoke all on public.guided_lessons from public, anon, authenticated;
 grant select on public.guided_lessons to authenticated;
+drop policy if exists guided_members on public.guided_lessons;
 create policy guided_members on public.guided_lessons for select to authenticated using
  (exists(select from public.learning_journeys j where j.id=journey_id and auth.uid() in(j.teacher_id,j.learner_id)));
-alter publication supabase_realtime add table public.guided_lessons;
+do $$ begin
+  alter publication supabase_realtime add table public.guided_lessons;
+exception when duplicate_object then null;
+end $$;
 
-create function public.guided_move(journey uuid, unit text, expected int, command text, destination text, duration int)
+create or replace function public.guided_move(journey uuid, unit text, expected int, command text, destination text, duration int)
 returns public.guided_lessons language plpgsql security definer set search_path='' as $$
 declare j public.learning_journeys; s public.guided_lessons; teacher boolean; stage text;
 begin
