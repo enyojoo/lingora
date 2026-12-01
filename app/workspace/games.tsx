@@ -17,10 +17,13 @@ export function MemoryMatch({
   words,
   t,
   target = "en",
+  onMiss,
 }: {
   words: Triple[];
   t: Translate;
   target?: Target;
+  /** Called with the word being practised when a wrong pair is tapped. */
+  onMiss?: (term: string) => void;
 }) {
   // The shuffle is random, so nothing is drawn until the page is on the client.
   const client = useSyncExternalStore(noop, () => true, () => false);
@@ -78,6 +81,9 @@ export function MemoryMatch({
     }
     setWrong([selected, i]);
     announce(t("Not a pair. Try again.", "Не пара. Попробуйте ещё раз."));
+    // The word that was asked for, in the language being learned, goes to review.
+    const asked = tiles.find((x) => x.pair === first.pair && x.side === "en");
+    if (asked) onMiss?.(asked.text);
     timer.current = setTimeout(() => {
       setWrong([]);
       select(null);

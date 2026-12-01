@@ -14,17 +14,30 @@ export default async function Page({
     ctx = await journeyContext(journey);
   if (!ctx || ctx.teacher) notFound();
   const { db, user } = ctx;
+  const readWords = async () => {
+    const full = await db
+      .from("vocabulary_reviews")
+      .select("lesson_id,term,due_at,streak")
+      .eq("journey_id", journey)
+      .order("due_at");
+    // Until the adaptive review migration is applied, words simply start from step 0.
+    if (full.error?.code === "42703") {
+      const basic = await db
+        .from("vocabulary_reviews")
+        .select("lesson_id,term,due_at")
+        .eq("journey_id", journey)
+        .order("due_at");
+      return { error: basic.error, data: (basic.data ?? []).map((w) => ({ ...w, streak: 0 })) };
+    }
+    return full;
+  };
   const [profile, words] = await Promise.all([
     db
       .from("profiles")
       .select("mode,review_timezone")
       .eq("id", user.id)
       .single(),
-    db
-      .from("vocabulary_reviews")
-      .select("lesson_id,term,due_at")
-      .eq("journey_id", journey)
-      .order("due_at"),
+    readWords(),
   ]);
   if (profile.error || words.error) throw Error("Could not open vocabulary");
   const catalogue = course.lessons.map((l) => {
@@ -48,7 +61,7 @@ export default async function Page({
       mode={toMode(profile.data.mode)}
       target={ctx.reversed ? "ru" : "en"}
       catalogue={catalogue}
-      saved={words.data}
+      saved={words.data ?? []}
       selected={catalogue.find((l) => l.id === lesson)?.id || catalogue[0].id}
     />
   );

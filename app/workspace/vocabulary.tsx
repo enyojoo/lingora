@@ -6,11 +6,11 @@ import Link from "next/link";
 import { AudioButton, type Triple, type Target } from "../activities";
 import { Icon } from "../icons";
 import { translator, type Mode } from "../../lib/demo";
-import { ratings, type Rating } from "../../lib/study";
+import { gapLabel, previewGaps, ratings, type Rating } from "../../lib/study";
 import { changeWord, reviewTimezone } from "./study-actions";
 import { Swap } from "../swap-label";
 import { useInstant } from "./instant";
-type Saved = { lesson_id: string; term: string; due_at: string };
+type Saved = { lesson_id: string; term: string; due_at: string; streak?: number };
 export function Vocabulary({
   journey,
   mode,
@@ -116,20 +116,9 @@ export function Vocabulary({
                       void change(card.lesson_id, card.term, r, card.due_at)
                     }
                   >
-                    {t(
-                      [
-                        "Again · 10 min",
-                        "Hard · 1 day",
-                        "Good · 3 days",
-                        "Easy · 7 days",
-                      ][i],
-                      [
-                        "Ещё раз · 10 мин",
-                        "Трудно · 1 день",
-                        "Помню · 3 дня",
-                        "Легко · 7 дней",
-                      ][i]
-                    )}
+                    {/* The gap each button gives depends on how well this word is known. */}
+                    {t(["Again", "Hard", "Good", "Easy"][i], ["Ещё раз", "Трудно", "Помню", "Легко"][i])} ·{" "}
+                    {gapLabel(previewGaps({ streak: card.streak ?? 0, lapses: 0 })[r], mode === "ru")}
                   </button>
                 ))}
               </div>

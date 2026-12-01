@@ -6,6 +6,7 @@ import { toMode, translator } from "../../../../lib/demo";
 import { getWorkspace } from "../../../../lib/workspace";
 import { Icon } from "../../../icons";
 import { GameArena } from "../../games/arena";
+import { loadOpenDuel } from "../../../../lib/duel-open";
 
 export default async function GamesPage({
   params,
@@ -43,6 +44,14 @@ export default async function GamesPage({
   const t = translator(mode);
   const me = (profile.data?.preferred_address || profile.data?.display_name || "").trim() || t("You", "Вы");
   const partner = workspace.state?.partner?.name || t("Partner", "Партнёр");
+  const canDuel = Boolean(ctx.journey.learner_id && ctx.journey.teacher_id);
+  const [open, record] = canDuel
+    ? await Promise.all([
+        loadOpenDuel(ctx.db, journey, ctx.user.id),
+        ctx.db.from("word_duels").select("best_streak").eq("journey_id", journey).order("best_streak", { ascending: false }).limit(1).maybeSingle(),
+      ])
+    : [null, null];
+  const bestTogether = record?.data?.best_streak ?? 0;
   return (
     <main className="reader wide">
       <Link className="back" href="/workspace#play">
@@ -56,7 +65,27 @@ export default async function GamesPage({
           "Короткие игры по выбранному уроку. Играйте в одиночку или передавайте экран друг другу. Без таймера и без оценок."
         )}
       </p>
+      {open && (
+        <section className="together-bar" role="status">
+          <Icon name="together" size={22} />
+          <p>
+            {open.mine
+              ? t("Your word game for two is still open.", "Ваша игра на двоих ещё открыта.")
+              : t(partner + " started a word game for two.", partner + " начал(а) игру на двоих.")}
+          </p>
+          <Link className="primary rose" href={"/workspace/" + journey + "/games/duel/" + open.id}>
+            {open.mine ? t("Rejoin", "Вернуться") : t("Join", "Присоединиться")} →
+          </Link>
+        </section>
+      )}
+      {bestTogether > 0 && (
+        <p className="hint" style={{ textAlign: "left" }}>
+          <Icon name="sparkles" size={14} /> {t(`Your best team streak together: ${bestTogether}`, `Ваша лучшая общая серия: ${bestTogether}`)}
+        </p>
+      )}
       <GameArena
+        record={!ctx.teacher}
+        canDuel={canDuel}
         mode={mode}
         target={rev ? "ru" : "en"}
         journey={journey}

@@ -14,12 +14,15 @@ import { Recorder } from "./recorder";
 import { Icon } from "../icons";
 import { Select, lessonOptions } from "../select";
 import { EmptyArt } from "../art";
+import { dueLabel } from "../../lib/homework-view";
 export type HomeworkItem = {
   pendingVoice: boolean;
   id: string;
   lesson_id: string;
   activity_id: (typeof assignedSteps)[number];
   prompt: string;
+  /** Optional day it is due (YYYY-MM-DD). */
+  due_on?: string | null;
   submissions: {
     body: string;
     response_id: string;
@@ -48,7 +51,7 @@ function useMutation(t: Translate) {
       }
     });
   }
-  return { busy, message: busy ? t("Saving…", "Сохраняем…") : message, run };
+  return { busy, message, run };
 }
 function Task({
   journey,
@@ -56,12 +59,16 @@ function Task({
   teacher,
   t,
   lesson,
+  today,
+  ru,
 }: {
   journey: string;
   item: HomeworkItem;
   teacher: boolean;
   t: Translate;
   lesson: Lesson;
+  today: string;
+  ru: boolean;
 }) {
   const { busy, message, run } = useMutation(t),
     [clip, setClip] = useState<File | null>(null),
@@ -99,6 +106,16 @@ function Task({
         </span>
       </div>
       <h2>{t(lesson.en, lesson.ru)}</h2>
+      {item.due_on && !(sub && !sub.withdrawn) && (() => {
+        const due = dueLabel(item.due_on, today, ru);
+        return (
+          <p className="hw-due">
+            <span className={"chip " + (due.late ? "rose" : "")}>
+              <Icon name="clock" size={14} /> {due.text}
+            </span>
+          </p>
+        );
+      })()}
       <p className="preserve">{item.prompt}</p>
       <Link
         className="btn"
@@ -270,12 +287,15 @@ export function Homework({
   mode,
   items,
   lessons,
+  today,
 }: {
   journey: string;
   teacher: boolean;
   mode: Mode;
   items: HomeworkItem[];
   lessons: Lesson[];
+  /** The viewer's calendar day, so "due today" means their today. */
+  today: string;
 }) {
   const t = translator(mode),
     { busy, message, run } = useMutation(t),
@@ -288,7 +308,7 @@ export function Homework({
       <h1>{teacher ? t("Assignments and feedback", "Задания и комментарии") : t("Homework", "Домашнее задание")}</h1>
       <p className="intro">
         {teacher
-          ? t("Set a small task, read her answer, reply kindly.", "Дай небольшое задание, прочитай ответ, ответь тепло.")
+          ? t("Set a small task, read their answer, reply kindly.", "Дай небольшое задание, прочитай ответ, ответь тепло.")
           : t("Small tasks from your teacher. Answer in writing or with your voice, whichever is easier.", "Небольшие задания от преподавателя. Отвечай письменно или голосом - как удобнее.")}
       </p>
       {teacher && (
@@ -324,6 +344,10 @@ export function Homework({
             />
           </label>
           <label>
+            {t("Due date (optional)", "Срок сдачи (необязательно)")}
+            <input type="date" name="due" min={today} />
+          </label>
+          <label>
             {t("Instructions for the learner", "Задание для ученика")}
             <textarea required maxLength={2000} name="prompt" />
           </label>
@@ -348,6 +372,8 @@ export function Homework({
           item={item}
           t={t}
           lesson={lessons.find((l) => l.id === item.lesson_id)!}
+          today={today}
+          ru={mode === "ru"}
         />
       ))}
     </main>

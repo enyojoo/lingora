@@ -27,11 +27,14 @@ export function SameDevice({
   activity,
   journey,
   cardId,
+  deck,
   mode,
 }: {
   activity: Activity;
   journey?: string;
   cardId?: string;
+  /** A ready-made list of card ids (for example the cards that suit a lesson). */
+  deck?: string[];
   mode: Mode;
 }) {
   const t = translator(mode);
@@ -40,11 +43,14 @@ export function SameDevice({
   const [empty, setEmpty] = useState(false);
   const meta = activities.find(([id]) => id === activity);
   function start() {
-    const ids = buildDeck(activity, {
-      includeOptional: optional,
-      limit: cardId ? 1 : 8,
-      only: cardId,
-    });
+    const known = new Set(playable(activity).map((card) => card.id));
+    const ids = deck?.filter((id) => known.has(id)).length
+      ? deck.filter((id) => known.has(id))
+      : buildDeck(activity, {
+          includeOptional: optional,
+          limit: cardId ? 1 : 8,
+          only: cardId,
+        });
     const next = ids.map(
       (id) => playable(activity).find((card) => card.id === id)!
     );

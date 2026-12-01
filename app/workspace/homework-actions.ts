@@ -5,6 +5,7 @@ import { journeyContext } from "../../lib/db/server";
 import { course } from "../../lib/course";
 import { russianLayer } from "../../lib/guided-ru";
 import { assignedSteps, audioFormat, voiceLimit } from "../../lib/study";
+import { parseDue } from "../../lib/homework-view";
 
 export async function assign(journey: string, id: string, form: FormData) {
   const ctx = await journeyContext(journey);
@@ -21,13 +22,13 @@ export async function assign(journey: string, id: string, form: FormData) {
     prompt.length > 2000
   )
     throw Error("Invalid assignment");
-  const { error } = await ctx.db.from("assignments").insert({
-    id,
-    journey_id: journey,
-    lesson_id: lesson,
-    activity_id: step,
-    prompt,
-  });
+  // An optional due date, in the teacher's own time zone.
+  const zone = (await ctx.db.from("profiles").select("review_timezone").eq("id", ctx.user.id).maybeSingle()).data?.review_timezone || "UTC";
+  const due = parseDue(String(form.get("due") || ""), new Date(), zone);
+  const row: Record<string, unknown> = { id, journey_id: journey, lesson_id: lesson, activity_id: step, prompt };
+  let { error } = await ctx.db.from("assignments").insert(due ? { ...row, due_on: due } : row);
+  // A database without the teacher-view migration just ignores the due date.
+  if (error?.code === "42703") ({ error } = await ctx.db.from("assignments").insert(row));
   if (error) {
     const existing = await ctx.db
       .from("assignments")

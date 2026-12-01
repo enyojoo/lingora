@@ -16,6 +16,7 @@ import { Icon, IconBadge, type IconName } from "../icons";
 import { DailyArt } from "../art";
 import { openSession, togglePrompt } from "./together-actions";
 import { Swap } from "../swap-label";
+import { Select, lessonOptions } from "../select";
 
 export function TogetherHub({
   journey,
@@ -23,12 +24,17 @@ export function TogetherHub({
   sessions,
   daily,
   mode,
+  lessons,
+  lesson: initialLesson,
 }: {
   journey: string;
   saved: string[];
   sessions: { id: string; activity: string; position: number; cardIds: string[] }[];
   daily: Playable;
   mode: Mode;
+  lessons: { id: string; en: string; ru: string }[];
+  /** The lesson being studied: conversation cards follow it by default. */
+  lesson: string;
 }) {
   const router = useRouter();
   const t = translator(mode);
@@ -39,6 +45,7 @@ export function TogetherHub({
   const [index, setIndex] = useState(0);
   const [savedIds, setSaved] = useState(saved);
   const [message, setMessage] = useState("");
+  const [lesson, setLesson] = useState(initialLesson);
   const cardGames = new Set([
     "discover",
     "choice",
@@ -56,13 +63,14 @@ export function TogetherHub({
   const ids = order?.filter((id) => filtered.some((card) => card.id === id)) ||
     filtered.map((card) => card.id);
   const card = filtered.find((item) => item.id === ids[index % Math.max(ids.length, 1)]);
-  async function begin(activity: string, cardId?: string) {
+  async function begin(activity: string, cardId?: string, forLesson?: string) {
     setMessage("");
     try {
       await openSession(journey, {
         activity,
         includeOptional: optional,
         cardId,
+        lesson: forLesson,
         category:
           !cardId && cardGames.has(activity) && category !== "all"
             ? category
@@ -113,6 +121,33 @@ export function TogetherHub({
           </Link>
           <button onClick={() => void begin(activityFor(daily.kind), daily.id)}>
             {t("Answer on two devices", "Ответить на двух устройствах")}
+          </button>
+        </div>
+      </section>
+
+      <section className="panel lesson-talk" aria-labelledby="lesson-talk-title">
+        <h2 id="lesson-talk-title">{B("Talk about your lesson", "Поговорите об уроке")}</h2>
+        <p>
+          {t(
+            "Conversation questions that use words from the lesson, so you practise what you are learning while you get to know each other.",
+            "Вопросы для разговора со словами из урока: вы практикуете выученное и узнаёте друг друга."
+          )}
+        </p>
+        <label>
+          {t("Lesson", "Урок")}
+          <Select
+            label={t("Lesson", "Урок")}
+            value={lesson}
+            onChange={setLesson}
+            options={lessonOptions(lessons, t)}
+          />
+        </label>
+        <div className="row">
+          <Link className="btn primary" href={playBase + "discover&lesson=" + lesson}>
+            {t("This device", "Это устройство")} →
+          </Link>
+          <button onClick={() => void begin("discover", undefined, lesson)}>
+            {t("Two devices", "Два устройства")}
           </button>
         </div>
       </section>

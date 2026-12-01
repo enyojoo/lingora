@@ -4,6 +4,7 @@ import { journeyContext } from "../../../../lib/db/server";
 import { course } from "../../../../lib/course";
 import { russianLayer, russianUnitIds } from "../../../../lib/guided-ru";
 import { Homework, type HomeworkItem } from "../../homework";
+import { dayIn } from "../../../../lib/today";
 export default async function Page({
   params,
 }: {
@@ -12,15 +13,23 @@ export default async function Page({
   const { journey } = await params,
     ctx = await journeyContext(journey);
   if (!ctx) notFound();
-  const [profile, items, pending] = await Promise.all([
-    ctx.db.from("profiles").select("mode").eq("id", ctx.user.id).single(),
+  const select = (withDue: boolean) =>
     ctx.db
       .from("assignments")
       .select(
-        "id,lesson_id,activity_id,prompt,submissions(response_id,body,voice_path,withdrawn,teacher_feedback(body))"
+        (withDue ? "id,lesson_id,activity_id,prompt,due_on," : "id,lesson_id,activity_id,prompt,") +
+          "submissions(response_id,body,voice_path,withdrawn,teacher_feedback(body))"
       )
       .eq("journey_id", journey)
-      .order("created_at", { ascending: false }),
+      .order("created_at", { ascending: false });
+  const readItems = async () => {
+    const first = await select(true);
+    // Until the teacher-view migration is applied there is simply no due date.
+    return first.error?.code === "42703" ? select(false) : first;
+  };
+  const [profile, items, pending] = await Promise.all([
+    ctx.db.from("profiles").select("mode,review_timezone").eq("id", ctx.user.id).single(),
+    readItems(),
     ctx.db.rpc("pending_voice_uploads", { journey }),
   ]);
   if (profile.error || items.error || pending.error)
@@ -29,6 +38,7 @@ export default async function Page({
     <Homework
       journey={journey}
       teacher={ctx.teacher}
+      today={dayIn(profile.data.review_timezone || "UTC")}
       mode={toMode(profile.data.mode)}
       items={(items.data as unknown as HomeworkItem[]).map((item) => ({
         ...item,

@@ -12,6 +12,7 @@ import {
 } from "../../lib/discover";
 import { visibleSession, type TogetherView } from "../../lib/session-view";
 import { audioFormat, voiceLimit } from "../../lib/study";
+import { lessonDeckFor } from "../../lib/lesson-deck";
 
 async function room(journey: string) {
   const ctx = await journeyContext(journey);
@@ -31,10 +32,17 @@ export async function openSession(
     cardId?: string;
     category?: string;
     level?: string;
+    /** A lesson id: choose conversation cards that suit that lesson. */
+    lesson?: string;
   }
 ) {
   const activity = activityOf(input.activity);
-  const ids = buildDeck(activity, {
+  const ctxForLesson = input.lesson ? await room(journey) : null;
+  const linked =
+    ctxForLesson && activity === "discover"
+      ? lessonDeckFor(input.lesson!, ctxForLesson.reversed, String(randomInt(0, 1_000_000)), Boolean(input.includeOptional))
+      : null;
+  const ids = linked?.ids.length ? linked.ids : buildDeck(activity, {
     includeOptional: Boolean(input.includeOptional),
     category: input.category || undefined,
     level: input.level || undefined,

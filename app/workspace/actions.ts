@@ -114,6 +114,10 @@ export async function preferences(form: FormData) {
   const share = form.get("share_presence");
   if (share === "yes" || share === "no")
     await db.from("profiles").update({ share_presence: share === "yes" }).eq("id", user.id);
+  const progress = form.get("share_progress");
+  // Ignored on databases that have not applied the teacher-view migration yet.
+  if (progress === "yes" || progress === "no")
+    await db.from("profiles").update({ share_progress: progress === "yes" }).eq("id", user.id);
   const native = String(form.get("native") ?? "");
   // Allowed only until a partner joins; the database refuses afterwards.
   if (native === "en" || native === "ru") await db.rpc("set_native_language", { lang: native });

@@ -177,7 +177,6 @@ export function Player({
         </>
       )}
       <div aria-live="polite">
-        {status === "saving" && t("Saving…", "Сохраняем…")}
         {status === "saved" && t("Saved", "Сохранено")}
         {status === "error" && pending && (
           <>
@@ -255,8 +254,6 @@ export function Player({
                 "Could not save. Please retry.",
                 "Не удалось сохранить. Попробуй ещё раз."
               )
-            : noteStatus === "saving"
-            ? t("Saving…", "Сохраняем…")
             : ""}
         </p>
       </details>

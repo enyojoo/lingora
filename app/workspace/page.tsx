@@ -12,17 +12,36 @@ import { NativeChooser, PartnerInvite, RoleChooser } from "./pairing";
 import { Ideas } from "./insights/ideas";
 import { buildIdeas, type SharedInsights } from "../../lib/care-view";
 import { russianLayer, russianUnitIds } from "../../lib/guided-ru";
+import { TodayCard } from "./today";
+import { dayIn, gameOfTheDay } from "../../lib/today";
+import { TeacherPulse } from "./teacher-pulse";
+import { parseActivity, type LearnerActivity } from "../../lib/teacher-view";
+import { learnerHomework, teacherHomework, type HomeworkSummaryItem } from "../../lib/homework-view";
+import { loadOpenDuel } from "../../lib/duel-open";
 
 export default async function Dashboard() {
   const { db, user, state } = await getWorkspace();
   const journeyId = state?.journey;
-  const [profile, journeys, progress, invites, care] = await Promise.all([
+  const learning = state?.role === "learn";
+  const nowIso = new Date().toISOString();
+  // The learner's review queue: counted on the server, so the Today card needs no extra round trip.
+  const count = (q: PromiseLike<{ count: number | null; error: unknown }>) =>
+    Promise.resolve(q).then((r) => (r.error ? 0 : (r.count ?? 0)));
+  const reviews = (extra?: (q: ReturnType<typeof dueBase>) => ReturnType<typeof dueBase>) => {
+    const base = dueBase();
+    return count(extra ? extra(base) : base);
+  };
+  function dueBase() {
+    return db.from("vocabulary_reviews").select("term", { count: "exact", head: true }).eq("journey_id", journeyId!);
+  }
+  const teaching = state?.role === "teach";
+  const [profile, journeys, progress, invites, care, reviewCounts, homework, activity, openDuel] = await Promise.all([
     getWorkspaceProfile(),
     journeyId
       ? db.from("learning_journeys").select("id,teacher_id,learner_id,source_lang").eq("id", journeyId)
       : { data: [], error: null },
     journeyId
-      ? db.from("lesson_progress").select("unit_id,completed_at").eq("journey_id", journeyId)
+      ? db.from("lesson_progress").select("unit_id,completed_at,updated_at").eq("journey_id", journeyId)
           .order("updated_at", { ascending: false })
       : { data: [], error: null },
     journeyId
@@ -30,6 +49,16 @@ export default async function Dashboard() {
           .in("social", ["invite", "offer", "joined"])
       : { data: [], error: null },
     state?.partner && journeyId ? loadCare(db, user.id) : null,
+    learning && journeyId
+      ? Promise.all([
+          reviews(),
+          reviews((q) => q.lte("due_at", nowIso)),
+          reviews((q) => q.lte("due_at", nowIso).eq("source", "mistake")),
+        ])
+      : Promise.resolve([0, 0, 0] as number[]),
+    journeyId ? loadHomework(db, journeyId) : Promise.resolve([] as HomeworkSummaryItem[]),
+    teaching && journeyId ? loadActivity(db, journeyId) : Promise.resolve(null),
+    state?.partner && journeyId ? loadOpenDuel(db, journeyId, user.id) : Promise.resolve(null),
   ]);
   if (profile.error || journeys.error || progress.error || invites.error)
     throw Error("Could not load workspace");
@@ -117,6 +146,11 @@ export default async function Dashboard() {
           : resume?.startsWith("review-0")
             ? Number(resume.slice(-1))
             : 6;
+        // Today's plan is for the person learning here; their day follows their own time zone.
+        const zone = p?.review_timezone || "UTC";
+        const today = dayIn(zone);
+        const lessonToday = rows.some((x) => x.updated_at && dayIn(zone, x.updated_at) === today);
+        const todayGame = gameOfTheDay(today);
         const pendingInvite = invites.data.filter(
           (i) => i.social === (teacher ? "invite" : "offer")
         );
@@ -163,6 +197,16 @@ export default async function Dashboard() {
               </div>
             </div>
 
+            {openDuel && !openDuel.mine && (
+              <div className="together-bar" role="status">
+                <Icon name="together" size={22} />
+                <p>{t((partnerName || "Your partner") + " started a word game for two.", (partnerName || "Партнёр") + " начал(а) игру на двоих.")}</p>
+                <Link className="primary rose" href={"/workspace/" + j.id + "/games/duel/" + openDuel.id}>
+                  {t("Join", "Присоединиться")} →
+                </Link>
+              </div>
+            )}
+
             {(pendingInvite.length > 0 || shared.length > 0) && (
               <div className="together-bar" role="status">
                 <Icon name="mail" size={22} />
@@ -197,6 +241,39 @@ export default async function Dashboard() {
                   "Партнёр ещё не присоединился. Можно просматривать курс и готовить материалы."
                 )}
               </p>
+            )}
+
+            {teacher && j.learner_id && (
+              <TeacherPulse
+                mode={mode}
+                journey={j.id}
+                name={partnerName || t("your partner", "ваш партнёр")}
+                online={Boolean(state?.partner?.online)}
+                activity={activity}
+                homework={teacherHomework(homework, today)}
+                zone={zone}
+                now={new Date()}
+              />
+            )}
+
+            {!teacher && j.learner_id === user.id && (
+              <TodayCard
+                homework={{ ...learnerHomework(homework, today), today, href: base + "homework" }}
+                mode={mode}
+                journey={j.id}
+                day={today}
+                words={{ saved: reviewCounts[0], due: reviewCounts[1], missed: reviewCounts[2] }}
+                lesson={{
+                  done: lessonToday,
+                  started: Boolean(resumeLesson && rows.some((x) => x.unit_id === resumeLesson.id)),
+                  title: resumeLesson ? [resumeLesson.title, resumeLesson.ru] : null,
+                  href: resumeLesson ? guidedPath(j.id, resumeLesson.id) : resume ? base + resume : base,
+                }}
+                game={{
+                  id: todayGame,
+                  href: base + "games?" + new URLSearchParams({ lesson: resumeLesson?.id ?? lessonList[0].id, game: todayGame }).toString(),
+                }}
+              />
             )}
 
             {resumeLesson ? (
@@ -456,4 +533,23 @@ async function loadCare(db: Awaited<ReturnType<typeof getWorkspace>>["db"], user
     shared: partner.data as SharedInsights,
     feedback: feedback.data ?? [],
   };
+}
+
+/** Homework with its answers and feedback, for the counts on the home page. Never fails the page. */
+async function loadHomework(db: Awaited<ReturnType<typeof getWorkspace>>["db"], journeyId: string): Promise<HomeworkSummaryItem[]> {
+  const read = (withDue: boolean) =>
+    db
+      .from("assignments")
+      .select((withDue ? "id,due_on," : "id,") + "submissions(withdrawn,teacher_feedback(body))")
+      .eq("journey_id", journeyId);
+  let result = await read(true);
+  // Without the teacher-view migration there is simply no due date.
+  if (result.error?.code === "42703") result = await read(false);
+  return result.error ? [] : (result.data as unknown as HomeworkSummaryItem[]);
+}
+
+/** The teacher's summary of the learner's study. Null until the teacher-view migration is applied. */
+async function loadActivity(db: Awaited<ReturnType<typeof getWorkspace>>["db"], journeyId: string): Promise<LearnerActivity | null> {
+  const { data, error } = await db.rpc("learner_activity", { journey: journeyId });
+  return error ? null : parseActivity(data);
 }

@@ -4443,7 +4443,13 @@ textarea,
 /* Respect the notch, status bar, home indicator and rounded corners */
 header {
   padding-top: env(safe-area-inset-top, 0px);
-  padding-inline: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  /* Logo and language picker line up with the edges of the content box below (1040px wide, centred). */
+  padding-inline: max(
+    clamp(16px, 4vw, 40px),
+    calc((100vw - 1040px) / 2),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
 }
 @media (max-width: 780px) {
   main {
@@ -4588,4 +4594,428 @@ button[aria-busy="true"]::after {
 }
 .audio-note {
   flex: 1 0 100%;
+}
+
+/* Study together: one quiet row instead of a banner, only when there is something to do */
+.study-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.study-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.study-row button.compact {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+}
+.study-same {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.teacher-status .stepper {
+  margin-bottom: 14px;
+}
+.teacher-status h2 {
+  margin-top: 4px;
+}
+
+/* Today: a short plan the learner can finish alone */
+.today {
+  margin: 18px 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--line);
+}
+.today-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.today-head h2 {
+  margin: 0;
+}
+.today-count {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.today-bar {
+  height: 8px;
+  margin: 10px 0 14px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.today-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+.today-all {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--sage);
+  color: var(--green-deep);
+  font-weight: 800;
+}
+.today-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.today-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--bg-2);
+}
+.today-steps li.done {
+  background: var(--sage);
+}
+.today-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green-deep);
+}
+.today-steps li.done .today-ico {
+  background: var(--green);
+  color: var(--surface);
+}
+.today-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.today-text b {
+  overflow-wrap: anywhere;
+}
+.today-text small {
+  color: var(--muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.today-steps .btn.compact {
+  min-height: 40px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .today-steps li {
+    gap: 10px;
+    padding: 10px;
+  }
+  .today-ico {
+    width: 36px;
+    height: 36px;
+  }
+  .today-steps .btn.compact {
+    padding: 6px 12px;
+  }
+}
+
+.hw-due {
+  margin: 4px 0 8px;
+}
+
+.today-steps li.extra {
+  background: var(--pink);
+}
+.today-steps li.extra .today-ico {
+  color: var(--rose-deep);
+}
+.today-text small.late {
+  color: var(--rose-deep);
+  font-weight: 800;
+}
+
+/* Teacher: how the learner is doing */
+.pulse {
+  margin: 18px 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--line);
+}
+.pulse-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.pulse-head h2 {
+  margin: 0;
+}
+.pulse-last {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.pulse-week {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 14px 0;
+}
+.pulse-day {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.pulse-day i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.pulse-day.on i {
+  background: var(--green);
+}
+.pulse-day small {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.pulse-days {
+  margin-left: auto;
+  align-self: center;
+  color: var(--muted);
+  font-weight: 800;
+}
+.pulse-weak h3 {
+  margin: 16px 0 8px;
+  font-size: 1.05rem;
+}
+.pulse-weak ul,
+.pulse-attention {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pulse-weak li {
+  display: grid;
+  justify-items: start;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--bg-2);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.pulse-weak li small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.pulse-weak li small:empty {
+  display: none;
+}
+.pulse-attention {
+  flex-direction: column;
+  margin-top: 14px;
+}
+.pulse-attention li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--pink);
+  color: var(--rose-deep);
+  font-weight: 800;
+}
+.pulse-attention a {
+  color: inherit;
+}
+
+/* Word game for two phones */
+.duel .opt.mine {
+  border-color: var(--green);
+  background: var(--sage);
+  color: var(--green-deep);
+}
+.duel-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 8px;
+}
+.duel-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* Notification bell */
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bell-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+.bell-btn:hover:not(:disabled),
+.bell-btn[aria-expanded="true"] {
+  background: var(--sage);
+}
+.bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+  background: var(--rose-deep);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+.menu-panel.bell-panel {
+  width: min(380px, calc(100vw - 24px));
+  padding: 12px;
+  gap: 8px;
+}
+.bell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+.bell-head .compact {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+}
+.bell-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: min(60vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bell-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bell-item:hover {
+  background: var(--bg-2);
+  text-decoration: none;
+}
+.bell-item.unread {
+  background: var(--sage);
+}
+.bell-ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green-deep);
+}
+.bell-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.bell-text b {
+  overflow-wrap: anywhere;
+}
+.bell-text small,
+.bell-text time {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.bell-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rose-deep);
+}
+.bell-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 18px 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+@media (max-width: 780px) {
+  .menu-panel.bell-panel {
+    max-width: none;
+  }
 }

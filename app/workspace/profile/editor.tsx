@@ -27,6 +27,7 @@ export type ProfileValues = {
   favourite_food: string;
   interests: string;
   share_presence: boolean;
+  share_progress: boolean;
 };
 
 function Choice({
@@ -157,6 +158,7 @@ export function ProfileEditor({
     [t("Theme", "Оформление"), themeText],
     [t("Usual lesson length", "Обычная длительность урока"), values.preferred_minutes + " " + t("min", "мин")],
     [t("Show my online status", "Показывать, что я в сети"), values.share_presence ? t("Yes", "Да") : t("No", "Нет")],
+    [t("Share my study activity with my teacher", "Показывать преподавателю мою учёбу"), values.share_progress ? t("Yes", "Да") : t("No", "Нет")],
     [t("Learning goal", "Цель обучения"), goalText],
     [t("Study rhythm", "Ритм занятий"), scheduleText],
     [t("Favourite dish for café practice", "Любимое блюдо для практики в кафе"), foodText],
@@ -278,6 +280,24 @@ export function ProfileEditor({
                 { value: "no", label: t("No", "Нет") },
               ]}
             />
+          </div>
+          <div className="field">
+            <span className="field-label">{t("Share my study activity with my teacher", "Показывать преподавателю мою учёбу")}</span>
+            <Select
+              name="share_progress"
+              label={t("Share my study activity", "Показывать мою учёбу")}
+              defaultValue={values.share_progress ? "yes" : "no"}
+              options={[
+                { value: "yes", label: t("Yes", "Да") },
+                { value: "no", label: t("No", "Нет") },
+              ]}
+            />
+            <small className="hint" style={{ textAlign: "left" }}>
+              {t(
+                "When you are the learner: which days you studied, lessons finished and words that need practice. Never your notes, answers or recordings.",
+                "Когда вы учитесь: в какие дни вы занимались, сколько уроков пройдено и какие слова стоит повторить. Никогда не заметки, ответы и записи."
+              )}
+            </small>
           </div>
           <Choice name="learning_goal" label={t("Learning goal", "Цель обучения")} options={goals} value={values.learning_goal} mode={mode} max={180} />
           <Choice name="study_schedule" label={t("Study rhythm", "Ритм занятий")} options={schedules} value={values.study_schedule} mode={mode} max={120} />

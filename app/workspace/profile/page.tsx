@@ -18,6 +18,8 @@ export default async function ProfilePage() {
   if (error || !data) throw Error("Could not load profile");
   // Separate read so a database without the presence migration still loads the page.
   const presence = await db.from("profiles").select("share_presence").eq("id", user.id).maybeSingle();
+  // Also separate: the study-sharing column arrives with the teacher-view migration.
+  const sharing = await db.from("profiles").select("share_progress").eq("id", user.id).maybeSingle();
   const avatar = await db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();
   const photos = await signedPhotos(db, [avatar.data?.avatar_path]);
   const photo = avatar.data?.avatar_path ? (photos.get(avatar.data.avatar_path) ?? null) : null;
@@ -54,6 +56,7 @@ export default async function ProfilePage() {
           favourite_food: data.favourite_food,
           interests: data.interests,
           share_presence: presence.data?.share_presence ?? true,
+          share_progress: sharing.data?.share_progress ?? true,
         }}
       />
       <AudioSettings mode={mode} />

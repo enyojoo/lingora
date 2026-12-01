@@ -50,7 +50,7 @@ export const getWorkspaceProfile = cache(async () => {
   const { db, user } = await account();
   const read = () =>
     db.from("profiles")
-      .select("mode,theme,display_name,preferred_address,preferred_minutes")
+      .select("mode,theme,display_name,preferred_address,preferred_minutes,review_timezone")
       .eq("id", user.id)
       .maybeSingle();
   const [profile] = await Promise.all([read(), getWorkspace()]);

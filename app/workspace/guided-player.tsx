@@ -9,6 +9,7 @@ import { followingUnit, guidedPath } from "../../lib/course-sequence";
 import { lessonSteps } from "../../lib/activities";
 import { translator, stages, type Mode, type Translate } from "../../lib/demo";
 import { lessonMove, lessonSnapshot } from "./guided-actions";
+import { predictMove, routeFor } from "../../lib/guided-optimistic";
 import { Icon, type IconName } from "../icons";
 import { translit } from "../../lib/translit";
 
@@ -190,6 +191,86 @@ function Task({
   );
 }
 
+/** The two server calls the lesson makes. Replaceable so the lesson can be exercised without a server. */
+export type LessonApi = {
+  move: (
+    journey: string,
+    unit: string,
+    revision: number,
+    action: string,
+    minutes: 30 | 45
+  ) => Promise<{ stale: boolean; state: LessonState | null }>;
+  snapshot: (journey: string, unit: string) => Promise<LessonState | null>;
+};
+const serverApi: LessonApi = {
+  move: lessonMove as LessonApi["move"],
+  snapshot: lessonSnapshot,
+};
+
+/** What the teacher sees while the learner works alone: where they are, not a dead end. */
+function TeacherStatus({
+  t,
+  name,
+  s,
+  route,
+  index,
+}: {
+  t: Translate;
+  name: string;
+  s: LessonState | null;
+  route: Round[];
+  index: number;
+}) {
+  const results = Object.entries(s?.results ?? {});
+  const practised = results.filter(([, v]) => v === "done").length;
+  const skipped = results.filter(([, v]) => v === "skipped");
+  if (!s?.started)
+    return (
+      <section className="stage-card finish teacher-status">
+        <span className="big" aria-hidden="true"><Icon name="book" size={48} /></span>
+        <h2>{t(name + " has not started this lesson yet", name + " ещё не начинал(а) этот урок")}</h2>
+        <p>{t("Prepare with the guide below, or rehearse the lesson privately.", "Подготовьтесь по руководству ниже или просмотрите ход урока.")}</p>
+      </section>
+    );
+  if (s.finished) {
+    const stagesSkipped = [...new Set(skipped.map(([id]) => id.split(".")[0]))].map((st) => {
+      const at = lessonSteps.indexOf(st as (typeof lessonSteps)[number]);
+      return at < 0 ? st : t(...(stages[at] as [string, string]));
+    });
+    return (
+      <section className="stage-card finish teacher-status">
+        <span className="big" aria-hidden="true"><Icon name="party" size={48} /></span>
+        <h2>{t("Lesson complete", "Урок завершён")}</h2>
+        <p>
+          {t("Practised", "Пройдено")} {practised} · {t("Skipped", "Пропущено")} {skipped.length}
+        </p>
+        {stagesSkipped.length > 0 && (
+          <p className="hint" style={{ textAlign: "center" }}>
+            {t("Skipped in", "Пропуски")}: {stagesSkipped.join(", ")}
+          </p>
+        )}
+      </section>
+    );
+  }
+  const round = route[Math.max(0, index)];
+  const at = round ? lessonSteps.indexOf(round.stage) : -1;
+  return (
+    <section className="stage-card teacher-status">
+      <div className="stepper" role="progressbar" aria-valuemin={1} aria-valuemax={route.length} aria-valuenow={index + 1} aria-label={t("Lesson progress", "Прогресс урока")}>
+        {route.map((r, i) => (
+          <i key={r.id} className={i < index ? "done" : i === index ? "now" : ""} />
+        ))}
+      </div>
+      <h2>{t(name + " is on round " + (index + 1) + " of " + route.length, name + ": раунд " + (index + 1) + " из " + route.length)}</h2>
+      <p>
+        {at >= 0 && <>{t(...(stages[at] as [string, string]))} · </>}
+        {t("Practised", "Пройдено")} {practised} · {t("Skipped", "Пропущено")} {skipped.length} · {s.minutes} {t("min", "мин")}
+      </p>
+      <p className="hint" style={{ textAlign: "left" }}>{t("This updates by itself while they study.", "Это обновляется само, пока ученик занимается.")}</p>
+    </section>
+  );
+}
+
 export function GuidedLesson({
   journey,
   unit,
@@ -200,6 +281,10 @@ export function GuidedLesson({
   preferredMinutes,
   personalCue,
   materials,
+  partnerName = null,
+  partnerOnline = false,
+  resumeStage = null,
+  api,
 }: {
   preferredMinutes: 30 | 45;
   personalCue: string;
@@ -210,16 +295,27 @@ export function GuidedLesson({
   mode: Mode;
   initial: LessonState | null;
   rounds: Round[];
+  partnerName?: string | null;
+  partnerOnline?: boolean;
+  /** Stage an unfinished lesson reached, so "Begin lesson" picks up there. */
+  resumeStage?: string | null;
+  api?: LessonApi;
 }) {
   const t = translator(mode);
+  const actions = api ?? serverApi;
   const [s, save] = useState(initial);
   const [minutes, duration] = useState<30 | 45>(preferredMinutes);
-  const [busy, working] = useState(false);
   const [error, report] = useState("");
   const [preview, inspect] = useState<number | null>(null);
   const [same, shareDevice] = useState(false);
   const prevSocial = useRef(initial?.social ?? "alone");
   const [soloBanner, setSoloBanner] = useState("");
+  // The server's own copy of the lesson, the calls waiting to be sent in order, and a counter that
+  // drops waiting calls when the server disagrees with what was shown.
+  const confirmed = useRef<LessonState | null>(initial);
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const inFlight = useRef(0);
+  const epoch = useRef(0);
 
   useEffect(() => {
     if (
@@ -242,27 +338,29 @@ export function GuidedLesson({
     let live = true,
       running = false;
     async function refresh() {
-      if (!live || running || document.hidden) return;
+      // While our own taps are still being saved, the screen is ahead of the server: leave it alone.
+      if (!live || running || document.hidden || inFlight.current > 0) return;
       running = true;
       try {
-        const fresh = await lessonSnapshot(journey, unit);
-        if (live && fresh) {
-          save((old) =>
-            !old || fresh.revision > old.revision ? fresh : old
-          );
+        const fresh = await actions.snapshot(journey, unit);
+        if (live && fresh && inFlight.current === 0) {
+          if (!confirmed.current || fresh.revision > confirmed.current.revision) confirmed.current = fresh;
+          save((old) => (!old || fresh.revision > old.revision ? fresh : old));
         }
       } catch {
-        /* Actions report failures; the next poll retries. */
+        /* The next poll retries. */
       } finally {
         running = false;
       }
     }
-    const client = createBrowserClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-    );
+    const client = api
+      ? null
+      : createBrowserClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL!,
+          process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+        );
     const channel = client
-      .channel("guided-" + journey + "-" + unit)
+      ?.channel("guided-" + journey + "-" + unit)
       .on(
         "postgres_changes",
         {
@@ -280,55 +378,74 @@ export function GuidedLesson({
       live = false;
       clearInterval(timer);
       window.removeEventListener("focus", refresh);
-      void client.removeChannel(channel);
+      if (client && channel) void client.removeChannel(channel);
     };
-  }, [journey, unit]);
+  }, [journey, unit, actions, api]);
 
-  async function move(action: string) {
-    if (busy) return;
-    working(true);
+  /**
+   * Applies the action on screen at once, then saves it in the background in order. If the server
+   * disagrees (the partner moved first, or the save failed) the screen goes back to the server's version.
+   */
+  function move(action: string) {
+    const next = predictMove(s, rounds, action, { teacher, minutes, resumeStage });
+    if (!next) return;
     report("");
-    try {
-      const result = await lessonMove(journey, unit, s?.revision ?? 0, action, minutes);
-      if (result.state) {
-        const fresh = result.state;
-        save((old) => (!old || fresh.revision >= old.revision ? fresh : old));
-      }
-      if (result.stale)
+    save(next);
+    inFlight.current += 1;
+    const mine = epoch.current;
+    queue.current = queue.current.then(async () => {
+      if (mine !== epoch.current) return;
+      try {
+        const result = await actions.move(journey, unit, confirmed.current?.revision ?? 0, action, minutes);
+        if (mine !== epoch.current) return;
+        if (result.state) confirmed.current = result.state;
+        if (result.stale) {
+          epoch.current += 1;
+          inFlight.current = 0;
+          if (result.state) save(result.state);
+          report(
+            t(
+              "Your partner changed the session. Showing the saved round.",
+              "Партнёр изменил занятие. Открыт сохранённый раунд."
+            )
+          );
+          return;
+        }
+        inFlight.current -= 1;
+        if (inFlight.current === 0 && result.state) save(result.state);
+      } catch {
+        epoch.current += 1;
+        inFlight.current = 0;
+        try {
+          const fresh = await actions.snapshot(journey, unit);
+          confirmed.current = fresh;
+          save(fresh);
+        } catch {
+          /* keep what is shown; the next poll corrects it */
+        }
         report(
           t(
-            "Your partner changed the session. Showing the saved round.",
-            "Партнёр изменил занятие. Открыт сохранённый раунд."
+            "Could not save. Your round is here. Please retry.",
+            "Сохранение не удалось. Раунд открыт. Попробуй ещё раз."
           )
         );
-    } catch {
-      report(
-        t(
-          "Could not save. Your round is here. Please retry.",
-          "Сохранение не удалось. Раунд открыт. Попробуй ещё раз."
-        )
-      );
-    } finally {
-      working(false);
-    }
+      }
+    });
   }
 
   const social = s?.social ?? "alone";
   const joined = social === "joined";
   const pending = social === "offer" || social === "invite";
   const received = teacher ? social === "invite" : social === "offer";
-  const route = rounds.filter(
-    (r) => !r.extra || (s?.started ? s.minutes : minutes) === 45
-  );
+  const route = routeFor(rounds, (s?.started ? s.minutes : minutes) as 30 | 45);
   const index = route.findIndex((r) => r.id === s?.round_id);
   const round = route[preview ?? Math.max(0, index)];
   const isPreview = teacher && preview !== null;
   const alone = social === "alone" && !same;
   const allowed =
-    !busy &&
-    (isPreview ||
-      (!teacher && !s?.teacher_leads) ||
-      (teacher && joined && s?.teacher_leads && round.stage !== "reflection"));
+    isPreview ||
+    (!teacher && !s?.teacher_leads) ||
+    (teacher && joined && s?.teacher_leads && round.stage !== "reflection");
   const stageMaterials = materials.filter((m) => {
     const stage =
       m.kind === "word"
@@ -339,79 +456,77 @@ export function GuidedLesson({
     return round.stage === stage;
   });
   const next = followingUnit(unit);
+  const name = partnerName || t("Your partner", "Ваш партнёр");
+  // Studying together is offered only when the other person is around to say yes.
+  const canInvite = social === "alone" && partnerOnline;
+  const showSameScreen = !teacher && !joined;
+  const hasRow = canInvite || pending || joined || showSameScreen;
 
   return (
     <>
-      <section className="together-bar" aria-label={t("Study together", "Заниматься вместе")}>
-        <Icon name="together" size={22} />
-        {social === "alone" && (
-          <button disabled={busy} onClick={() => move("invite")}>
-            {teacher
-              ? t("Offer to join lesson", "Предложить заниматься вместе")
-              : t("Invite teacher", "Пригласить преподавателя")}
-          </button>
-        )}
-        {pending && (
-          <>
-            <p role="status">
-              {received
-                ? t(
-                    "Your partner would like to study together.",
-                    "Партнёр предлагает заниматься вместе."
-                  )
-                : t(
-                    "Invitation pending. You can keep studying.",
-                    "Приглашение отправлено. Можно продолжать занятие."
-                  )}
-            </p>
-            {received && (
-              <button
-                disabled={busy}
-                onClick={() => {
-                  inspect(null);
-                  void move("accept");
-                }}
-              >
-                {t("Join lesson", "Присоединиться")}
+      {hasRow && (
+        <section className="study-row" aria-label={t("Study together", "Заниматься вместе")}>
+          {canInvite && (
+            <>
+              <span className="study-note">
+                <i className="online-dot inline" /> {name} {t("is online", "в сети")}
+              </span>
+              <button className="compact" onClick={() => move("invite")}>
+                <Icon name="together" size={18} /> {t("Study this lesson together", "Заниматься этим уроком вместе")}
               </button>
-            )}
-            <button disabled={busy} onClick={() => move("leave")}>
-              {received
-                ? t("Decline", "Отклонить")
-                : t("Cancel invitation", "Отменить приглашение")}
-            </button>
-          </>
-        )}
-        {joined && (
-          <>
-            <p>
-              {s?.teacher_leads
-                ? t("Teacher is guiding", "Ведёт преподаватель")
-                : t("Learner is guiding", "Ведёт ученица")}
-            </p>
-            {!teacher && (
-              <button disabled={busy} onClick={() => move("handover")}>
+            </>
+          )}
+          {pending && (
+            <>
+              <span className="study-note" role="status">
+                {received
+                  ? t(name + " would like to study this lesson together.", name + " предлагает заниматься этим уроком вместе.")
+                  : t("Invitation sent. You can keep studying.", "Приглашение отправлено. Можно продолжать занятие.")}
+              </span>
+              {received && (
+                <button
+                  className="compact primary"
+                  onClick={() => {
+                    inspect(null);
+                    move("accept");
+                  }}
+                >
+                  {t("Join lesson", "Присоединиться")}
+                </button>
+              )}
+              <button className="compact" onClick={() => move("leave")}>
+                {received ? t("Decline", "Отклонить") : t("Cancel invitation", "Отменить приглашение")}
+              </button>
+            </>
+          )}
+          {joined && (
+            <>
+              <span className="study-note">
+                <Icon name="together" size={18} />{" "}
                 {s?.teacher_leads
-                  ? t("Take back the lead", "Снова вести занятие")
-                  : t("Let teacher guide", "Передать управление")}
+                  ? t("Teacher is guiding", "Ведёт преподаватель")
+                  : t("Learner is guiding", "Ведёт тот, кто учится")}
+              </span>
+              {!teacher && (
+                <button className="compact" onClick={() => move("handover")}>
+                  {s?.teacher_leads
+                    ? t("Take back the lead", "Снова вести занятие")
+                    : t("Let teacher guide", "Передать управление")}
+                </button>
+              )}
+              <button className="compact" onClick={() => move("leave")}>
+                {t("Leave shared session", "Закончить совместное занятие")}
               </button>
-            )}
-            <button disabled={busy} onClick={() => move("leave")}>
-              {t("Leave shared session", "Закончить совместное занятие")}
-            </button>
-          </>
-        )}
-        {!teacher && !joined && (
-          <label>
-            <input
-              type="checkbox"
-              checked={same}
-              onChange={(e) => shareDevice(e.target.checked)}
-            />{" "}
-            {t("We’re sharing one screen", "Мы за одним экраном")}
-          </label>
-        )}
-      </section>
+            </>
+          )}
+          {showSameScreen && (
+            <label className="study-same">
+              <input type="checkbox" checked={same} onChange={(e) => shareDevice(e.target.checked)} />{" "}
+              {t("We’re sharing one screen", "Мы за одним экраном")}
+            </label>
+          )}
+        </section>
+      )}
       {soloBanner && (
         <p className="line" role="status">
           {soloBanner}
@@ -424,7 +539,9 @@ export function GuidedLesson({
             : t("Close rehearsal", "Закрыть просмотр")}
         </button>
       )}
-      {!isPreview && (!s?.started || s.finished) ? (
+      {teacher && !joined && !isPreview ? (
+        <TeacherStatus t={t} name={name} s={s} route={route} index={index} />
+      ) : !isPreview && (!s?.started || s.finished) ? (
         <section className="stage-card finish">
           {s?.finished && (
             <>
@@ -464,11 +581,7 @@ export function GuidedLesson({
                   </button>
                 ))}
               </div>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => move("begin")}
-               aria-busy={busy}>
+              <button className="primary" onClick={() => move("begin")}>
                 {s?.finished
                   ? t("Study again", "Пройти ещё раз")
                   : t("Begin lesson", "Начать урок")}
@@ -478,7 +591,7 @@ export function GuidedLesson({
             <p>
               {t(
                 "The learner starts the lesson. You can prepare using the guide below.",
-                "Урок начинает ученица. Можно подготовиться по руководству ниже."
+                "Урок начинает тот, кто учится. Можно подготовиться по руководству ниже."
               )}
             </p>
           )}
@@ -550,7 +663,7 @@ export function GuidedLesson({
               onDone={() =>
                 isPreview
                   ? inspect((preview! + 1) % route.length)
-                  : void move("done")
+                  : move("done")
               }
             />
             {isPreview ? (
@@ -562,7 +675,7 @@ export function GuidedLesson({
                 {t("Skip this round", "Пропустить раунд")}
               </button>
             )}
-            {!allowed && !busy && (
+            {!allowed && (
               <p>
                 {t(
                   "Your partner controls the next step.",
@@ -573,7 +686,8 @@ export function GuidedLesson({
           </section>
         )
       )}
-      <p role="status">{error || (busy ? t("Saving…", "Сохраняем…") : "")}</p>
+      {/* Only problems are shown here: saving is silent. */}
+      <p role="status">{error}</p>
     </>
   );
 }

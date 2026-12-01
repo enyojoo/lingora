@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { translator, type Mode } from "../../../lib/demo";
 import { Icon } from "../../icons";
@@ -7,6 +7,10 @@ import { Select } from "../../select";
 import { speak, stopSpeaking } from "../../../lib/speech";
 import type { Pair, Triple } from "../../activities";
 import { Swap } from "../../swap-label";
+import { noteMistake } from "../study-actions";
+import { openDuel } from "../duel-actions";
+import { markGamePlayed } from "../../../lib/today";
+import { buildQuestion, type GameKind, type Question } from "../../../lib/word-game";
 
 type Lang = "en" | "ru";
 type GameId = "dash" | "find" | "listen" | "build" | "scramble";
@@ -21,41 +25,27 @@ const shuffle = <T,>(items: T[]): T[] => {
 };
 const clean = (s: string) => s.replace(/\s*[…/].*$/, "").trim();
 
-type Question = {
-  prompt: string; // shown large
-  promptLang: Lang;
-  hear?: string; // audio for this question
-  options: string[];
-  optionLang: Lang;
-  answer: number;
-  reveal: string; // the pair shown after answering
-};
-
 function makeQuestions(game: GameId, words: Triple[], pool: Triple[], target: Lang, only?: number[]): Question[] {
-  const native: Lang = target === "en" ? "ru" : "en";
   const usable = words.filter((w) => w[1] && w[2]);
   const picks = (only ? only.map((i) => usable[i]).filter(Boolean) : shuffle(usable)).slice(0, 10);
   const universe = [...usable, ...pool.filter((p) => !usable.some((u) => u[1] === p[1]))];
-  return picks.map((w) => {
-    const [, tw, nw] = w;
-    const others = shuffle(universe.filter((x) => x[1] !== tw && x[2] !== nw));
-    const wrong = [...new Map(others.map((o) => [game === "find" ? o[1] : o[2], o])).values()].slice(0, 3);
-    if (game === "find") {
-      const options = shuffle([tw, ...wrong.map((o) => o[1])]);
-      return { prompt: nw, promptLang: native, options, optionLang: target, answer: options.indexOf(tw), reveal: tw + " · " + nw };
-    }
-    const options = shuffle([game === "listen" ? tw : nw, ...wrong.map((o) => (game === "listen" ? o[1] : o[2]))]);
-    return game === "listen"
-      ? { prompt: "", promptLang: target, hear: tw, options, optionLang: target, answer: options.indexOf(tw), reveal: tw + " · " + nw }
-      : { prompt: tw, promptLang: target, hear: tw, options, optionLang: native, answer: options.indexOf(nw), reveal: tw + " · " + nw };
-  });
+  // The same builder the two-phone round uses; here the order is simply random.
+  return picks.map((w) => buildQuestion(game as GameKind, w, universe, target, Math.random));
 }
 
 function Quiz({
-  game, words, pool, target, t, names,
+  game, words, pool, target, t, names, onMiss, onRound, onDuel,
 }: {
   game: "dash" | "find" | "listen"; words: Triple[]; pool: Triple[]; target: Lang; t: ReturnType<typeof translator>; names: [string, string];
+  /** Called with the word when the learner picks a wrong answer. */
+  onMiss?: (term: string) => void;
+  /** Called once when a round is completed. */
+  onRound?: () => void;
+  /** Starts the same game on two phones. Given only when the pair can play together. */
+  onDuel?: () => Promise<void>;
 }) {
+  const [pairing, startPair] = useTransition();
+  const [pairProblem, setPairProblem] = useState(false);
   const [qs, setQs] = useState<Question[] | null>(null);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -69,6 +59,9 @@ function Quiz({
   const q = qs?.[i];
   const player = turns ? i % 2 : 0;
   const finished = qs !== null && i >= qs.length;
+  useEffect(() => {
+    if (finished) onRound?.();
+  }, [finished, onRound]);
 
   const say = useCallback((text: string) => {
     if (sound) void speak(text, target, slow).catch(() => undefined);
@@ -89,6 +82,8 @@ function Quiz({
     } else {
       setStreak(0);
       setWrongIdx((w) => [...w, i]);
+      // Only the signed-in player's own mistakes go to their review (partner turns do not).
+      if (player === 0) onMiss?.(q.term);
     }
   }
   function next() {
@@ -128,9 +123,32 @@ function Quiz({
           <input type="checkbox" checked={turns} onChange={(e) => setTurns(e.target.checked)} />
           {t("Take turns on one screen (you and your partner)", "Играть по очереди на одном экране (вы и партнёр)")}
         </label>
-        <button className="primary" onClick={() => start()} disabled={words.filter((w) => w[1] && w[2]).length < 2}>
-          <Icon name="play" size={18} /> {t("Start", "Начать")}
-        </button>
+        <div className="row">
+          <button className="primary" onClick={() => start()} disabled={words.filter((w) => w[1] && w[2]).length < 2}>
+            <Icon name="play" size={18} /> {t("Start", "Начать")}
+          </button>
+          {onDuel && (
+            <button
+              disabled={pairing || words.filter((w) => w[1] && w[2]).length < 4}
+              aria-busy={pairing}
+              onClick={() =>
+                startPair(async () => {
+                  setPairProblem(false);
+                  try {
+                    await onDuel();
+                  } catch (error) {
+                    const digest = typeof error === "object" && error && "digest" in error ? String((error as { digest?: string }).digest) : "";
+                    if (digest.startsWith("NEXT_REDIRECT")) throw error;
+                    setPairProblem(true);
+                  }
+                })
+              }
+            >
+              <Icon name="together" size={18} /> {t("Play together on two phones", "Играть вдвоём на двух телефонах")}
+            </button>
+          )}
+        </div>
+        {pairProblem && <p role="alert" className="feedback try">{t("Could not start the game for two. Try again.", "Не удалось начать игру на двоих. Попробуйте ещё раз.")}</p>}
       </div>
     );
 
@@ -232,10 +250,11 @@ function Quiz({
 
 /* ───────── tile games ───────── */
 function TileGame({
-  items, kind, target, t,
+  items, kind, target, t, onRound,
 }: {
   items: { say: string; hint: string; parts: string[]; join: string }[];
   kind: "build" | "scramble"; target: Lang; t: ReturnType<typeof translator>;
+  onRound?: () => void;
 }) {
   const [order, setOrder] = useState<number[] | null>(null);
   const [n, setN] = useState(0);
@@ -245,6 +264,9 @@ function TileGame({
   const [status, setStatus] = useState<"" | "right" | "wrong">("");
   const item = order ? items[order[n]] : null;
   const finished = order !== null && n >= order.length;
+  useEffect(() => {
+    if (finished) onRound?.();
+  }, [finished, onRound]);
   const load = useCallback((idx: number, ord: number[]) => {
     const it = items[ord[idx]];
     if (!it) return;
@@ -350,12 +372,20 @@ const games: { id: GameId; icon: "layers" | "search" | "headphones" | "puzzle" |
 ];
 
 export function GameArena({
-  mode, target, journey, lesson, lessons, words, pool, phrases, names,
+  mode, target, journey, lesson, lessons, words, pool, phrases, names, record = false, canDuel = false,
 }: {
   mode: Mode; target: Lang; journey: string; lesson: string; lessons: LessonOption[];
   words: Triple[]; pool: Triple[]; phrases: Pair[]; names: [string, string];
+  /** True for the learner: missed words go into their review, quietly. */
+  record?: boolean;
+  /** True when both partners are in the journey, so a game for two phones can start. */
+  canDuel?: boolean;
 }) {
   const t = translator(mode);
+  const onMiss = record
+    ? (term: string) => void noteMistake(journey, lesson, term).catch(() => undefined)
+    : undefined;
+  const onRound = useCallback(() => markGamePlayed(journey), [journey]);
   const router = useRouter();
   const selected = useSearchParams().get("game");
   const game = games.find((item) => item.id === selected)?.id ?? "dash";
@@ -401,10 +431,10 @@ export function GameArena({
       </div>
       <section className="panel arena-board" key={lesson + game} role="tabpanel">
         {(game === "dash" || game === "find" || game === "listen") && (
-          <Quiz game={game} words={words} pool={pool} target={target} t={t} names={names} />
+          <Quiz game={game} words={words} pool={pool} target={target} t={t} names={names} onMiss={onMiss} onRound={onRound} onDuel={canDuel ? () => openDuel(journey, lesson, game) : undefined} />
         )}
-        {game === "build" && <TileGame kind="build" items={sentences} target={target} t={t} />}
-        {game === "scramble" && <TileGame kind="scramble" items={scrambles} target={target} t={t} />}
+        {game === "build" && <TileGame kind="build" items={sentences} target={target} t={t} onRound={onRound} />}
+        {game === "scramble" && <TileGame kind="scramble" items={scrambles} target={target} t={t} onRound={onRound} />}
       </section>
     </div>
   );

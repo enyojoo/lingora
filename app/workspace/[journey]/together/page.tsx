@@ -4,6 +4,9 @@ import { journeyContext } from "../../../../lib/db/server";
 import { dailyCard } from "../../../../lib/discover";
 import { translator, toMode } from "../../../../lib/demo";
 import { TogetherHub } from "../../together-hub";
+import { course } from "../../../../lib/course";
+import { russianLayer, russianUnitIds } from "../../../../lib/guided-ru";
+import { currentLessonId } from "../../../../lib/course-sequence";
 export default async function Page({
   params,
 }: {
@@ -12,7 +15,7 @@ export default async function Page({
   const { journey } = await params;
   const ctx = await journeyContext(journey);
   if (!ctx) notFound();
-  const [profile, saved, sessions] = await Promise.all([
+  const [profile, saved, sessions, progress] = await Promise.all([
     ctx.db.from("profiles").select("mode").eq("id", ctx.user.id).single(),
     ctx.db.from("saved_prompts").select("card_id").eq("journey_id", journey),
     ctx.db
@@ -22,11 +25,17 @@ export default async function Page({
       .neq("phase", "done")
       .order("updated_at", { ascending: false })
       .limit(8),
+    ctx.db.from("lesson_progress").select("unit_id,completed_at").eq("journey_id", journey),
   ]);
   if (profile.error || saved.error || sessions.error)
     throw Error("Could not open Together");
   const mode = toMode(profile.data.mode);
   const t = translator(mode);
+  // Conversation cards can follow the lesson being studied: offer it, and let the pair choose another.
+  const lessons = ctx.reversed
+    ? russianUnitIds.map((id) => ({ id, en: russianLayer[id].title[0], ru: russianLayer[id].title[1] }))
+    : course.lessons.map((l) => ({ id: l.id, en: l.title, ru: l.ru }));
+  const lesson = currentLessonId(progress.data ?? [], ctx.reversed);
   return (
     <main className="reader">
       <Link className="back" href="/workspace">← {t("Course map", "Карта курса")}</Link>
@@ -35,6 +44,8 @@ export default async function Page({
       <TogetherHub
         journey={journey}
         mode={mode}
+        lessons={lessons}
+        lesson={lesson}
         daily={dailyCard()}
         saved={(saved.data || []).map((row) => row.card_id)}
         sessions={(sessions.data || []).map((row) => ({

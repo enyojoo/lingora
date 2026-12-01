@@ -8,6 +8,8 @@ import { NavLinks, type NavItem } from "./nav";
 import { ProfileMenu } from "./profile-menu";
 import { PresencePing } from "./presence";
 import { Icon } from "../icons";
+import { NotificationBell } from "./notification-bell";
+import { loadInbox } from "../../lib/inbox-server";
 export const dynamic = "force-dynamic";
 export default async function Layout({
   children,
@@ -16,7 +18,11 @@ export default async function Layout({
 }) {
   // Everything the header needs is read at once. Keep the optional photo column separate for installations on older migrations.
   const [{ db, user, state, missing }, profile] = await Promise.all([getWorkspace(), getWorkspaceProfile()]);
-  const mine = await db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle();
+  const [mine, inbox] = await Promise.all([
+    db.from("profiles").select("avatar_path").eq("id", user.id).maybeSingle(),
+    // The bell starts with what is already waiting, so it never pops in late.
+    loadInbox(db),
+  ]);
   const data = profile.data;
   const mode = toMode(data?.mode);
   const t = translator(mode);
@@ -117,6 +123,7 @@ export default async function Layout({
         </Link>
         <NavLinks items={items} />
         <div className="header-end">
+          <NotificationBell mode={mode} userId={user.id} initial={inbox} />
           <Suspense fallback={<ProfileMenu {...menu} photo={null} partner={menu.partner && { ...menu.partner, photo: null }} />}>
             <MenuWithPhotos menu={menu} db={db} mine={mine.data?.avatar_path ?? null} theirs={state?.partner?.avatar ?? null} />
           </Suspense>

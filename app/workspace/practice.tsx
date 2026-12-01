@@ -12,6 +12,7 @@ import {
 import type { Unit } from "../../lib/course";
 import type { Translate } from "../../lib/demo";
 import { checkBlank } from "./actions";
+import { noteMistake } from "./study-actions";
 function Sentence({ phrase, t, target }: { phrase: Pair; t: Translate; target: "en" | "ru" }) {
   const tokens = phrase[0].split(/\s+/);
   const [picked, set] = useState<number[]>([]);
@@ -263,7 +264,12 @@ export function Practice({
               →
             </Link>
           )}
-          <MemoryMatch words={l.words} t={t} target={content.target} />
+          <MemoryMatch
+            words={l.words}
+            t={t}
+            target={content.target}
+            onMiss={teacher ? undefined : (term) => void noteMistake(journey, unit, term).catch(() => undefined)}
+          />
           {l.words.length > 8 && (
             <details>
               <summary>{t("Stretch words", "Дополнительные слова")}</summary>
