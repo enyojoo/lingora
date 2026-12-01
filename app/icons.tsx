@@ -4,7 +4,7 @@ import {
   Hourglass, Inbox, Languages, Layers, Lightbulb, Lock, LogOut, Mail, Map as MapIcon,
   MessageCircle, Moon, NotebookPen, NotebookText, PartyPopper, Pencil, Plus, Puzzle,
   Scale, Search, Send, Settings, Shuffle, SkipForward, Sparkles, Sprout, Star, Sun,
-  Target, User, Users, Image as ImageIcon, ChevronDown, GraduationCap,
+  Target, User, Users, Image as ImageIcon, ChevronDown, GraduationCap, Volume2, Square,
 } from "lucide-react";
 
 export const icons = {
@@ -17,7 +17,7 @@ export const icons = {
   project: NotebookText, party: PartyPopper, edit: Pencil, plus: Plus, puzzle: Puzzle,
   scale: Scale, search: Search, send: Send, settings: Settings, shuffle: Shuffle,
   skip: SkipForward, sparkles: Sparkles, sprout: Sprout, star: Star, sun: Sun,
-  chevron: ChevronDown, teach: GraduationCap, target: Target, user: User, users: Users, image: ImageIcon,
+  chevron: ChevronDown, listen: Volume2, stop: Square, teach: GraduationCap, target: Target, user: User, users: Users, image: ImageIcon,
 } as const;
 export type IconName = keyof typeof icons;
 

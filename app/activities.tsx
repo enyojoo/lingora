@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Translate } from "../lib/demo";
 import { speak, stopSpeaking } from "../lib/speech";
+import { Swap } from "./swap-label";
+import { Icon } from "./icons";
 export type Pair = [string, string];
 export type Triple = [string, string, string];
 export type Material = {
@@ -45,8 +47,13 @@ export function AudioButton({
   }
   return (
     <div className="audio">
-      <button onClick={play} aria-pressed={state === "speaking"}>
-        {state === "speaking" ? "■ " + t("Stop", "Стоп") : "▷ " + t("Listen", "Слушать")}
+      <button onClick={play} aria-pressed={state === "speaking"} className="audio-play">
+        {/* Both labels share one spot, so the button keeps its size and the Slow pill never moves. */}
+        <Swap
+          on={state === "speaking"}
+          idle={<span className="audio-label"><Icon name="listen" size={18} /> {t("Listen", "Слушать")}</span>}
+          active={<span className="audio-label"><Icon name="stop" size={18} /> {t("Stop", "Стоп")}</span>}
+        />
       </button>
       <button
         type="button"
@@ -58,7 +65,7 @@ export function AudioButton({
         {t("Slow", "Медленно")}
       </button>
       {(state === "no-voice" || state === "unsupported") && (
-        <span role="status">
+        <span role="status" className="audio-note">
           {state === "no-voice"
             ? language === "ru"
               ? t("No Russian voice on this device.", "На этом устройстве нет русского голоса.")

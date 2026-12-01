@@ -1,7 +1,3 @@
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
 /** Shared Lingora email chrome (matches app/globals.css tokens). */
 export const brand = {
   bg: "#faf8f3",
@@ -13,9 +9,10 @@ export const brand = {
   sage: "#e3ece2",
 };
 
-const emailLogoSrc = `data:image/png;base64,${readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), "../public/lingora-192.png")
-).toString("base64")}`;
+// Mail apps (Gmail, Outlook, Apple Mail) block images embedded as data: URIs, so the logo is the public
+// file the site already serves. It must stay reachable at this address for the email to show it.
+const siteOrigin = (process.env.LINGORA_EMAIL_SITE_URL || "https://mylingora.vercel.app").replace(/\/$/, "");
+const emailLogoSrc = `${siteOrigin}/lingora-192.png`;
 
 /**
  * @param {{
@@ -43,7 +40,7 @@ export function renderEmail(copy) {
     .map(
       ([ru, en], i) => `<tr>
 <td width="36" valign="top" style="padding:0 0 14px;"><div style="width:28px;height:28px;border-radius:14px;background:${gold};color:#4a3300;font:bold 14px/28px Arial,sans-serif;text-align:center;">${i + 1}</div></td>
-<td valign="top" style="padding:3px 0 14px;font-size:15px;line-height:1.4;color:${ink};"><strong>${ru}</strong><br/><span style="color:${muted};" lang="en">${en}</span></td>
+<td class="ink" valign="top" style="padding:3px 0 14px;font-size:15px;line-height:1.4;color:${ink};"><strong>${ru}</strong><br/><span class="soft" style="color:${muted};" lang="en">${en}</span></td>
 </tr>`
     )
     .join("");
@@ -66,6 +63,7 @@ export function renderEmail(copy) {
   .band { background:#284236 !important; }
   .ink { color:#f3f1e6 !important; }
   .soft { color:#bcc8be !important; }
+  .lnk { color:#a6dcc1 !important; }
 }
 @media (max-width: 480px) { .pad { padding-left:20px !important; padding-right:20px !important; } }
 </style>
@@ -92,7 +90,7 @@ export function renderEmail(copy) {
 </td></tr></table>
 ${steps ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:30px 0 0;">${steps}</table>` : ""}
 ${note}
-<p class="soft" style="margin:26px 0 0;font-size:13px;color:${muted};word-break:break-all;">${copy.footnoteRu}<br/><span lang="en">${copy.footnoteEn}</span><br/><a href="${link}" style="color:${green};">${link}</a></p>
+<p class="soft" style="margin:26px 0 0;font-size:13px;color:${muted};word-break:break-all;">${copy.footnoteRu}<br/><span lang="en">${copy.footnoteEn}</span><br/><a class="lnk" href="${link}" style="color:${green};">${link}</a></p>
 </td></tr>
 <tr><td class="pad" style="padding:22px 36px 30px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:2px solid ${line};padding-top:16px;font-size:12px;line-height:1.5;color:${muted};" class="soft">

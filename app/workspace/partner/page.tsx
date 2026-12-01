@@ -68,35 +68,46 @@ export default async function PartnerPage() {
       ) : (
         <>
           <section className="panel partner-profile">
-            <Avatar src={partnerPhoto} initial={name.charAt(0).toUpperCase()} size={72} className="big" />
-            <div>
+            <div className="partner-photo">
+              <Avatar src={partnerPhoto} initial={name.charAt(0).toUpperCase()} size={160} className="big" />
+              {/* Green when online, always grey when not. */}
+              <span
+                className={"online-dot" + (partner.online ? "" : " off")}
+                role="img"
+                aria-label={partner.online ? t("Online now", "Сейчас в сети") : t("Offline", "Не в сети")}
+              />
+            </div>
+            <div className="partner-body">
               <h2>{name}</h2>
-              {partner.email && partner.email !== name && <p className="hint" style={{ textAlign: "left", margin: 0 }}>{partner.email}</p>}
-              <div className="row">
-                <span className="chip">
-                  <Icon name="check" size={14} /> {t("Paired", "В паре")}
-                  {since ? " · " + since : ""}
-                </span>
-                {partner.online ? (
-                  <span className="chip online"><i className="online-dot inline" /> {t("Online now", "Сейчас в сети")}</span>
-                ) : (
-                  // Always a grey dot when they are not online, with when they were last around if known.
-                  <span className="chip">
-                    <i className="online-dot inline off" />{" "}
-                    {partner.lastSeen || partner.lastSignIn
-                      ? (partner.lastSeen ? t("Last seen", "Был(а) в сети") : t("Last signed in", "Последний вход")) +
-                        " " +
-                        ago((partner.lastSeen || partner.lastSignIn) as string, mode)
-                      : t("Offline", "Не в сети")}
-                  </span>
-                )}
-                <span className="chip">{t("First language", "Родной язык")}: {partner.native === "ru" ? "Русский" : partner.native === "en" ? "English" : t("not set", "не указан")}</span>
-                {state?.role && (
-                  <span className="chip rose">
-                    {state.role === "teach" ? t("You teach, they learn", "Вы преподаёте, партнёр учится") : t("They teach, you learn", "Партнёр преподаёт, вы учитесь")}
-                  </span>
-                )}
-              </div>
+              {partner.email && partner.email !== name && <p className="partner-email">{partner.email}</p>}
+              <dl className="partner-facts">
+                <div>
+                  <dt>{t("Status", "Статус")}</dt>
+                  <dd>
+                    {partner.online
+                      ? t("Online now", "Сейчас в сети")
+                      : partner.lastSeen || partner.lastSignIn
+                        ? (partner.lastSeen ? t("Last seen", "Был(а) в сети") : t("Last signed in", "Последний вход")) +
+                          " " +
+                          ago((partner.lastSeen || partner.lastSignIn) as string, mode)
+                        : t("Offline", "Не в сети")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("First language", "Родной язык")}</dt>
+                  <dd>{partner.native === "ru" ? "Русский" : partner.native === "en" ? "English" : t("not set", "не указан")}</dd>
+                </div>
+                <div>
+                  <dt>{t("Paired", "В паре")}</dt>
+                  <dd>{since || t("Paired", "В паре")}</dd>
+                </div>
+              </dl>
+              {state?.role && (
+                <p className="partner-role">
+                  <Icon name={state.role === "teach" ? "book" : "teach"} size={20} />
+                  {state.role === "teach" ? t("You teach, they learn", "Вы преподаёте, партнёр учится") : t("They teach, you learn", "Партнёр преподаёт, вы учитесь")}
+                </p>
+              )}
             </div>
           </section>
           {state && state.journeys.length > 0 ? (
