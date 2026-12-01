@@ -9,6 +9,7 @@ import { videoSize } from "../../lib/video-meta";
 import { prepareImage } from "../../lib/image-resize";
 import { addMemoryPhoto, addMemoryVideo, addMemoryVoice, createMemory, prepareMemoryVideo, removeMemoryFile, updateMemoryDetails } from "./memory-actions";
 import { fileUrl } from "./memory-gallery";
+import { DatePicker } from "../date-picker";
 
 type Pick = { key: string; file: File; url: string; video: boolean };
 
@@ -184,10 +185,10 @@ export function MemoryForm({
           {t("Title", "Название")}
           <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={160} required />
         </label>
-        <label className="mem-field">
-          {t("When was this?", "Когда это было?")}
-          <input type="date" value={day} max={today} onChange={(e) => setDay(e.target.value || today)} />
-        </label>
+        <div className="mem-field">
+          <span>{t("When was this?", "Когда это было?")}</span>
+          <DatePicker label={t("When was this?", "Когда это было?")} mode={mode} today={today} max={today} value={day} onChange={(v) => setDay(v || today)} />
+        </div>
       </div>
       <label className="mem-field">
         {t("Note", "Заметка")}

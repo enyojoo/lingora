@@ -86,6 +86,7 @@ export default async function Layout({
         }
       : null,
     pendingEmail: state?.pending?.email ?? null,
+    memoriesHref: base ? base + "memories" : null,
     canSwap: Boolean(state?.partner) && (state?.journeys.length ?? 0) > 0,
     labels: {
       account: t("Account menu", "Меню профиля"),
@@ -99,6 +100,7 @@ export default async function Layout({
       none: t("No partner yet", "Партнёра пока нет"),
       paired: t("Paired", "В паре"),
       know: t("Know each other", "Узнаём друг друга"),
+      memories: t("Memories", "Воспоминания"),
       online: t("online", "в сети"),
       offline: t("offline", "не в сети"),
       waiting: t("Invited, waiting for", "Приглашён(а), ждём"),

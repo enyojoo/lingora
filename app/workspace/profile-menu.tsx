@@ -32,6 +32,7 @@ export function ProfileMenu({
   role,
   partner,
   pendingEmail,
+  memoriesHref,
   canSwap,
   labels,
 }: {
@@ -42,10 +43,11 @@ export function ProfileMenu({
   role: "teach" | "learn" | null;
   partner: { name: string | null; language: string | null; online: boolean; photo: string | null } | null;
   pendingEmail: string | null;
+  memoriesHref: string | null;
   canSwap: boolean;
   labels: {
     account: string; language: string; settings: string; signOut: string;
-    partner: string; yourPartner: string; invite: string; invited: string; manage: string; none: string; paired: string; waiting: string; online: string; offline: string; know: string;
+    partner: string; yourPartner: string; invite: string; invited: string; manage: string; none: string; paired: string; waiting: string; online: string; offline: string; know: string; memories: string;
     iTeach: string; iLearn: string; role: string; teaching: string; learning: string;
     noRole: string; failed: string;
   };
@@ -161,6 +163,11 @@ export function ProfileMenu({
             </>
           )}
 
+          {memoriesHref && (
+            <Link className="menu-item" href={memoriesHref} onClick={() => setOpen(false)}>
+              <Icon name="camera" size={18} /> {labels.memories}
+            </Link>
+          )}
           <Link className="menu-item" href="/workspace/insights" onClick={() => setOpen(false)}>
             <Icon name="heart" size={18} /> {labels.know}
           </Link>

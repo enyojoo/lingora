@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
+import { DatePicker } from "../../date-picker";
 import { Swap } from "../../swap-label";
 import { translator, type Mode } from "../../../lib/demo";
 import { STAGES, daysBetween, durationText, inDaysLabel, makeDay, nextYearly, stageLabel, yearsText, togetherFor } from "../../../lib/couple";
@@ -138,10 +139,19 @@ export function StoryCard({ mode, story, today }: { mode: Mode; story: Story; to
             });
           }}
         >
-          <label className="couple-field">
-            {t("The day we started dating", "День, когда мы начали встречаться")}
-            <input type="date" name="started_on" max={today} value={day} onChange={(e) => setDay(e.target.value)} />
-          </label>
+          <div className="couple-field">
+            <span>{t("The day we started dating", "День, когда мы начали встречаться")}</span>
+            <DatePicker
+              label={t("The day we started dating", "День, когда мы начали встречаться")}
+              mode={mode}
+              today={today}
+              max={today}
+              name="started_on"
+              value={day}
+              onChange={setDay}
+              clearable
+            />
+          </div>
           <div className="couple-field">
             <span id="stage-label">{t("Where we are", "Наш статус")}</span>
             <Select

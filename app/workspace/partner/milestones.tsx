@@ -3,6 +3,7 @@ import Link from "next/link";
 import { startTransition, useOptimistic, useRef, useState } from "react";
 import { Icon } from "../../icons";
 import { Select } from "../../select";
+import { DatePicker } from "../../date-picker";
 import { Swap } from "../../swap-label";
 import { translator, type Mode } from "../../../lib/demo";
 import { MILESTONE_KINDS, milestoneName } from "../../../lib/couple";
@@ -192,10 +193,18 @@ export function Milestones({
             {draft.kind === "custom" ? t("Name", "Название") : t("Name (optional)", "Название (необязательно)")}
             <input name="title" maxLength={80} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
           </label>
-          <label className="couple-field">
-            {t("When?", "Когда?")}
-            <input type="date" name="happened_on" max={today} value={draft.day} onChange={(e) => setDraft({ ...draft, day: e.target.value })} required />
-          </label>
+          <div className="couple-field">
+            <span>{t("When?", "Когда?")}</span>
+            <DatePicker
+              label={t("When?", "Когда?")}
+              mode={mode}
+              today={today}
+              max={today}
+              name="happened_on"
+              value={draft.day}
+              onChange={(day) => setDraft({ ...draft, day })}
+            />
+          </div>
           {memories.length > 0 && (
             <div className="couple-field">
               <span>{t("Link a memory (optional)", "Связать с воспоминанием (необязательно)")}</span>

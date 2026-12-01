@@ -1,10 +1,11 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { translator, type Mode } from "../../lib/demo";
 import { Icon } from "../icons";
 import { EmptyArt } from "../art";
 import { filterEntries, groupByMonth, monthLabel, onThisDay, photosOf, sortEntries, type Filter, type MemoryEntry } from "../../lib/memories";
+import { BackLink } from "./back-link";
 import { MemoryCard } from "./memory-card";
 import { MemoryForm } from "./memory-form";
 import { fileUrl } from "./memory-gallery";
@@ -17,6 +18,8 @@ export function Memories({
   mode,
   today,
   names,
+  photos,
+  startOpen = false,
 }: {
   journey: string;
   userId: string;
@@ -25,11 +28,22 @@ export function Memories({
   /** The viewer's calendar day. */
   today: string;
   names: { me: string; partner: string };
+  /** Signed links to each person's profile photo, when they have one. */
+  photos: { me: string | null; partner: string | null };
+  /** Show the new-memory form straight away (the quick "Share a memory" links). */
+  startOpen?: boolean;
 }) {
   const t = translator(mode);
   const ru = mode === "ru";
   const [filter, setFilter] = useState<Filter>("all");
-  const [composing, setComposing] = useState(items.length === 0);
+  const [composing, setComposing] = useState(items.length === 0 || startOpen);
+  const router = useRouter();
+  const pathname = usePathname();
+  // Closing the form also drops "?new=1" from the address, so a reload does not open it again.
+  const closeComposer = () => {
+    setComposing(false);
+    if (startOpen) router.replace(pathname);
+  };
   const [editing, setEditing] = useState<string | null>(null);
 
   const sorted = useMemo(() => sortEntries(items), [items]);
@@ -51,9 +65,7 @@ export function Memories({
 
   return (
     <main className="reader wide memories">
-      <Link className="back" href={"/workspace/" + journey + "/together"}>
-        <Icon name="back" size={18} /> {t("Together", "Вместе")}
-      </Link>
+      <BackLink fallback={"/workspace/" + journey + "/together"} label={t("Back", "Назад")} />
       <p className="kicker">
         <Icon name="camera" size={14} /> {t("Memories", "Воспоминания")}
       </p>
@@ -82,7 +94,7 @@ export function Memories({
 
       {composing && (
         <section className="mem-composer" aria-label={t("Add a memory", "Добавить воспоминание")}>
-          <MemoryForm journey={journey} mode={mode} today={today} partnerName={names.partner} onDone={() => setComposing(false)} onCancel={() => setComposing(false)} />
+          <MemoryForm journey={journey} mode={mode} today={today} partnerName={names.partner} onDone={closeComposer} onCancel={closeComposer} />
         </section>
       )}
 
@@ -128,6 +140,7 @@ export function Memories({
                 today={today}
                 mine={entry.owner_id === userId}
                 author={entry.owner_id === userId ? names.me : names.partner}
+                photo={entry.owner_id === userId ? photos.me : photos.partner}
                 partnerName={names.partner}
                 editing={editing === entry.id}
                 onEdit={() => setEditing(entry.id)}

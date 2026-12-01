@@ -13,6 +13,7 @@ import {
 import { Recorder } from "./recorder";
 import { Icon } from "../icons";
 import { Select, lessonOptions } from "../select";
+import { DatePicker } from "../date-picker";
 import { EmptyArt } from "../art";
 import { dueLabel } from "../../lib/homework-view";
 export type HomeworkItem = {
@@ -343,10 +344,18 @@ export function Homework({
               }))}
             />
           </label>
-          <label>
-            {t("Due date (optional)", "Срок сдачи (необязательно)")}
-            <input type="date" name="due" min={today} />
-          </label>
+          <div className="field">
+            <span className="field-label">{t("Due date (optional)", "Срок сдачи (необязательно)")}</span>
+            <DatePicker
+              label={t("Due date", "Срок сдачи")}
+              placeholder={t("No due date", "Без срока")}
+              mode={mode}
+              today={today}
+              min={today}
+              name="due"
+              clearable
+            />
+          </div>
           <label>
             {t("Instructions for the learner", "Задание для ученика")}
             <textarea required maxLength={2000} name="prompt" />

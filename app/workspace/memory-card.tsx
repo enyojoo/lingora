@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Avatar } from "./avatar";
 import { Icon } from "../icons";
 import { translator, type Mode } from "../../lib/demo";
 import { dayBadge, dayLabel, visualsOf, voiceOf, type MemoryEntry } from "../../lib/memories";
@@ -16,6 +17,7 @@ export function MemoryCard({
   today,
   mine,
   author,
+  photo,
   partnerName,
   editing,
   onEdit,
@@ -27,6 +29,7 @@ export function MemoryCard({
   today: string;
   mine: boolean;
   author: string;
+  photo: string | null;
   partnerName: string;
   editing: boolean;
   onEdit: () => void;
@@ -66,7 +69,7 @@ export function MemoryCard({
       <article className="mem-card">
         <div className="mem-head">
           <span className="mem-author">
-            <span className="mem-av" aria-hidden="true">{author.charAt(0).toUpperCase()}</span>
+            <Avatar src={photo} initial={author.charAt(0).toUpperCase()} size={34} />
             <span>
               {author}
               <small>

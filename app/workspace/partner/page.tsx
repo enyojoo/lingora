@@ -210,7 +210,7 @@ export default async function PartnerPage() {
               )}
               <ComingUp mode={mode} facts={couple.facts} today={today} partnerName={name} />
               <Milestones mode={mode} items={couple.milestones} memories={couple.memories} journey={state?.journey ?? null} today={today} startedOn={couple.story.started_on} />
-              {state?.journey && (couple.latest || couple.today) && (
+              {state?.journey && (
                 <section className="panel">
                   <h2>{t("Memories", "Воспоминания")}</h2>
                   {couple.today && (
@@ -230,9 +230,14 @@ export default async function PartnerPage() {
                       <Link href={`/workspace/${state.journey}/memories#memory-${couple.latest.id}`}>{couple.latest.title}</Link>
                     </p>
                   )}
-                  <Link className="btn" href={`/workspace/${state.journey}/memories`}>
-                    <Icon name="image" size={18} /> {t("Open memories", "Открыть воспоминания")}
-                  </Link>
+                  <p className="row">
+                    <Link className="btn primary" href={`/workspace/${state.journey}/memories?new=1`}>
+                      <Icon name="camera" size={18} /> {t("Share a memory", "Поделиться воспоминанием")}
+                    </Link>
+                    <Link className="btn" href={`/workspace/${state.journey}/memories`}>
+                      <Icon name="image" size={18} /> {t("Open memories", "Открыть воспоминания")}
+                    </Link>
+                  </p>
                 </section>
               )}
             </>
