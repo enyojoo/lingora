@@ -1,0 +1,41 @@
+project_id = "lingora"
+[api]
+enabled = true
+port = 55421
+schemas = ["public"]
+[db]
+port = 55422
+shadow_port = 55420
+major_version = 17
+[studio]
+enabled = false
+[local_smtp]
+enabled = true
+port = 55424
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+# Local paths for Mailpit tests. On the hosted project, set Site URL to your live app
+# and add the same localhost patterns so you can test against cloud Supabase from your machine.
+additional_redirect_urls = [
+  "http://127.0.0.1:3000/auth/confirm*",
+  "http://127.0.0.1:3219/auth/confirm*",
+  "http://localhost:3000/auth/confirm*",
+]
+enable_signup = false
+minimum_password_length = 10
+[auth.email]
+enabled = true
+enable_confirmations = true
+[auth.email.template.invite]
+subject = "Lingora · Приглашение / Invitation"
+content_path = "./supabase/templates/invite.html"
+[auth.email.template.recovery]
+subject = "Lingora · Восстановление / Recovery"
+content_path = "./supabase/templates/recovery.html"
+[experimental]
+stack = true
+
+[storage]
+enabled = true
+file_size_limit = "4MiB"

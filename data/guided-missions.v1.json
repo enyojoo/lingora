@@ -1,0 +1,722 @@
+{
+  "ru-en-001": {
+    "cue": [
+      "Good evening! I'm Robin.",
+      "Добрый вечер! Я Робин."
+    ],
+    "exit": [
+      "Meet Robin after sunset, introduce yourself, ask a name and say goodbye.",
+      "Встреть Робина вечером, представься, спроси имя и попрощайся."
+    ]
+  },
+  "ru-en-002": {
+    "cue": [
+      "I'm tired today. And you?",
+      "Я сегодня устала. А ты?"
+    ],
+    "exit": [
+      "Ask how Robin feels and offer support. Try again with an excited friend.",
+      "Спроси Робина о настроении и поддержи. Повтори разговор с другом, который в восторге."
+    ]
+  },
+  "ru-en-003": {
+    "cue": [
+      "Nice to meet you! Shall we have tea?",
+      "Приятно познакомиться! Выпьем чаю?"
+    ],
+    "exit": [
+      "Greet a guest, ask how they feel, request a repetition, then close your café date.",
+      "Поздоровайся, спроси, как дела, попроси повторить и заверши встречу в кафе."
+    ]
+  },
+  "ru-en-004": {
+    "cue": [
+      "My friends call me Jo.",
+      "Друзья зовут меня Джо."
+    ],
+    "exit": [
+      "Introduce an invented classmate. Give two details and ask how they prefer to be addressed.",
+      "Представь вымышленного одноклассника. Назови две детали и спроси, как к нему обращаться."
+    ]
+  },
+  "ru-en-005": {
+    "cue": [
+      "I live in Lagos now.",
+      "Сейчас я живу в Лагосе."
+    ],
+    "exit": [
+      "Find out where a guest comes from, where they live now and which language they speak.",
+      "Узнай, откуда гость, где живёт сейчас и на каком языке говорит."
+    ]
+  },
+  "ru-en-006": {
+    "cue": [
+      "I like quiet mornings.",
+      "Мне нравятся спокойные утра."
+    ],
+    "exit": [
+      "Guess two preferences, check each guess and correct one assumption politely.",
+      "Угадай два предпочтения, проверь обе догадки и вежливо исправь одну ошибку."
+    ]
+  },
+  "ru-en-007": {
+    "cue": [
+      "This is my cousin Alex.",
+      "Это мой двоюродный брат Алекс."
+    ],
+    "exit": [
+      "Introduce two fictional relatives and explain how each is related to you.",
+      "Представь двух вымышленных родственников и объясни, кем они тебе приходятся."
+    ]
+  },
+  "ru-en-008": {
+    "cue": [
+      "We both like music.",
+      "Мы оба любим музыку."
+    ],
+    "exit": [
+      "Find one thing two friends share and one thing they do differently.",
+      "Найди одно сходство между друзьями и одно различие."
+    ]
+  },
+  "ru-en-009": {
+    "cue": [
+      "Who is coming for tea?",
+      "Кто придёт на чай?"
+    ],
+    "exit": [
+      "Introduce two guests to each other and explain how you know them.",
+      "Познакомь двух гостей и объясни, откуда ты их знаешь."
+    ]
+  },
+  "ru-en-010": {
+    "cue": [
+      "My favourite colour is green.",
+      "Мой любимый цвет — зелёный."
+    ],
+    "exit": [
+      "Describe a favourite object by colour and say why you like it.",
+      "Опиши любимую вещь по цвету и скажи, почему она тебе нравится."
+    ]
+  },
+  "ru-en-011": {
+    "cue": [
+      "Tea or juice today?",
+      "Сегодня чай или сок?"
+    ],
+    "exit": [
+      "Make three quick choices and ask a follow-up about one surprising answer.",
+      "Сделай три быстрых выбора и задай вопрос об одном неожиданном ответе."
+    ]
+  },
+  "ru-en-012": {
+    "cue": [
+      "Let's meet after lunch.",
+      "Давай встретимся после обеда."
+    ],
+    "exit": [
+      "Agree on a drink, greet your guest and finish the date with a friendly farewell.",
+      "Выбери напиток вместе с гостем, поздоровайся и попрощайся в конце встречи."
+    ]
+  },
+  "ru-en-013": {
+    "cue": [
+      "I wake up at seven.",
+      "Я просыпаюсь в семь."
+    ],
+    "exit": [
+      "Compare two morning routines and explain which action comes first.",
+      "Сравни два утренних распорядка и объясни, какое действие идёт первым."
+    ]
+  },
+  "ru-en-014": {
+    "cue": [
+      "I work in the afternoon.",
+      "Я работаю днём."
+    ],
+    "exit": [
+      "Arrange an afternoon break around two different routines.",
+      "Договорись о дневном перерыве с учётом двух разных распорядков."
+    ]
+  },
+  "ru-en-015": {
+    "cue": [
+      "I read before bed.",
+      "Я читаю перед сном."
+    ],
+    "exit": [
+      "Build a relaxing evening in three steps and suggest one change for a busy day.",
+      "Составь спокойный вечер из трёх дел и предложи замену для занятого дня."
+    ]
+  },
+  "ru-en-016": {
+    "cue": [
+      "Do you like spicy food?",
+      "Тебе нравится острая еда?"
+    ],
+    "exit": [
+      "Choose two dishes for a shared menu and explain a preference.",
+      "Выбери два блюда для общего меню и объясни предпочтение."
+    ]
+  },
+  "ru-en-017": {
+    "cue": [
+      "Sorry, the soup is sold out.",
+      "Извините, суп закончился."
+    ],
+    "exit": [
+      "Change your order, add a drink and ask for the bill.",
+      "Измени заказ, добавь напиток и попроси счёт."
+    ]
+  },
+  "ru-en-018": {
+    "cue": [
+      "We have carrots but no tomatoes.",
+      "Есть морковь, но нет помидоров."
+    ],
+    "exit": [
+      "Give three snack instructions and substitute an ingredient that is missing.",
+      "Дай три инструкции для приготовления закуски и замени недостающий ингредиент."
+    ]
+  },
+  "ru-en-019": {
+    "cue": [
+      "Where can I sit?",
+      "Где можно сесть?"
+    ],
+    "exit": [
+      "Give a visitor a short room tour and point out a place to sit.",
+      "Проведи короткую экскурсию по комнате и предложи гостю место."
+    ]
+  },
+  "ru-en-020": {
+    "cue": [
+      "I can't find the keys.",
+      "Не могу найти ключи."
+    ],
+    "exit": [
+      "Describe a hiding place using two objects so someone can find the keys.",
+      "Опиши тайник с помощью двух предметов, чтобы можно было найти ключи."
+    ]
+  },
+  "ru-en-021": {
+    "cue": [
+      "There's only space for one table.",
+      "Здесь поместится только один стол."
+    ],
+    "exit": [
+      "Agree on a room layout and explain where the table goes.",
+      "Договорись о планировке комнаты и объясни, куда поставить стол."
+    ]
+  },
+  "ru-en-022": {
+    "cue": [
+      "Is it Tuesday or Thursday?",
+      "Это во вторник или в четверг?"
+    ],
+    "exit": [
+      "Correct a mixed-up day and repeat the agreed meeting time.",
+      "Исправь перепутанный день и повтори время встречи."
+    ]
+  },
+  "ru-en-023": {
+    "cue": [
+      "I'm busy on Friday.",
+      "В пятницу я занят."
+    ],
+    "exit": [
+      "Find a free time by suggesting two alternatives.",
+      "Предложи два варианта и найди свободное время."
+    ]
+  },
+  "ru-en-024": {
+    "cue": [
+      "It might rain on Saturday.",
+      "В субботу возможен дождь."
+    ],
+    "exit": [
+      "Make an outdoor weekend plan and agree on an indoor alternative.",
+      "Составь план выходного на улице и договорись о запасном варианте в помещении."
+    ]
+  },
+  "ru-en-025": {
+    "cue": [
+      "I'm nervous about tomorrow.",
+      "Я волнуюсь из-за завтрашнего дня."
+    ],
+    "exit": [
+      "Name a feeling, explain its cause and ask a gentle follow-up.",
+      "Назови чувство, объясни причину и задай уточняющий вопрос."
+    ]
+  },
+  "ru-en-026": {
+    "cue": [
+      "Can we take a short break?",
+      "Можно сделать короткий перерыв?"
+    ],
+    "exit": [
+      "Ask what would help and offer one practical action.",
+      "Спроси, что поможет, и предложи одно конкретное действие."
+    ]
+  },
+  "ru-en-027": {
+    "cue": [
+      "That song makes me smile.",
+      "Эта песня вызывает у меня улыбку."
+    ],
+    "exit": [
+      "Describe a small joy and find a second one your partner could try.",
+      "Расскажи о маленькой радости и предложи ещё одну для партнёра."
+    ]
+  },
+  "ru-en-028": {
+    "cue": [
+      "Thanks for helping yesterday.",
+      "Спасибо за вчерашнюю помощь."
+    ],
+    "exit": [
+      "Thank someone for a specific action and respond to their thanks.",
+      "Поблагодари за конкретное действие и ответь на благодарность."
+    ]
+  },
+  "ru-en-029": {
+    "cue": [
+      "I'd like a quiet evening.",
+      "Мне хочется спокойного вечера."
+    ],
+    "exit": [
+      "Make a respectful request, hear a different preference and suggest a compromise.",
+      "Вежливо попроси о чём-то, выслушай другое пожелание и предложи компромисс."
+    ]
+  },
+  "ru-en-030": {
+    "cue": [
+      "I remember our first walk.",
+      "Я помню нашу первую прогулку."
+    ],
+    "exit": [
+      "Describe one good moment, real or invented, and ask what the other person remembers.",
+      "Опиши приятный момент, настоящий или вымышленный, и спроси, что запомнил собеседник."
+    ]
+  },
+  "ru-en-031": {
+    "cue": [
+      "Would you like to go out?",
+      "Хочешь куда-нибудь сходить?"
+    ],
+    "exit": [
+      "Invite a friend, accept or decline and agree on one detail.",
+      "Пригласи друга, прими приглашение или откажись и согласуй одну деталь."
+    ]
+  },
+  "ru-en-032": {
+    "cue": [
+      "The cinema is closed.",
+      "Кинотеатр закрыт."
+    ],
+    "exit": [
+      "Explain the change and arrange a different activity for the same evening.",
+      "Объясни изменение и договорись о другом занятии на этот вечер."
+    ]
+  },
+  "ru-en-033": {
+    "cue": [
+      "Bring a warm coat.",
+      "Возьми тёплое пальто."
+    ],
+    "exit": [
+      "Give three clues about a mystery date and respond to a guess.",
+      "Дай три подсказки о свидании-сюрпризе и ответь на догадку."
+    ]
+  },
+  "ru-en-034": {
+    "cue": [
+      "We need one more song.",
+      "Нам нужна ещё одна песня."
+    ],
+    "exit": [
+      "Choose two songs for different moods and explain their order.",
+      "Выбери две песни для разных настроений и объясни их порядок."
+    ]
+  },
+  "ru-en-035": {
+    "cue": [
+      "I prefer a short film.",
+      "Я предпочитаю короткий фильм."
+    ],
+    "exit": [
+      "Negotiate a film choice using length, mood and one reason.",
+      "Договорись о выборе фильма, учитывая длительность и настроение, и объясни причину."
+    ]
+  },
+  "ru-en-036": {
+    "cue": [
+      "I'm cooking right now.",
+      "Я сейчас готовлю."
+    ],
+    "exit": [
+      "Describe two actions happening now and contrast one with a usual routine.",
+      "Опиши два действия прямо сейчас и сравни одно из них с привычкой."
+    ]
+  },
+  "ru-en-037": {
+    "cue": [
+      "That costs fifteen pounds.",
+      "Это стоит пятнадцать фунтов."
+    ],
+    "exit": [
+      "Choose two items within a budget and confirm the total aloud.",
+      "Выбери две покупки по бюджету и уточни вслух итоговую сумму."
+    ]
+  },
+  "ru-en-038": {
+    "cue": [
+      "This shirt is too small.",
+      "Эта рубашка слишком мала."
+    ],
+    "exit": [
+      "Ask for another size, choose a colour and decide whether to buy.",
+      "Попроси другой размер, выбери цвет и реши, покупать ли вещь."
+    ]
+  },
+  "ru-en-039": {
+    "cue": [
+      "She already has a scarf.",
+      "У неё уже есть шарф."
+    ],
+    "exit": [
+      "Choose a different gift, ask the price and explain why it fits.",
+      "Выбери другой подарок, спроси цену и объясни свой выбор."
+    ]
+  },
+  "ru-en-040": {
+    "cue": [
+      "Turn left after the café.",
+      "После кафе поверни налево."
+    ],
+    "exit": [
+      "Give two directions and ask the traveller to repeat the final turn.",
+      "Дай два указания и попроси путника повторить последний поворот."
+    ]
+  },
+  "ru-en-041": {
+    "cue": [
+      "The bus leaves in ten minutes.",
+      "Автобус отправляется через десять минут."
+    ],
+    "exit": [
+      "Compare two ways to get there and choose a route in time.",
+      "Сравни два способа добраться и выбери маршрут, чтобы успеть."
+    ]
+  },
+  "ru-en-042": {
+    "cue": [
+      "I can see a bridge.",
+      "Я вижу мост."
+    ],
+    "exit": [
+      "Locate a lost visitor from a landmark and guide them to a meeting place.",
+      "Определи, где заблудившийся гость, по ориентиру и направь его к месту встречи."
+    ]
+  },
+  "ru-en-043": {
+    "cue": [
+      "Your gate has changed.",
+      "Ваш выход на посадку изменился."
+    ],
+    "exit": [
+      "Ask for the new gate and confirm the boarding time.",
+      "Спроси новый выход на посадку и уточни время посадки."
+    ]
+  },
+  "ru-en-044": {
+    "cue": [
+      "I booked a room for two.",
+      "У меня забронирован номер на двоих."
+    ],
+    "exit": [
+      "Check in, ask one question about the room and make a polite request.",
+      "Заселись, задай вопрос о номере и вежливо попроси о нужной вещи."
+    ]
+  },
+  "ru-en-045": {
+    "cue": [
+      "The museum opens at noon.",
+      "Музей открывается в полдень."
+    ],
+    "exit": [
+      "Reorder three stops so the trip fits the opening time.",
+      "Измени порядок трёх остановок с учётом времени открытия."
+    ]
+  },
+  "ru-en-046": {
+    "cue": [
+      "I feel tired and cold.",
+      "Я чувствую усталость, и мне холодно."
+    ],
+    "exit": [
+      "Describe how a fictional traveller feels and ask for something simple they need.",
+      "Опиши самочувствие вымышленного путешественника и попроси то, что ему нужно."
+    ]
+  },
+  "ru-en-047": {
+    "cue": [
+      "Could you help me find a seat?",
+      "Поможете найти место?"
+    ],
+    "exit": [
+      "Ask a stranger for help, clarify one detail and thank them.",
+      "Попроси незнакомца помочь, уточни одну деталь и поблагодари."
+    ]
+  },
+  "ru-en-048": {
+    "cue": [
+      "I'd like to rest for a while.",
+      "Мне хочется немного отдохнуть."
+    ],
+    "exit": [
+      "Suggest two gentle ways to help and let the other person choose.",
+      "Предложи два способа помочь и дай собеседнику выбрать."
+    ]
+  },
+  "ru-en-049": {
+    "cue": [
+      "Yesterday I missed the bus.",
+      "Вчера я опоздал на автобус."
+    ],
+    "exit": [
+      "Retell a day in order and explain how one surprise changed it.",
+      "Перескажи день по порядку и объясни, как неожиданность изменила его."
+    ]
+  },
+  "ru-en-050": {
+    "cue": [
+      "I went to the market.",
+      "Я ходила на рынок."
+    ],
+    "exit": [
+      "Ask what someone bought, saw and did, then retell their answer.",
+      "Спроси, что человек купил, увидел и сделал, затем перескажи ответ."
+    ]
+  },
+  "ru-en-051": {
+    "cue": [
+      "Then the lights went out.",
+      "Потом погас свет."
+    ],
+    "exit": [
+      "Give a story a beginning, an unexpected middle and a clear ending.",
+      "Придумай начало истории, неожиданную середину и понятный конец."
+    ]
+  },
+  "ru-en-052": {
+    "cue": [
+      "I lived near a park.",
+      "Я жила рядом с парком."
+    ],
+    "exit": [
+      "Describe a fictional childhood place and compare it with today.",
+      "Опиши вымышленное место из детства и сравни его с сегодняшним днём."
+    ]
+  },
+  "ru-en-053": {
+    "cue": [
+      "Who took this picture?",
+      "Кто сделал это фото?"
+    ],
+    "exit": [
+      "Tell a memory from an imagined photograph and answer a follow-up.",
+      "Расскажи воспоминание по воображаемой фотографии и ответь на уточнение."
+    ]
+  },
+  "ru-en-054": {
+    "cue": [
+      "We met on a rainy day.",
+      "Мы познакомились в дождливый день."
+    ],
+    "exit": [
+      "Tell a first-meeting story from two characters’ points of view.",
+      "Расскажи историю знакомства глазами двух персонажей."
+    ]
+  },
+  "ru-en-055": {
+    "cue": [
+      "What do people usually bring?",
+      "Что обычно приносят гости?"
+    ],
+    "exit": [
+      "Explain one tradition to a guest and ask about theirs.",
+      "Объясни гостю одну традицию и спроси о его традиции."
+    ]
+  },
+  "ru-en-056": {
+    "cue": [
+      "How do you make that dish?",
+      "Как вы готовите это блюдо?"
+    ],
+    "exit": [
+      "Introduce a dish, describe its ingredients and explain when people eat it.",
+      "Представь блюдо, назови ингредиенты и объясни, когда его едят."
+    ]
+  },
+  "ru-en-057": {
+    "cue": [
+      "We do something similar.",
+      "Мы делаем что-то похожее."
+    ],
+    "exit": [
+      "Name a similarity and a difference between two celebrations without ranking them.",
+      "Назови сходство и различие двух праздников, не сравнивая их ценность."
+    ]
+  },
+  "ru-en-058": {
+    "cue": [
+      "I'm going to visit a friend.",
+      "Я собираюсь навестить друга."
+    ],
+    "exit": [
+      "Describe tomorrow and next week, then change one plan when asked.",
+      "Расскажи о планах на завтра и следующую неделю, затем измени один план по просьбе."
+    ]
+  },
+  "ru-en-059": {
+    "cue": [
+      "I'd like to learn to dance.",
+      "Мне хотелось бы научиться танцевать."
+    ],
+    "exit": [
+      "Explain a dream and agree on one small first step.",
+      "Расскажи о мечте и договорись об одном небольшом первом шаге."
+    ]
+  },
+  "ru-en-060": {
+    "cue": [
+      "We only have one day.",
+      "У нас только один день."
+    ],
+    "exit": [
+      "Build a one-day adventure and explain which stop you will leave for later.",
+      "Спланируй приключение на день и объясни, что оставишь на потом."
+    ]
+  },
+  "ru-en-061": {
+    "cue": [
+      "I think this song is relaxing.",
+      "Мне кажется, эта песня успокаивает."
+    ],
+    "exit": [
+      "Give an opinion, a reason and a question inviting another view.",
+      "Выскажи мнение, объясни его и спроси, что думает собеседник."
+    ]
+  },
+  "ru-en-062": {
+    "cue": [
+      "The train is faster.",
+      "Поезд быстрее."
+    ],
+    "exit": [
+      "Compare two ways to travel using price and time, then choose one.",
+      "Сравни два вида транспорта по цене и времени и выбери один."
+    ]
+  },
+  "ru-en-063": {
+    "cue": [
+      "I see it a little differently.",
+      "Я вижу это немного иначе."
+    ],
+    "exit": [
+      "Disagree politely, acknowledge a reason and find a shared point.",
+      "Вежливо вырази несогласие, признай довод и найди точку согласия."
+    ]
+  },
+  "ru-en-064": {
+    "cue": [
+      "Which subject do you enjoy?",
+      "Какой предмет тебе нравится?"
+    ],
+    "exit": [
+      "Describe a real or invented course and explain one learning goal.",
+      "Опиши настоящий или вымышленный курс и объясни одну учебную цель."
+    ]
+  },
+  "ru-en-065": {
+    "cue": [
+      "What does your day look like?",
+      "Как проходит твой день?"
+    ],
+    "exit": [
+      "Interview a fictional worker and summarise two responsibilities.",
+      "Возьми интервью у вымышленного работника и назови две его обязанности."
+    ]
+  },
+  "ru-en-066": {
+    "cue": [
+      "What will you practise first?",
+      "Что ты будешь тренировать сначала?"
+    ],
+    "exit": [
+      "Explain a goal, a first action and a way to check progress.",
+      "Объясни цель, первое действие и способ проверить продвижение."
+    ]
+  },
+  "ru-en-067": {
+    "cue": [
+      "Did you mean fifteen or fifty?",
+      "Ты имеешь в виду пятнадцать или пятьдесят?"
+    ],
+    "exit": [
+      "Clarify a number, repeat it back and confirm the full message.",
+      "Уточни число, повтори его и проверь всё сообщение."
+    ]
+  },
+  "ru-en-068": {
+    "cue": [
+      "I thought we said Tuesday.",
+      "Мне казалось, мы договорились на вторник."
+    ],
+    "exit": [
+      "Repair a fictional scheduling misunderstanding and confirm the new agreement.",
+      "Исправь вымышленное недоразумение с расписанием и подтверди новую договорённость."
+    ]
+  },
+  "ru-en-069": {
+    "cue": [
+      "That time doesn't work for me.",
+      "Мне это время не подходит."
+    ],
+    "exit": [
+      "Ask about a constraint, offer two options and settle on a solution.",
+      "Уточни ограничение, предложи два варианта и договорись о решении."
+    ]
+  },
+  "ru-en-070": {
+    "cue": [
+      "What shall we do after breakfast?",
+      "Что будем делать после завтрака?"
+    ],
+    "exit": [
+      "Connect a morning plan, a midday order and an evening invitation in English.",
+      "Свяжи утренний план, дневной заказ и вечернее приглашение в одном разговоре на английском."
+    ]
+  },
+  "ru-en-071": {
+    "cue": [
+      "Tell me more about that.",
+      "Расскажи об этом подробнее."
+    ],
+    "exit": [
+      "Move between three familiar topics, ask a follow-up and clarify one detail.",
+      "Поговори на три знакомые темы, задай уточняющий вопрос и проверь одну деталь."
+    ]
+  },
+  "ru-en-072": {
+    "cue": [
+      "How has your introduction changed?",
+      "Как изменился твой рассказ о себе?"
+    ],
+    "exit": [
+      "Introduce yourself again, tell a short past story and agree on your next English goal.",
+      "Снова представься, расскажи короткую историю из прошлого и договорись о следующей цели в английском."
+    ]
+  }
+}

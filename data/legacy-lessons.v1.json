@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ru-en-001",
+    "legacyIndex": 0,
+    "title": "Nice to meet you"
+  },
+  {
+    "id": "ru-en-002",
+    "legacyIndex": 1,
+    "title": "How are you feeling?"
+  },
+  {
+    "id": "ru-en-003",
+    "legacyIndex": 2,
+    "title": "Our first English date"
+  },
+  {
+    "id": "ru-en-004",
+    "legacyIndex": 3,
+    "title": "All about me"
+  },
+  {
+    "id": "ru-en-005",
+    "legacyIndex": 4,
+    "title": "Where are you from?"
+  },
+  {
+    "id": "ru-en-006",
+    "legacyIndex": 5,
+    "title": "How well do you know me?"
+  },
+  {
+    "id": "ru-en-007",
+    "legacyIndex": 6,
+    "title": "My family and friends"
+  },
+  {
+    "id": "ru-en-008",
+    "legacyIndex": 7,
+    "title": "You and me"
+  },
+  {
+    "id": "ru-en-009",
+    "legacyIndex": 8,
+    "title": "Our little world"
+  },
+  {
+    "id": "ru-en-010",
+    "legacyIndex": 9,
+    "title": "Things I love"
+  },
+  {
+    "id": "ru-en-011",
+    "legacyIndex": 10,
+    "title": "This or that?"
+  },
+  {
+    "id": "ru-en-012",
+    "legacyIndex": 11,
+    "title": "Our English date night"
+  },
+  {
+    "id": "ru-en-013",
+    "legacyIndex": 12,
+    "title": "Wake up & get ready"
+  },
+  {
+    "id": "ru-en-014",
+    "legacyIndex": 13,
+    "title": "Our afternoons"
+  },
+  {
+    "id": "ru-en-015",
+    "legacyIndex": 14,
+    "title": "Evening routine"
+  },
+  {
+    "id": "ru-en-016",
+    "legacyIndex": 15,
+    "title": "Food we love"
+  },
+  {
+    "id": "ru-en-017",
+    "legacyIndex": 16,
+    "title": "At the café"
+  },
+  {
+    "id": "ru-en-018",
+    "legacyIndex": 17,
+    "title": "Cooking together"
+  },
+  {
+    "id": "ru-en-019",
+    "legacyIndex": 18,
+    "title": "Rooms and furniture"
+  },
+  {
+    "id": "ru-en-020",
+    "legacyIndex": 19,
+    "title": "Where is it?"
+  },
+  {
+    "id": "ru-en-021",
+    "legacyIndex": 20,
+    "title": "Our dream home"
+  },
+  {
+    "id": "ru-en-022",
+    "legacyIndex": 21,
+    "title": "Days and time"
+  },
+  {
+    "id": "ru-en-023",
+    "legacyIndex": 22,
+    "title": "When are you free?"
+  },
+  {
+    "id": "ru-en-024",
+    "legacyIndex": 23,
+    "title": "Plan our weekend"
+  },
+  {
+    "id": "ru-en-025",
+    "legacyIndex": 24,
+    "title": "Feelings today"
+  },
+  {
+    "id": "ru-en-026",
+    "legacyIndex": 25,
+    "title": "What helps me?"
+  },
+  {
+    "id": "ru-en-027",
+    "legacyIndex": 26,
+    "title": "Little joys"
+  },
+  {
+    "id": "ru-en-028",
+    "legacyIndex": 27,
+    "title": "Showing appreciation"
+  },
+  {
+    "id": "ru-en-029",
+    "legacyIndex": 28,
+    "title": "What I need"
+  },
+  {
+    "id": "ru-en-030",
+    "legacyIndex": 29,
+    "title": "Our good moments"
+  },
+  {
+    "id": "ru-en-031",
+    "legacyIndex": 30,
+    "title": "Invitations"
+  },
+  {
+    "id": "ru-en-032",
+    "legacyIndex": 31,
+    "title": "Changing plans"
+  },
+  {
+    "id": "ru-en-033",
+    "legacyIndex": 32,
+    "title": "Surprise date"
+  },
+  {
+    "id": "ru-en-034",
+    "legacyIndex": 33,
+    "title": "Our playlist"
+  },
+  {
+    "id": "ru-en-035",
+    "legacyIndex": 34,
+    "title": "Movie night"
+  },
+  {
+    "id": "ru-en-036",
+    "legacyIndex": 35,
+    "title": "What are you doing?"
+  },
+  {
+    "id": "ru-en-037",
+    "legacyIndex": 36,
+    "title": "Prices and money"
+  },
+  {
+    "id": "ru-en-038",
+    "legacyIndex": 37,
+    "title": "Clothes and sizes"
+  },
+  {
+    "id": "ru-en-039",
+    "legacyIndex": 38,
+    "title": "Choosing a gift"
+  },
+  {
+    "id": "ru-en-040",
+    "legacyIndex": 39,
+    "title": "Directions"
+  },
+  {
+    "id": "ru-en-041",
+    "legacyIndex": 40,
+    "title": "Getting around"
+  },
+  {
+    "id": "ru-en-042",
+    "legacyIndex": 41,
+    "title": "Lost in town"
+  },
+  {
+    "id": "ru-en-043",
+    "legacyIndex": 42,
+    "title": "At the airport"
+  },
+  {
+    "id": "ru-en-044",
+    "legacyIndex": 43,
+    "title": "At the hotel"
+  },
+  {
+    "id": "ru-en-045",
+    "legacyIndex": 44,
+    "title": "Our trip itinerary"
+  },
+  {
+    "id": "ru-en-046",
+    "legacyIndex": 45,
+    "title": "How I feel physically"
+  },
+  {
+    "id": "ru-en-047",
+    "legacyIndex": 46,
+    "title": "Asking for help"
+  },
+  {
+    "id": "ru-en-048",
+    "legacyIndex": 47,
+    "title": "Taking care"
+  },
+  {
+    "id": "ru-en-049",
+    "legacyIndex": 48,
+    "title": "Yesterday's routine"
+  },
+  {
+    "id": "ru-en-050",
+    "legacyIndex": 49,
+    "title": "Irregular verbs"
+  },
+  {
+    "id": "ru-en-051",
+    "legacyIndex": 50,
+    "title": "A little story"
+  },
+  {
+    "id": "ru-en-052",
+    "legacyIndex": 51,
+    "title": "When I was little"
+  },
+  {
+    "id": "ru-en-053",
+    "legacyIndex": 52,
+    "title": "My favorite memory"
+  },
+  {
+    "id": "ru-en-054",
+    "legacyIndex": 53,
+    "title": "Our first moments"
+  },
+  {
+    "id": "ru-en-055",
+    "legacyIndex": 54,
+    "title": "Our traditions"
+  },
+  {
+    "id": "ru-en-056",
+    "legacyIndex": 55,
+    "title": "Food and culture"
+  },
+  {
+    "id": "ru-en-057",
+    "legacyIndex": 56,
+    "title": "Similar but different"
+  },
+  {
+    "id": "ru-en-058",
+    "legacyIndex": 57,
+    "title": "Tomorrow and next week"
+  },
+  {
+    "id": "ru-en-059",
+    "legacyIndex": 58,
+    "title": "Dreams and goals"
+  },
+  {
+    "id": "ru-en-060",
+    "legacyIndex": 59,
+    "title": "Our next adventure"
+  },
+  {
+    "id": "ru-en-061",
+    "legacyIndex": 60,
+    "title": "Simple opinions"
+  },
+  {
+    "id": "ru-en-062",
+    "legacyIndex": 61,
+    "title": "Comparing choices"
+  },
+  {
+    "id": "ru-en-063",
+    "legacyIndex": 62,
+    "title": "Agreeing and disagreeing"
+  },
+  {
+    "id": "ru-en-064",
+    "legacyIndex": 63,
+    "title": "My studies"
+  },
+  {
+    "id": "ru-en-065",
+    "legacyIndex": 64,
+    "title": "What I do"
+  },
+  {
+    "id": "ru-en-066",
+    "legacyIndex": 65,
+    "title": "My next step"
+  },
+  {
+    "id": "ru-en-067",
+    "legacyIndex": 66,
+    "title": "Clarifying meaning"
+  },
+  {
+    "id": "ru-en-068",
+    "legacyIndex": 67,
+    "title": "When we misunderstand"
+  },
+  {
+    "id": "ru-en-069",
+    "legacyIndex": 68,
+    "title": "Finding a solution"
+  },
+  {
+    "id": "ru-en-070",
+    "legacyIndex": 69,
+    "title": "Morning to evening"
+  },
+  {
+    "id": "ru-en-071",
+    "legacyIndex": 70,
+    "title": "Our conversation marathon"
+  },
+  {
+    "id": "ru-en-072",
+    "legacyIndex": 71,
+    "title": "Celebrate our journey"
+  }
+]

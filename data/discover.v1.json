@@ -1,0 +1,1767 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "disc-001",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What is your name?",
+      "ru": "Как тебя зовут?",
+      "starterEn": "My name is …",
+      "starterRu": "Меня зовут …"
+    },
+    {
+      "id": "disc-002",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Where are you from?",
+      "ru": "Откуда ты?",
+      "starterEn": "I am from …",
+      "starterRu": "Я из …"
+    },
+    {
+      "id": "disc-003",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Where do you live now?",
+      "ru": "Где ты сейчас живёшь?",
+      "starterEn": "I live in …",
+      "starterRu": "Я живу в …"
+    },
+    {
+      "id": "disc-004",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What language do you speak at home?",
+      "ru": "На каком языке ты говоришь дома?",
+      "starterEn": "At home I speak …",
+      "starterRu": "Дома я говорю на …"
+    },
+    {
+      "id": "disc-005",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to wake up first?",
+      "ru": "Кто скорее проснётся первым?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-006",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Coffee or tea in the morning?",
+      "ru": "Кофе или чай утром?",
+      "starterEn": "I prefer …",
+      "starterRu": "Я предпочитаю …",
+      "choices": [
+        [
+          "Coffee",
+          "Кофе"
+        ],
+        [
+          "Tea",
+          "Чай"
+        ]
+      ]
+    },
+    {
+      "id": "disc-007",
+      "category": "introductions",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What do you do on a normal day?",
+      "ru": "Чем ты занимаешься в обычный день?",
+      "starterEn": "I usually …",
+      "starterRu": "Обычно я …"
+    },
+    {
+      "id": "disc-008",
+      "category": "introductions",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "A person who matters to me is …",
+      "ru": "Человек, который мне дорог, — это …",
+      "starterEn": "A person who matters to me is …",
+      "starterRu": "Человек, который мне дорог, — это …"
+    },
+    {
+      "id": "disc-009",
+      "category": "introductions",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What is one small thing you do every day?",
+      "ru": "Какое маленькое дело ты делаешь каждый день?",
+      "starterEn": "Every day I …",
+      "starterRu": "Каждый день я …"
+    },
+    {
+      "id": "disc-010",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "A quiet evening or a busy evening?",
+      "ru": "Тихий вечер или насыщенный вечер?",
+      "starterEn": "I choose …",
+      "starterRu": "Я выбираю …",
+      "choices": [
+        [
+          "A quiet evening",
+          "Тихий вечер"
+        ],
+        [
+          "A busy evening",
+          "Насыщенный вечер"
+        ]
+      ]
+    },
+    {
+      "id": "disc-011",
+      "category": "introductions",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What is your favorite color?",
+      "ru": "Какой твой любимый цвет?",
+      "starterEn": "My favorite color is …",
+      "starterRu": "Мой любимый цвет — …"
+    },
+    {
+      "id": "disc-012",
+      "category": "introductions",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What should I call you?",
+      "ru": "Как мне к тебе обращаться?",
+      "starterEn": "You can call me …",
+      "starterRu": "Можешь называть меня …"
+    },
+    {
+      "id": "disc-013",
+      "category": "affection",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "I like your smile because …",
+      "ru": "Мне нравится твоя улыбка, потому что …",
+      "starterEn": "I like your smile because …",
+      "starterRu": "Мне нравится твоя улыбка, потому что …"
+    },
+    {
+      "id": "disc-014",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "You make an ordinary day better when …",
+      "ru": "Ты делаешь обычный день лучше, когда …",
+      "starterEn": "You make an ordinary day better when …",
+      "starterRu": "Ты делаешь обычный день лучше, когда …"
+    },
+    {
+      "id": "disc-015",
+      "category": "affection",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "Thank you for …",
+      "ru": "Спасибо тебе за …",
+      "starterEn": "Thank you for …",
+      "starterRu": "Спасибо тебе за …"
+    },
+    {
+      "id": "disc-016",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I feel calm with you when …",
+      "ru": "Мне спокойно с тобой, когда …",
+      "starterEn": "I feel calm with you when …",
+      "starterRu": "Мне спокойно с тобой, когда …"
+    },
+    {
+      "id": "disc-017",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "A small thing you do that I notice is …",
+      "ru": "Маленькое дело, которое ты делаешь и которое я замечаю, — это …",
+      "starterEn": "A small thing you do is …",
+      "starterRu": "Ты делаешь одну маленькую вещь: …"
+    },
+    {
+      "id": "disc-018",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I feel happy with you because …",
+      "ru": "Мне с тобой хорошо, потому что …",
+      "starterEn": "I feel happy with you because …",
+      "starterRu": "Мне с тобой хорошо, потому что …"
+    },
+    {
+      "id": "disc-019",
+      "category": "affection",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I want to say to you more often is …",
+      "ru": "Что я хочу говорить тебе чаще — это …",
+      "starterEn": "I want to tell you …",
+      "starterRu": "Я хочу сказать тебе …"
+    },
+    {
+      "id": "disc-020",
+      "category": "affection",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "I appreciate your patience when …",
+      "ru": "Я ценю твоё терпение, когда …",
+      "starterEn": "I appreciate your patience when …",
+      "starterRu": "Я ценю твоё терпение, когда …"
+    },
+    {
+      "id": "disc-021",
+      "category": "affection",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "I miss you when …",
+      "ru": "Я скучаю по тебе, когда …",
+      "starterEn": "I miss you when …",
+      "starterRu": "Я скучаю по тебе, когда …"
+    },
+    {
+      "id": "disc-022",
+      "category": "affection",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "Something I like about your voice is …",
+      "ru": "В твоём голосе мне нравится …",
+      "starterEn": "I like …",
+      "starterRu": "Мне нравится …"
+    },
+    {
+      "id": "disc-023",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "A way you show care is …",
+      "ru": "Ты проявляешь заботу, когда …",
+      "starterEn": "You show care when …",
+      "starterRu": "Ты заботишься, когда …"
+    },
+    {
+      "id": "disc-024",
+      "category": "affection",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I feel close to you when we …",
+      "ru": "Я чувствую близость, когда мы …",
+      "starterEn": "I feel close to you when we …",
+      "starterRu": "Я чувствую близость, когда мы …"
+    },
+    {
+      "id": "disc-025",
+      "category": "childhood",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Where did you grow up?",
+      "ru": "Где ты вырос / выросла?",
+      "starterEn": "I grew up in …",
+      "starterRu": "Я вырос / выросла в …"
+    },
+    {
+      "id": "disc-026",
+      "category": "childhood",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What did you like to play as a child?",
+      "ru": "Во что тебе нравилось играть в детстве?",
+      "starterEn": "I liked to play …",
+      "starterRu": "Мне нравилось играть в …"
+    },
+    {
+      "id": "disc-027",
+      "category": "childhood",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to tell a childhood story first?",
+      "ru": "Кто скорее первым расскажет историю из детства?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-028",
+      "category": "childhood",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What food reminds you of childhood?",
+      "ru": "Какая еда напоминает тебе детство?",
+      "starterEn": "It reminds me of …",
+      "starterRu": "Мне напоминает …"
+    },
+    {
+      "id": "disc-029",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "A sound I remember from childhood is …",
+      "ru": "Звук, который я помню из детства, — это …",
+      "starterEn": "A sound I remember is …",
+      "starterRu": "Я помню звук …"
+    },
+    {
+      "id": "disc-030",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A place from childhood I can describe is …",
+      "ru": "Место из детства, которое я могу описать, — это …",
+      "starterEn": "I remember a place where …",
+      "starterRu": "Я помню место, где …"
+    },
+    {
+      "id": "disc-031",
+      "category": "childhood",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What did you want to be when you were small?",
+      "ru": "Кем ты хотел / хотела стать в детстве?",
+      "starterEn": "I wanted to be …",
+      "starterRu": "Я хотел / хотела стать …"
+    },
+    {
+      "id": "disc-032",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Who made you laugh when you were young?",
+      "ru": "Кто смешил тебя в детстве?",
+      "starterEn": "Someone who made me laugh was …",
+      "starterRu": "Меня смешил / смешила …"
+    },
+    {
+      "id": "disc-033",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "A family custom from your childhood was …",
+      "ru": "Семейный обычай из твоего детства — это …",
+      "starterEn": "One custom was …",
+      "starterRu": "Один обычай — …"
+    },
+    {
+      "id": "disc-034",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "Something you were proud of as a child was …",
+      "ru": "Чем ты гордился / гордилась в детстве?",
+      "starterEn": "I was proud that …",
+      "starterRu": "Я гордился / гордилась тем, что …"
+    },
+    {
+      "id": "disc-035",
+      "category": "childhood",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A story people told more than once was …",
+      "ru": "История, которую рассказывали не один раз, — это …",
+      "starterEn": "People often told a story about …",
+      "starterRu": "Часто рассказывали о …"
+    },
+    {
+      "id": "disc-036",
+      "category": "childhood",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "As a child, were you more often outside or inside?",
+      "ru": "В детстве ты чаще был / была на улице или дома?",
+      "starterEn": "I was more often …",
+      "starterRu": "Я чаще был / была …",
+      "choices": [
+        [
+          "Outside",
+          "На улице"
+        ],
+        [
+          "Inside",
+          "Дома"
+        ]
+      ]
+    },
+    {
+      "id": "disc-037",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A dish from home I would like to share is …",
+      "ru": "Блюдо, которым я хотел / хотела бы поделиться, — это …",
+      "starterEn": "I would like to share …",
+      "starterRu": "Я хотел / хотела бы поделиться …"
+    },
+    {
+      "id": "disc-038",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "A holiday I enjoy is …",
+      "ru": "Праздник, который мне нравится, — это …",
+      "starterEn": "A holiday I enjoy is …",
+      "starterRu": "Мне нравится праздник …"
+    },
+    {
+      "id": "disc-039",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to choose the music?",
+      "ru": "Кто скорее выберет музыку?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-040",
+      "category": "culture",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something guests often do where I am from is …",
+      "ru": "Там, откуда я, гости часто …",
+      "starterEn": "Guests often …",
+      "starterRu": "Гости часто …"
+    },
+    {
+      "id": "disc-041",
+      "category": "culture",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A phrase people in my family say is …",
+      "ru": "Фраза, которую говорят в моей семье, — это …",
+      "starterEn": "My family says …",
+      "starterRu": "В моей семье говорят …"
+    },
+    {
+      "id": "disc-042",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Music I grew up with includes …",
+      "ru": "Музыка, с которой я вырос / выросла, включает …",
+      "starterEn": "I grew up with …",
+      "starterRu": "Я вырос / выросла с …"
+    },
+    {
+      "id": "disc-043",
+      "category": "culture",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A celebration I would like to share with you is …",
+      "ru": "Праздник, которым я хотел / хотела бы поделиться с тобой, — это …",
+      "starterEn": "I would like to share …",
+      "starterRu": "Я хотел / хотела бы разделить с тобой …"
+    },
+    {
+      "id": "disc-044",
+      "category": "culture",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something people sometimes misunderstand about my home is …",
+      "ru": "То, что иногда неверно понимают о моём доме, — это …",
+      "starterEn": "People sometimes think …",
+      "starterRu": "Иногда люди думают, что …"
+    },
+    {
+      "id": "disc-045",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A place I would like you to see is …",
+      "ru": "Место, которое я хотел / хотела бы тебе показать, — это …",
+      "starterEn": "I would like you to see …",
+      "starterRu": "Я хотел / хотела бы показать тебе …"
+    },
+    {
+      "id": "disc-046",
+      "category": "culture",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A custom I still keep is …",
+      "ru": "Обычай, который я сохраняю, — это …",
+      "starterEn": "I still …",
+      "starterRu": "Я до сих пор …"
+    },
+    {
+      "id": "disc-047",
+      "category": "culture",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather cook a meal from home or try a new café?",
+      "ru": "Ты бы предпочёл / предпочла приготовить еду как дома или пойти в новое кафе?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Cook a meal from home",
+          "Приготовить еду как дома"
+        ],
+        [
+          "Try a new café",
+          "Пойти в новое кафе"
+        ]
+      ]
+    },
+    {
+      "id": "disc-048",
+      "category": "culture",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Tea at home or tea in a café?",
+      "ru": "Чай дома или чай в кафе?",
+      "starterEn": "I prefer …",
+      "starterRu": "Я предпочитаю …",
+      "choices": [
+        [
+          "Tea at home",
+          "Чай дома"
+        ],
+        [
+          "Tea in a café",
+          "Чай в кафе"
+        ]
+      ]
+    },
+    {
+      "id": "disc-049",
+      "category": "dreams",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A place I would like to visit is …",
+      "ru": "Место, которое я хотел / хотела бы посетить, — это …",
+      "starterEn": "I would like to visit …",
+      "starterRu": "Я хотел / хотела бы посетить …"
+    },
+    {
+      "id": "disc-050",
+      "category": "dreams",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "Something I want to learn is …",
+      "ru": "Чему я хочу научиться — это …",
+      "starterEn": "I want to learn …",
+      "starterRu": "Я хочу научиться …"
+    },
+    {
+      "id": "disc-051",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "In one year I hope to …",
+      "ru": "Через год я надеюсь …",
+      "starterEn": "In one year I hope to …",
+      "starterRu": "Через год я надеюсь …"
+    },
+    {
+      "id": "disc-052",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A quiet dream I have is …",
+      "ru": "Моя тихая мечта — …",
+      "starterEn": "I quietly hope to …",
+      "starterRu": "Я тихо надеюсь …"
+    },
+    {
+      "id": "disc-053",
+      "category": "dreams",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Work or study I would like to try is …",
+      "ru": "Работа или учёба, которую я хотел / хотела бы попробовать, — это …",
+      "starterEn": "I would like to try …",
+      "starterRu": "Я хотел / хотела бы попробовать …"
+    },
+    {
+      "id": "disc-054",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "A skill I would like to practice is …",
+      "ru": "Навык, который я хотел / хотела бы тренировать, — это …",
+      "starterEn": "I would like to practice …",
+      "starterRu": "Я хотел / хотела бы тренировать …"
+    },
+    {
+      "id": "disc-055",
+      "category": "dreams",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Are you more of a morning person or a night person?",
+      "ru": "Ты скорее жаворонок или сова?",
+      "starterEn": "I am more of a …",
+      "starterRu": "Я скорее …",
+      "choices": [
+        [
+          "A morning person",
+          "Жаворонок"
+        ],
+        [
+          "A night person",
+          "Сова"
+        ]
+      ]
+    },
+    {
+      "id": "disc-056",
+      "category": "dreams",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather spend a free day outside or at home?",
+      "ru": "Свободный день ты бы предпочёл / предпочла провести на улице или дома?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Spend it outside",
+          "Провести его на улице"
+        ],
+        [
+          "Spend it at home",
+          "Провести его дома"
+        ]
+      ]
+    },
+    {
+      "id": "disc-057",
+      "category": "dreams",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A book, film, or song I hope we can share is …",
+      "ru": "Книга, фильм или песня, которыми я надеюсь поделиться, — это …",
+      "starterEn": "I hope we can share …",
+      "starterRu": "Я надеюсь, мы разделим …"
+    },
+    {
+      "id": "disc-058",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I am curious about is …",
+      "ru": "Мне любопытно, …",
+      "starterEn": "I am curious about …",
+      "starterRu": "Мне любопытно …"
+    },
+    {
+      "id": "disc-059",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A home I imagine has …",
+      "ru": "В доме, который я себе представляю, есть …",
+      "starterEn": "It has …",
+      "starterRu": "В нём есть …"
+    },
+    {
+      "id": "disc-060",
+      "category": "dreams",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "One brave small step I want to try is …",
+      "ru": "Один смелый маленький шаг, который я хочу попробовать, — это …",
+      "starterEn": "I want to try …",
+      "starterRu": "Я хочу попробовать …"
+    },
+    {
+      "id": "disc-061",
+      "category": "trust",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "How can I support you this week?",
+      "ru": "Как я могу поддержать тебя на этой неделе?",
+      "starterEn": "You can support me by …",
+      "starterRu": "Ты можешь поддержать меня, если …"
+    },
+    {
+      "id": "disc-062",
+      "category": "trust",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What helps you when you are tired?",
+      "ru": "Что тебе помогает, когда ты устал / устала?",
+      "starterEn": "It helps when …",
+      "starterRu": "Мне помогает, когда …"
+    },
+    {
+      "id": "disc-063",
+      "category": "trust",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to begin a difficult conversation kindly?",
+      "ru": "Кто скорее начнёт трудный разговор мягко?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-064",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I feel heard when …",
+      "ru": "Я чувствую, что меня слышат, когда …",
+      "starterEn": "I feel heard when …",
+      "starterRu": "Я чувствую, что меня слышат, когда …"
+    },
+    {
+      "id": "disc-065",
+      "category": "trust",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I need more time for is …",
+      "ru": "Мне нужно больше времени на …",
+      "starterEn": "I need more time for …",
+      "starterRu": "Мне нужно больше времени на …"
+    },
+    {
+      "id": "disc-066",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "A boundary that matters to me is …",
+      "ru": "Граница, которая для меня важна, — это …",
+      "starterEn": "A boundary for me is …",
+      "starterRu": "Для меня важно, чтобы …"
+    },
+    {
+      "id": "disc-067",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "Please ask me before you …",
+      "ru": "Пожалуйста, спроси меня, прежде чем …",
+      "starterEn": "Please ask me before you …",
+      "starterRu": "Пожалуйста, спроси меня, прежде чем …"
+    },
+    {
+      "id": "disc-068",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "I need room to say no when …",
+      "ru": "Мне важно иметь возможность отказаться, когда …",
+      "starterEn": "I need room to say no when …",
+      "starterRu": "Мне важно сказать нет, когда …"
+    },
+    {
+      "id": "disc-069",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A kind way to begin again after a misunderstanding is …",
+      "ru": "Мягко начать заново после недопонимания можно так: …",
+      "starterEn": "We can begin again by …",
+      "starterRu": "Мы можем начать заново, если …"
+    },
+    {
+      "id": "disc-070",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I can trust you with is …",
+      "ru": "Я могу доверить тебе …",
+      "starterEn": "I can trust you with …",
+      "starterRu": "Я могу доверить тебе …"
+    },
+    {
+      "id": "disc-071",
+      "category": "trust",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "When I am quiet, it often means …",
+      "ru": "Когда я молчу, это часто значит, что …",
+      "starterEn": "When I am quiet, it often means …",
+      "starterRu": "Когда я молчу, это часто значит, что …"
+    },
+    {
+      "id": "disc-072",
+      "category": "trust",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A question I am happy to answer is …",
+      "ru": "Вопрос, на который я с радостью отвечу, — это …",
+      "starterEn": "You can ask me …",
+      "starterRu": "Ты можешь спросить меня …"
+    },
+    {
+      "id": "disc-073",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Cats or dogs?",
+      "ru": "Кошки или собаки?",
+      "starterEn": "I like …",
+      "starterRu": "Мне нравятся …",
+      "choices": [
+        [
+          "Cats",
+          "Кошки"
+        ],
+        [
+          "Dogs",
+          "Собаки"
+        ]
+      ]
+    },
+    {
+      "id": "disc-074",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather watch a comedy or tell a silly story?",
+      "ru": "Ты бы предпочёл / предпочла посмотреть комедию или рассказать смешную историю?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Watch a comedy",
+          "Посмотреть комедию"
+        ],
+        [
+          "Tell a silly story",
+          "Рассказать смешную историю"
+        ]
+      ]
+    },
+    {
+      "id": "disc-075",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A small silly talent I have is …",
+      "ru": "Мой маленький смешной талант — …",
+      "starterEn": "I can …",
+      "starterRu": "Я умею …"
+    },
+    {
+      "id": "disc-076",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Beach or mountains?",
+      "ru": "Пляж или горы?",
+      "starterEn": "I prefer …",
+      "starterRu": "Я предпочитаю …",
+      "choices": [
+        [
+          "The beach",
+          "Пляж"
+        ],
+        [
+          "The mountains",
+          "Горы"
+        ]
+      ]
+    },
+    {
+      "id": "disc-077",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to laugh first?",
+      "ru": "Кто скорее засмеётся первым?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-078",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Sweet or salty?",
+      "ru": "Сладкое или солёное?",
+      "starterEn": "I prefer …",
+      "starterRu": "Я предпочитаю …",
+      "choices": [
+        [
+          "Sweet",
+          "Сладкое"
+        ],
+        [
+          "Salty",
+          "Солёное"
+        ]
+      ]
+    },
+    {
+      "id": "disc-079",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I laugh most when …",
+      "ru": "Я больше всего смеюсь, когда …",
+      "starterEn": "I laugh most when …",
+      "starterRu": "Я больше всего смеюсь, когда …"
+    },
+    {
+      "id": "disc-080",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "On a rainy day, a film or a walk?",
+      "ru": "В дождливый день: фильм или прогулка?",
+      "starterEn": "I choose …",
+      "starterRu": "Я выбираю …",
+      "choices": [
+        [
+          "A film",
+          "Фильм"
+        ],
+        [
+          "A walk",
+          "Прогулка"
+        ]
+      ]
+    },
+    {
+      "id": "disc-081",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to forget a word and laugh about it?",
+      "ru": "Кто скорее забудет слово и посмеётся над этим?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-082",
+      "category": "humor",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "choice",
+      "en": "Early breakfast or late dinner?",
+      "ru": "Ранний завтрак или поздний ужин?",
+      "starterEn": "I prefer …",
+      "starterRu": "Я предпочитаю …",
+      "choices": [
+        [
+          "Early breakfast",
+          "Ранний завтрак"
+        ],
+        [
+          "Late dinner",
+          "Поздний ужин"
+        ]
+      ]
+    },
+    {
+      "id": "disc-083",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather sing badly together or dance badly together?",
+      "ru": "Ты бы предпочёл / предпочла вместе плохо петь или вместе плохо танцевать?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Sing badly together",
+          "Вместе плохо петь"
+        ],
+        [
+          "Dance badly together",
+          "Вместе плохо танцевать"
+        ]
+      ]
+    },
+    {
+      "id": "disc-084",
+      "category": "humor",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A playful game we could try is …",
+      "ru": "Игра, в которую мы могли бы поиграть, — это …",
+      "starterEn": "We could try …",
+      "starterRu": "Мы могли бы попробовать …"
+    },
+    {
+      "id": "disc-085",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather plan our day or choose as we go?",
+      "ru": "Ты бы предпочёл / предпочла спланировать наш день или решать по ходу?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Plan our day",
+          "Спланировать наш день"
+        ],
+        [
+          "Choose as we go",
+          "Решать по ходу"
+        ]
+      ]
+    },
+    {
+      "id": "disc-086",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A city or town we could visit is …",
+      "ru": "Город, который мы могли бы посетить, — это …",
+      "starterEn": "We could visit …",
+      "starterRu": "Мы могли бы посетить …"
+    },
+    {
+      "id": "disc-087",
+      "category": "future",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "In five years, one hope I have for us is …",
+      "ru": "Через пять лет одна моя надежда для нас — это …",
+      "starterEn": "I hope we can …",
+      "starterRu": "Я надеюсь, мы сможем …"
+    },
+    {
+      "id": "disc-088",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A small tradition I would like to start is …",
+      "ru": "Маленькая традиция, которую я хотел / хотела бы начать, — это …",
+      "starterEn": "I would like us to …",
+      "starterRu": "Я хотел / хотела бы, чтобы мы …"
+    },
+    {
+      "id": "disc-089",
+      "category": "future",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "Our next meal together could be …",
+      "ru": "Наш следующий совместный приём пищи может быть таким: …",
+      "starterEn": "We could eat …",
+      "starterRu": "Мы могли бы съесть …"
+    },
+    {
+      "id": "disc-090",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather take one photo together or write one short note?",
+      "ru": "Ты бы предпочёл / предпочла сделать одно общее фото или написать короткую записку?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Take one photo",
+          "Сделать одно фото"
+        ],
+        [
+          "Write one short note",
+          "Написать короткую записку"
+        ]
+      ]
+    },
+    {
+      "id": "disc-091",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I want to learn beside you is …",
+      "ru": "Рядом с тобой я хочу научиться …",
+      "starterEn": "I want to learn …",
+      "starterRu": "Я хочу научиться …"
+    },
+    {
+      "id": "disc-092",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to suggest a walk?",
+      "ru": "Кто скорее предложит прогулку?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-093",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "One trip I imagine, near or far, is …",
+      "ru": "Одна поездка, близкая или далёкая, которую я представляю, — это …",
+      "starterEn": "I imagine a trip to …",
+      "starterRu": "Я представляю поездку в …"
+    },
+    {
+      "id": "disc-094",
+      "category": "future",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "A promise I can keep this month is …",
+      "ru": "Обещание, которое я могу сдержать в этом месяце, — это …",
+      "starterEn": "This month I can …",
+      "starterRu": "В этом месяце я могу …"
+    },
+    {
+      "id": "disc-095",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "What should we celebrate next?",
+      "ru": "Что нам отметить следующим?",
+      "starterEn": "We could celebrate …",
+      "starterRu": "Мы могли бы отметить …"
+    },
+    {
+      "id": "disc-096",
+      "category": "future",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "The season I like most is …",
+      "ru": "Время года, которое я люблю больше всего, — это …",
+      "starterEn": "The season I like most is …",
+      "starterRu": "Больше всего я люблю …"
+    },
+    {
+      "id": "disc-097",
+      "category": "gratitude",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "Thank you for your time. I notice it when …",
+      "ru": "Спасибо за твоё время. Я замечаю его, когда …",
+      "starterEn": "Thank you for your time when …",
+      "starterRu": "Спасибо за твоё время, когда …"
+    },
+    {
+      "id": "disc-098",
+      "category": "gratitude",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "I am grateful for your patience when …",
+      "ru": "Я благодарен / благодарна за твоё терпение, когда …",
+      "starterEn": "I am grateful when …",
+      "starterRu": "Я благодарен / благодарна, когда …"
+    },
+    {
+      "id": "disc-099",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "You helped me when …",
+      "ru": "Ты помог / помогла мне, когда …",
+      "starterEn": "You helped me when …",
+      "starterRu": "Ты помог / помогла мне, когда …"
+    },
+    {
+      "id": "disc-100",
+      "category": "gratitude",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Something I have learned beside you is …",
+      "ru": "Рядом с тобой я научился / научилась …",
+      "starterEn": "I have learned …",
+      "starterRu": "Я научился / научилась …"
+    },
+    {
+      "id": "disc-101",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "I notice your effort when …",
+      "ru": "Я замечаю твои усилия, когда …",
+      "starterEn": "I notice your effort when …",
+      "starterRu": "Я замечаю твои усилия, когда …"
+    },
+    {
+      "id": "disc-102",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "Thank you for explaining …",
+      "ru": "Спасибо, что объясняешь …",
+      "starterEn": "Thank you for explaining …",
+      "starterRu": "Спасибо, что объясняешь …"
+    },
+    {
+      "id": "disc-103",
+      "category": "gratitude",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A kind message I still remember is …",
+      "ru": "Доброе сообщение, которое я помню, — это …",
+      "starterEn": "I remember the words …",
+      "starterRu": "Я помню слова …"
+    },
+    {
+      "id": "disc-104",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather say thank you in English or in Russian today?",
+      "ru": "Сегодня ты бы предпочёл / предпочла сказать спасибо по-английски или по-русски?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "Say it in English",
+          "Сказать по-английски"
+        ],
+        [
+          "Say it in Russian",
+          "Сказать по-русски"
+        ]
+      ]
+    },
+    {
+      "id": "disc-105",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "One thing you have taught me is …",
+      "ru": "Одна вещь, которой ты меня научил / научила, — это …",
+      "starterEn": "You taught me …",
+      "starterRu": "Ты научил / научила меня …"
+    },
+    {
+      "id": "disc-106",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "compliment",
+      "en": "I appreciate your honesty when …",
+      "ru": "Я ценю твою честность, когда …",
+      "starterEn": "I appreciate your honesty when …",
+      "starterRu": "Я ценю твою честность, когда …"
+    },
+    {
+      "id": "disc-107",
+      "category": "gratitude",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A small gift of time I would like to give you is …",
+      "ru": "Небольшой подарок времени, который я хотел / хотела бы тебе подарить, — это …",
+      "starterEn": "I would like to give you time to …",
+      "starterRu": "Я хотел / хотела бы подарить тебе время, чтобы …"
+    },
+    {
+      "id": "disc-108",
+      "category": "gratitude",
+      "level": "A0",
+      "sensitivity": "everyday",
+      "kind": "prediction",
+      "en": "Today I am thankful for …",
+      "ru": "Сегодня я благодарен / благодарна за …",
+      "starterEn": "Today I am thankful for …",
+      "starterRu": "Сегодня я благодарен / благодарна за …"
+    },
+    {
+      "id": "disc-109",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A value I try to practice is …",
+      "ru": "Ценность, которую я стараюсь воплощать, — это …",
+      "starterEn": "I try to practice …",
+      "starterRu": "Я стараюсь воплощать …"
+    },
+    {
+      "id": "disc-110",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "To me, family means …",
+      "ru": "Для меня семья — это …",
+      "starterEn": "To me, family means …",
+      "starterRu": "Для меня семья — это …"
+    },
+    {
+      "id": "disc-111",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Honesty at home looks like …",
+      "ru": "Честность дома для меня выглядит так: …",
+      "starterEn": "Honesty looks like …",
+      "starterRu": "Честность — это …"
+    },
+    {
+      "id": "disc-112",
+      "category": "values",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "likely",
+      "en": "Who is more likely to suggest a rest?",
+      "ru": "Кто скорее предложит отдохнуть?",
+      "starterEn": "I think …",
+      "starterRu": "Мне кажется, …"
+    },
+    {
+      "id": "disc-113",
+      "category": "values",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "I admire people who …",
+      "ru": "Мне близки люди, которые …",
+      "starterEn": "I admire people who …",
+      "starterRu": "Мне близки люди, которые …"
+    },
+    {
+      "id": "disc-114",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "A belief I hold gently is …",
+      "ru": "Взгляд, которого я мягко придерживаюсь, — это …",
+      "starterEn": "I hold this gently: …",
+      "starterRu": "Я мягко держусь того, что …"
+    },
+    {
+      "id": "disc-115",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "I would like money to help us …",
+      "ru": "Я хотел / хотела бы, чтобы деньги помогали нам …",
+      "starterEn": "I would like it to help us …",
+      "starterRu": "Я хотел / хотела бы, чтобы они помогали нам …"
+    },
+    {
+      "id": "disc-116",
+      "category": "values",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Kindness at home means …",
+      "ru": "Доброта дома — это …",
+      "starterEn": "Kindness means …",
+      "starterRu": "Доброта — это …"
+    },
+    {
+      "id": "disc-117",
+      "category": "values",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "Learning matters to me because …",
+      "ru": "Учёба важна для меня, потому что …",
+      "starterEn": "Learning matters because …",
+      "starterRu": "Учёба важна, потому что …"
+    },
+    {
+      "id": "disc-118",
+      "category": "values",
+      "level": "A1",
+      "sensitivity": "everyday",
+      "kind": "rather",
+      "en": "Would you rather share a quiet hour or a long conversation?",
+      "ru": "Ты бы предпочёл / предпочла тихий час вместе или долгий разговор?",
+      "starterEn": "I would rather …",
+      "starterRu": "Я бы предпочёл / предпочла …",
+      "choices": [
+        [
+          "A quiet hour",
+          "Тихий час"
+        ],
+        [
+          "A long conversation",
+          "Долгий разговор"
+        ]
+      ]
+    },
+    {
+      "id": "disc-119",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "everyday",
+      "kind": "open",
+      "en": "A rule I keep for myself is …",
+      "ru": "Правило, которое я соблюдаю для себя, — это …",
+      "starterEn": "I keep this rule: …",
+      "starterRu": "Я соблюдаю такое правило: …"
+    },
+    {
+      "id": "disc-120",
+      "category": "values",
+      "level": "A2",
+      "sensitivity": "optional",
+      "kind": "open",
+      "en": "What feels most true for you today?",
+      "ru": "Что сегодня кажется тебе самым верным?",
+      "starterEn": "Today it feels true that …",
+      "starterRu": "Сегодня мне кажется верным, что …"
+    }
+  ],
+  "dates": [
+    {
+      "id": "date-001",
+      "level": "A1",
+      "guess": false,
+      "en": "Cook one simple dish and name three ingredients in English.",
+      "ru": "Приготовьте одно простое блюдо и назовите три ингредиента по-английски.",
+      "starterEn": "Let’s cook …",
+      "starterRu": "Давай приготовим …"
+    },
+    {
+      "id": "date-002",
+      "level": "A1",
+      "guess": false,
+      "en": "Take a short walk and describe five things you can see.",
+      "ru": "Немного прогуляйтесь и опишите пять вещей, которые видите.",
+      "starterEn": "I can see …",
+      "starterRu": "Я вижу …"
+    },
+    {
+      "id": "date-003",
+      "level": "A1",
+      "guess": false,
+      "en": "Watch ten quiet minutes of something you both choose, then say one thing you liked.",
+      "ru": "Посмотрите десять спокойных минут того, что выберете вместе, и скажите одну вещь, которая понравилась.",
+      "starterEn": "I liked …",
+      "starterRu": "Мне понравилось …"
+    },
+    {
+      "id": "date-004",
+      "level": "A0",
+      "guess": false,
+      "en": "Make tea or another warm drink and teach each other one phrase from home.",
+      "ru": "Заварите чай или другой тёплый напиток и научите друг друга одной домашней фразе.",
+      "starterEn": "At home we say …",
+      "starterRu": "Дома мы говорим …"
+    },
+    {
+      "id": "date-005",
+      "level": "A1",
+      "guess": false,
+      "en": "Plan an imaginary afternoon. Choose a time, a place, and one thing to do.",
+      "ru": "Спланируйте воображаемый день. Выберите время, место и одно занятие.",
+      "starterEn": "At … we can …",
+      "starterRu": "В … мы можем …"
+    },
+    {
+      "id": "date-006",
+      "level": "A1",
+      "guess": false,
+      "en": "Write three kind sentences. Read one aloud only if you both want to.",
+      "ru": "Напишите три добрых предложения. Прочитайте одно вслух, только если хотите оба.",
+      "starterEn": "I want to say …",
+      "starterRu": "Я хочу сказать …"
+    },
+    {
+      "id": "date-007",
+      "level": "A1",
+      "guess": false,
+      "en": "Play a short shop scene, real or imagined, and ask for one item.",
+      "ru": "Разыграйте короткую сцену в магазине, настоящую или воображаемую, и попросите одну вещь.",
+      "starterEn": "I would like …, please.",
+      "starterRu": "Мне, пожалуйста, …"
+    },
+    {
+      "id": "date-008",
+      "level": "A1",
+      "guess": false,
+      "en": "Each person chooses a song and says why in one sentence.",
+      "ru": "Каждый выбирает песню и одним предложением говорит, почему.",
+      "starterEn": "I choose this song because …",
+      "starterRu": "Я выбираю эту песню, потому что …"
+    },
+    {
+      "id": "date-009",
+      "level": "A0",
+      "guess": false,
+      "en": "Plan breakfast together and say what time you will eat.",
+      "ru": "Спланируйте завтрак и скажите, во сколько будете есть.",
+      "starterEn": "Let’s eat at …",
+      "starterRu": "Давай поедим в …"
+    },
+    {
+      "id": "date-010",
+      "level": "A1",
+      "guess": true,
+      "en": "Mystery date: write the simple plan you would choose, then guess the plan your partner will write.",
+      "ru": "Свидание-загадка: напишите простой план, который выбрали бы вы, и угадайте план партнёра.",
+      "starterEn": "My plan is …",
+      "starterRu": "Мой план — …"
+    },
+    {
+      "id": "date-011",
+      "level": "A2",
+      "guess": false,
+      "en": "Describe a childhood scene in three short sentences. A real memory or an invented one is welcome.",
+      "ru": "Опишите сцену из детства тремя короткими предложениями. Подойдёт и настоящая память, и выдуманная.",
+      "starterEn": "I remember …",
+      "starterRu": "Я помню …"
+    },
+    {
+      "id": "date-012",
+      "level": "A1",
+      "guess": true,
+      "en": "Write one sentence you would like to hear today, and guess the sentence your partner wants to hear.",
+      "ru": "Напишите одно предложение, которое хотели бы услышать сегодня, и угадайте предложение партнёра.",
+      "starterEn": "I would like to hear …",
+      "starterRu": "Я хотел / хотела бы услышать …"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-001",
+      "month": 1,
+      "en": "Personal profiles: each write your name, one favorite thing, and one detail you are happy to share. It can be real or invented.",
+      "ru": "Личные профили: каждый пишет имя, одну любимую вещь и одну подробность, которой готов поделиться. Можно придумать.",
+      "starterEn": "My name is …. I like …",
+      "starterRu": "Меня зовут …. Мне нравится …"
+    },
+    {
+      "id": "project-002",
+      "month": 2,
+      "en": "Our perfect day: choose a meal to cook, a place to meet, and a time. Write your part of the plan.",
+      "ru": "Наш хороший день: выберите блюдо, место встречи и время. Напишите свою часть плана.",
+      "starterEn": "We can meet at … and cook …",
+      "starterRu": "Мы можем встретиться в … и приготовить …"
+    },
+    {
+      "id": "project-003",
+      "month": 3,
+      "en": "Appreciation journal: write one note of thanks. You may write as yourself or as a fictional character.",
+      "ru": "Дневник благодарности: напишите одну благодарственную записку. Можно от своего имени или от лица вымышленного героя.",
+      "starterEn": "Thank you for …",
+      "starterRu": "Спасибо за …"
+    },
+    {
+      "id": "project-004",
+      "month": 4,
+      "en": "Dream trip: plan one practical step together, such as a direction, a ticket, or a place to stay. Real or imaginary is fine.",
+      "ru": "Поездка мечты: спланируйте один практический шаг, например дорогу, билет или ночлег. Можно по-настоящему или в воображении.",
+      "starterEn": "First we …",
+      "starterRu": "Сначала мы …"
+    },
+    {
+      "id": "project-005",
+      "month": 5,
+      "en": "Storybook: write one short chapter about a childhood or cultural memory. Mark it real or invented.",
+      "ru": "Книга историй: напишите одну короткую главу о детском или культурном воспоминании. Отметьте, настоящее оно или выдуманное.",
+      "starterEn": "This memory is …",
+      "starterRu": "Это воспоминание …"
+    },
+    {
+      "id": "project-006",
+      "month": 6,
+      "en": "Shared future: describe one ordinary day you hope to spend together and one wish for later.",
+      "ru": "Общее будущее: опишите один обычный день, который надеетесь провести вместе, и одно желание на потом.",
+      "starterEn": "One day we can …. Later I hope …",
+      "starterRu": "Однажды мы можем …. Позже я надеюсь …"
+    }
+  ],
+  "stories": [
+    {
+      "id": "story-001",
+      "en": "Add one or two sentences: On a rainy evening, we …",
+      "ru": "Добавьте одно или два предложения: Дождливым вечером мы …",
+      "starterEn": "On a rainy evening, we …",
+      "starterRu": "Дождливым вечером мы …"
+    },
+    {
+      "id": "story-002",
+      "en": "Add one or two sentences: The train was late, so we …",
+      "ru": "Добавьте одно или два предложения: Поезд опоздал, поэтому мы …",
+      "starterEn": "The train was late, so we …",
+      "starterRu": "Поезд опоздал, поэтому мы …"
+    },
+    {
+      "id": "story-003",
+      "en": "Add one or two sentences: We found a small café, and …",
+      "ru": "Добавьте одно или два предложения: Мы нашли маленькое кафе, и …",
+      "starterEn": "We found a small café, and …",
+      "starterRu": "Мы нашли маленькое кафе, и …"
+    },
+    {
+      "id": "story-004",
+      "en": "Add one or two sentences: A song started, and …",
+      "ru": "Добавьте одно или два предложения: Заиграла песня, и …",
+      "starterEn": "A song started, and …",
+      "starterRu": "Заиграла песня, и …"
+    },
+    {
+      "id": "story-005",
+      "en": "Add one or two sentences: The map was wrong, but …",
+      "ru": "Добавьте одно или два предложения: Карта ошиблась, но …",
+      "starterEn": "The map was wrong, but …",
+      "starterRu": "Карта ошиблась, но …"
+    },
+    {
+      "id": "story-006",
+      "en": "Add one or two sentences: Years from now, we might tell this story: …",
+      "ru": "Добавьте одно или два предложения: Через годы мы, может быть, расскажем эту историю: …",
+      "starterEn": "Years from now, we might say …",
+      "starterRu": "Через годы мы, может быть, скажем …"
+    }
+  ],
+  "truths": [
+    {
+      "id": "truth-001",
+      "en": "Write two true sentences about today and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о сегодняшнем дне и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-002",
+      "en": "Write two true sentences about food and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о еде и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-003",
+      "en": "Write two true sentences about your week and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о своей неделе и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-004",
+      "en": "Write two true sentences about music and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о музыке и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-005",
+      "en": "Write two true sentences about home and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о доме и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-006",
+      "en": "Write two true sentences about travel and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о поездках и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-007",
+      "en": "Write two true sentences about languages and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о языках и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    },
+    {
+      "id": "truth-008",
+      "en": "Write two true sentences about a friend or relative and one invented sentence, in any order.",
+      "ru": "Напишите два правдивых предложения о друге или родственнике и одно выдуманное, в любом порядке.",
+      "starterEn": "One true thing is …",
+      "starterRu": "Одна правда — …"
+    }
+  ]
+}

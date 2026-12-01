@@ -1,0 +1,66 @@
+"use server";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { database } from "../../lib/db/server";
+import { parseStoredMode, UI_MODE_COOKIE } from "../../lib/locale";
+const string = (form: FormData, key: string) => String(form.get(key) ?? "");
+export async function signIn(form: FormData) {
+  const db = await database();
+  const { error } = await db.auth.signInWithPassword({
+    email: string(form, "email"),
+    password: string(form, "password"),
+  });
+  redirect(error ? "/account?notice=denied" : "/workspace");
+}
+export async function recover(form: FormData) {
+  const db = await database();
+  await db.auth.resetPasswordForEmail(string(form, "email"), {
+    redirectTo:
+      (process.env.LINGORA_SITE_URL || "http://127.0.0.1:3000") +
+      "/auth/confirm?type=recovery",
+  });
+  redirect("/account?notice=sent");
+}
+export async function signOut() {
+  const db = await database();
+  const { error } = await db.auth.signOut({ scope: "local" });
+  if (error) throw Error("Sign out failed");
+  redirect("/account");
+}
+export async function confirm(form: FormData) {
+  const db = await database(),
+    type = string(form, "type"),
+    ticket = string(form, "ticket"),
+    hash = string(form, "token_hash");
+  if (
+    !["invite", "recovery"].includes(type) ||
+    !hash ||
+    (type === "invite" && !/^[a-f0-9]{64}$/.test(ticket))
+  )
+    redirect("/account?notice=invalid");
+  const password = string(form, "password");
+  if (password.length < 10) redirect("/account?notice=invalid");
+  // Consume the OTP only on explicit submission. Email link scanners can safely open the page.
+  const { error } = await db.auth.verifyOtp({
+    type: type as "invite" | "recovery",
+    token_hash: hash,
+  });
+  // An interrupted invitation can resume after email verification using the existing session.
+  if (error && !(type === "invite" && (await db.auth.getUser()).data.user))
+    redirect("/account?notice=invalid");
+  if (ticket) {
+    const { error: denied } = await db.rpc("redeem_invitation", { ticket });
+    if (denied) {
+      await db.auth.signOut({ scope: "local" });
+      redirect("/account?notice=invalid");
+    }
+  }
+  const updated = await db.auth.updateUser({ password });
+  if (updated.error) redirect("/account?notice=reset");
+  const jar = await cookies();
+  const fromCookie = parseStoredMode(jar.get(UI_MODE_COOKIE)?.value);
+  if (fromCookie) {
+    await db.from("profiles").update({ mode: fromCookie }).eq("id", (await db.auth.getUser()).data.user!.id);
+  }
+  redirect("/workspace");
+}

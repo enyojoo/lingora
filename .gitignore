@@ -1,0 +1,14 @@
+# Local docs / product briefs stay on disk only.
+*.md
+
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+.lingora-test-runtime.json
