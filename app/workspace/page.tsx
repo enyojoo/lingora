@@ -76,7 +76,7 @@ export default async function Dashboard() {
   const sharedInsights = care?.shared;
   const careName = partnerName || t("your partner", "вашего партнёра");
   const careIdeas = care
-    ? buildIdeas({ mode, userId: user.id, shared: care.shared, feedback: care.feedback, partnerNative: state?.partner?.native, myNative: state?.native, count: 3 })
+    ? buildIdeas({ mode, userId: user.id, shared: care.shared, feedback: care.feedback, partnerNative: state?.partner?.native, myNative: state?.native, count: 2 })
     : [];
   return (
     <main className="home">

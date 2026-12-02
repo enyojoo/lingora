@@ -50,7 +50,7 @@ export function buildIdeas(input: {
     done: feedback.filter((r) => r.status === "done").map((r) => r.idea_id),
     week,
     seed: input.userId,
-    count: input.count ?? 3,
+    count: input.count ?? 2,
   }).map(({ idea, reasons }) => {
     const phrase = phraseFor(idea.language, week, input.userId + idea.id);
     const why: string[] = [
