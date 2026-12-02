@@ -15,7 +15,7 @@ type Pick = { key: string; file: File; url: string; video: boolean };
 
 /**
  * Adds a new memory or edits one. Photos are shrunk on the phone and sent one by one, so a big set never
- * hits a size limit and a slow connection shows real progress. If something fails, what was saved is kept
+ * hits a size limit. The Save button's spinner is the only progress shown. If something fails, what was saved is kept
  * and only what is left is tried again.
  */
 export function MemoryForm({
@@ -47,7 +47,6 @@ export function MemoryForm({
   const [consent, setConsent] = useState(false);
   const [removeVoice, setRemoveVoice] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
   // What already exists on the server, so a retry never makes a second copy.
   const created = useRef<string | null>(entry?.id ?? null);
@@ -159,21 +158,12 @@ export function MemoryForm({
       for (const file of removed) await removeMemoryFile(journey, id, file);
       setRemoved([]);
       const reasons: string[] = [];
-      const total = picks.length;
-      let n = 0;
       for (const pick of picks) {
-        n += 1;
-        setProgress(
-          pick.video
-            ? t(`Uploading video ${n} of ${total}. This can take a minute…`, `Загружаем видео ${n} из ${total}. Это может занять минуту…`)
-            : t(`Adding ${n} of ${total}…`, `Добавляем ${n} из ${total}…`)
-        );
         const reason = await sendOne(id, pick);
         if (reason) reasons.push(reason);
         else setPicks((p) => p.filter((x) => x.key !== pick.key));
       }
       if (clip && consent) {
-        setProgress(t("Adding the recording…", "Добавляем запись…"));
         const data = new FormData();
         data.set("voice", clip);
         data.set("consent", "yes");
@@ -196,7 +186,6 @@ export function MemoryForm({
       setError(t("That did not save. What is already saved is kept. Please try again.", "Не удалось сохранить. Уже сохранённое осталось. Попробуйте ещё раз."));
     } finally {
       setSaving(false);
-      setProgress("");
     }
   }
 
@@ -321,7 +310,6 @@ export function MemoryForm({
           {t("Cancel", "Отмена")}
         </button>
       </div>
-      <p role="status" className="mem-progress">{progress}</p>
       {error && <p role="alert" className="feedback try">{error}</p>}
     </form>
   );
